@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>fs probe</title></head>
+<body style="font-family:system-ui;padding:20px">
+<h1>FormSubmit probe</h1>
+<button id="go" style="font-size:20px;padding:12px 20px">Send probe</button>
+<pre id="out" style="white-space:pre-wrap;font-size:14px">-</pre>
+<script>
+document.getElementById('go').addEventListener('click', async function(){
+  var out = document.getElementById('out');
+  out.textContent = 'sending…';
+  try{
+    var r = await fetch('https://formsubmit.co/ajax/gurinyang@naver.com', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({_subject:'[kprowheels.co.kr] probe '+new Date().toISOString(), note:'probe from kprowheels.co.kr', _template:'table', _captcha:'false'})
+    });
+    var t = await r.text();
+    out.textContent = 'status: '+r.status+'\ntype: '+r.type+'\nbody: '+t.slice(0,600);
+  }catch(e){
+    out.textContent = 'ERROR: '+String(e);
+  }
+});
+</script>
+</body></html>
