@@ -1649,10 +1649,11 @@ function orderMailData(o){
   d['장착']=o.service;
   d['연락처']=o.phone;
   d['요청사항']=o.note||'-';
-  d['_subject']='[kprowheels.co.kr] 새 주문: '+(w?w.b:'일반 문의')+' / '+o.car+' ('+o.id.toUpperCase()+')';
-  d['_template']='table';
-  d['_captcha']='false';
   return d;
+}
+function orderMailSubject(o){
+  const w=o.wheel;
+  return '[kprowheels.co.kr] 새 주문: '+(w?w.b:'일반 문의')+' / '+o.car+' ('+o.id.toUpperCase()+')';
 }
 /* Send a copy of the order to the shop's Naver Mail (gurinyang@naver.com) through Web3Forms.
    Never blocks or breaks the order flow: every failure is swallowed. */
@@ -1661,14 +1662,12 @@ const ORDER_MAIL_URL='https://api.web3forms.com/submit';
 function sendOrderMail(o){
   let body;
   try{
-    const d=orderMailData(o);
-    body=JSON.stringify({
+    body=JSON.stringify(Object.assign({
       access_key:ORDER_MAIL_KEY,
-      subject:d['_subject'],
+      subject:orderMailSubject(o),
       from_name:'강프로 휠 타이어 주문',
-      botcheck:'',
-      ...d
-    });
+      botcheck:''
+    }, orderMailData(o)));
   }catch(e){ return; }
   try{
     fetch(ORDER_MAIL_URL,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'application/json'},body:body,keepalive:true}).catch(()=>{});
