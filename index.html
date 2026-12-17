@@ -471,6 +471,127 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
   .countline,.pricenote,.activepcd,.note{padding-left:20px;padding-right:20px}
   .pricenote{margin-left:20px;margin-right:20px}
 }
+
+/* ============================= 2026-12-17 added: lang · sort · budget · fav · compare · calc · visit · contact ============================= */
+/* 언어 전환 */
+.langbtn{display:flex;align-items:center;gap:4px;height:32px;padding:0 8px;border:1px solid #454545;color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:.2px}
+.langbtn i{font-style:normal;font-size:12px;line-height:1}
+.langbtn:active{background:#2A2A2A}
+.langlist{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.langrow{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid var(--line);background:#FFFFFF;font-size:13px;font-weight:700;color:var(--ink2);text-align:left}
+.langrow .fl{font-size:18px;line-height:1}
+.langrow .cd{margin-left:auto;font-family:'Barlow Condensed','Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--dim)}
+.langrow.on{border-color:var(--red);color:var(--red)}
+.langrow.on .cd{color:var(--red)}
+.langrow:active{border-color:var(--ink2)}
+
+/* 정렬 · 예산 · 관심상품 줄 */
+.frow{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:8px 16px 0;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.frow .lab{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--dim);margin-right:1px}
+.fchip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border:1px solid var(--line);background:#FFFFFF;font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap;letter-spacing:-.2px}
+.fchip.on{background:var(--ink2);border-color:var(--ink2);color:#FFFFFF}
+.fchip.fav{border-color:#F2CFD1;color:var(--red)}
+.fchip.fav.on{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.fchip.fav b{font-size:9.5px;font-weight:700;background:none;padding:0}
+.fchip.fav.on b{color:#FFFFFF}
+
+/* 카드 관심 · 비교 */
+.favbtn{position:absolute;right:7px;bottom:7px;z-index:2;width:30px;height:30px;display:grid;place-items:center;font-size:15px;line-height:1;background:rgba(255,255,255,.94);border:1px solid var(--line);color:var(--red)}
+.favbtn.on{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.cfoot{display:flex;gap:5px;margin-top:8px}
+.cfoot .cquote{flex:1;min-width:0;margin-top:0}
+.cmpbtn{flex:none;width:32px;height:32px;border:1px solid var(--line);background:#FFFFFF;color:var(--mut);font-size:12px;font-weight:700;line-height:1}
+.cmpbtn.on{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.card .thumb .badge.soldb{top:auto;bottom:7px;right:44px}
+
+/* 상세 · 주문 안의 관심/비교 버튼 */
+.drow2{display:flex;gap:6px;margin-top:11px}
+.dside2{flex:1;min-width:0;height:40px;border:1px solid var(--line);background:#FFFFFF;font-size:11.5px;font-weight:700;letter-spacing:-.2px;color:var(--mut)}
+.dside2.on{border-color:var(--red);color:var(--red);background:#FFF7F7}
+.daction .dcall{flex:0 0 44%}
+.daction .dquote{min-width:0}
+
+/* 실시간 예상 견적 */
+.calc{margin-top:14px;border:1px solid var(--line);background:var(--surface);padding:12px 12px 11px}
+.calc-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.2px}
+.calc-h small{margin-left:auto;font-size:9px;font-weight:600;color:var(--dim);letter-spacing:0}
+.calc-opts{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.calc-line{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.calc-line > span.lb{flex:none;width:50px;font-size:9.5px;font-weight:700;color:var(--dim)}
+.calc-line button{font-size:10.5px;font-weight:600;padding:5px 8px;border:1px solid var(--line);background:#FFFFFF;color:var(--txt2);letter-spacing:-.2px;line-height:1.2}
+.calc-line button.on{border-color:var(--ink2);background:var(--ink2);color:#FFFFFF}
+.calc-body{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;font-size:11px;color:var(--txt2);line-height:1.4}
+.calc-row b{font-weight:700;color:var(--ink2);white-space:nowrap}
+.calc-row.mut{color:var(--dim)}
+.calc-row.mut b{color:var(--dim);font-weight:600;font-size:10px}
+.calc-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:7px;padding-top:8px;border-top:1px solid var(--ink2);font-size:11.5px;font-weight:800;color:var(--ink2)}
+.calc-total b{font-family:'Barlow Condensed','Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:20px;font-weight:700;letter-spacing:.3px}
+.calc-note{margin-top:7px;font-size:9.5px;line-height:1.55;color:var(--dim)}
+
+/* 비교 바 (하단 고정) */
+.cmpbar{position:fixed;left:10px;right:10px;bottom:calc(60px + env(safe-area-inset-bottom));z-index:66;max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:7px;padding:8px 9px;background:var(--ink);color:#FFFFFF;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.cmpbar .cbtxt{font-size:11px;font-weight:700;color:#FFFFFF;letter-spacing:.1px}
+.cmpbar .cbtxt b{font-family:'Barlow Condensed','Pretendard',system-ui,sans-serif;font-size:14px;color:#FFFFFF}
+.cmpbar .cbgo{margin-left:auto;height:34px;padding:0 14px;background:var(--red);color:#FFFFFF;font-size:12px;font-weight:800}
+.cmpbar .cbx{flex:none;width:34px;height:34px;border:1px solid #4A4A4A;background:#2A2A2A;color:#FFFFFF;font-size:11px}
+body.cmphas .fab{bottom:calc(126px + env(safe-area-inset-bottom))}
+body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
+@media(min-width:840px){.frow{padding-left:20px;padding-right:20px}}
+
+/* 비교 표 */
+.cmpwrap{overflow-x:auto;margin-bottom:8px}
+.cmpgrid{min-width:100%}
+.cmprow{display:grid;grid-template-columns:52px repeat(var(--n,2),minmax(0,1fr));gap:4px}
+.cmprow > div{padding:5px 3px;font-size:10px;line-height:1.4;border-bottom:1px solid var(--line2);word-break:keep-all;min-width:0}
+.cmprow .lk{display:flex;align-items:center;font-size:8.5px;font-weight:700;color:var(--dim);line-height:1.3;padding-left:0}
+.cmprow .nm{font-size:10.5px;font-weight:700;color:var(--ink2);border-bottom:0;padding-top:2px}
+.cmpimg{width:100%;aspect-ratio:1/1;border:1px solid var(--line);background-repeat:no-repeat;background-size:1000% 1000%;background-color:#FFFFFF;margin-bottom:3px}
+.cmprow .mut{color:var(--dim);font-size:9px}
+.cmprow b{font-family:'Barlow Condensed','Pretendard',system-ui,sans-serif;font-size:13px;color:var(--ink2);letter-spacing:.2px}
+.cmporder{width:100%;height:30px;background:var(--red);color:#FFFFFF;font-size:10.5px;font-weight:800}
+.cmporder:active{background:var(--red-dk)}
+
+/* 방문 예약 */
+.visitbox{margin:-3px 0 13px;padding:11px 12px 12px;border:1px solid var(--line);background:var(--surface);border-left:3px solid var(--red)}
+.visitbox .vb-h{font-size:11px;font-weight:700;color:var(--ink2);line-height:1.35}
+.visitbox .vb-h small{display:block;margin-top:3px;font-size:9.5px;font-weight:500;color:var(--dim);line-height:1.45}
+.visitbox .seg{margin-top:8px}
+.visitbox .seg button{font-size:10.5px;min-width:calc(50% - 3px);height:36px}
+.visitbox .inp{height:40px;margin-top:7px;background:#FFFFFF}
+
+/* 빠른 상담 & TikTok */
+.contact{margin:26px 16px 0;padding:0 0 6px}
+.contact .ct-head{padding:0 0 13px;border-bottom:1px solid var(--line)}
+.contact h2{margin:0;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:clamp(16px,3.6vw,21px);font-weight:800;letter-spacing:-.6px;color:var(--ink2);text-transform:uppercase}
+.contact h2::after{content:'.';color:var(--red)}
+.contact p{margin:7px 0 0;font-size:11px;line-height:1.55;color:var(--dim)}
+.ct-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:13px}
+@media(min-width:600px){.ct-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.ct-grid{grid-template-columns:repeat(3,1fr)}}
+.ct-card{position:relative;display:flex;align-items:center;gap:11px;padding:13px 14px;border:1px solid var(--line);background:#FFFFFF}
+.ct-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.ct-ic{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);color:var(--red);font-size:15px;line-height:1}
+.ct-t{min-width:0}
+.ct-k{display:block;font-family:'Barlow Condensed','Pretendard',system-ui,sans-serif;font-size:17px;font-weight:700;color:var(--ink2);letter-spacing:.4px;line-height:1.2}
+.ct-l{display:block;margin-top:2px;font-size:10px;color:var(--mut);line-height:1.35}
+.ct-card.tiktok{background:var(--ink);border-color:var(--ink)}
+.ct-card.tiktok .ct-k{color:#FFFFFF}
+.ct-card.tiktok .ct-l{color:#B5B5B5}
+.ct-card.tiktok .ct-ic{border-color:#3C3C3C;color:#FFFFFF}
+.ct-card.kakao .ct-ic{background:#FEE500;border-color:#FEE500;color:#191919;font-size:14px}
+.kakaoline{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;margin:0 0 13px;border:1px solid #FEE500;background:#FEE500;color:#191919;font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+.kakaoline .ki{font-size:14px;line-height:1}
+.kakaoline:active{background:#F5DC00}
+.ct-nums{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ct-nums a{font-size:10.5px;font-weight:700;color:var(--mut);border:1px solid var(--line);background:#FFFFFF;padding:5px 9px}
+@media(min-width:840px){
+  .frow{padding-left:20px;padding-right:20px}
+  .contact{margin:30px 20px 0}
+  .cmpbar{left:16px;right:16px}
+}
+
 </style>
 </head>
 <body>
@@ -535,6 +656,7 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
         <span class="lg-t"><span class="lg-en">KANGPRO</span><span class="lg-kr">W H E E L S</span></span>
       </a>
       <div class="top-r">
+        <button class="langbtn" id="langBtn" aria-label="Language / 언어"><i id="langFlag">🇰🇷</i><span id="langCode">KR</span></button>
         <a class="tel" href="tel:01095081076" aria-label="전화 문의 010-9508-1076"><span class="tel-ic">☎</span> 010-9508-1076</a>
         <button class="srch" id="hdrSearch" aria-label="차종·휠 검색">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.6"/><line x1="12.7" y1="12.7" x2="17" y2="17"/></svg>
@@ -544,16 +666,16 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
     <nav class="gnav" id="gnav" aria-label="카테고리">
       <button data-nav="wheels" class="on">WHEELS</button>
       <button data-nav="new">NEW</button>
-      <button data-nav="used">중고장터</button>
-      <button data-nav="car">차종검색</button>
-      <button data-nav="preview">내차미리보기</button>
+      <button data-nav="used"><span data-i18n="nav.used">중고장터</span></button>
+      <button data-nav="car"><span data-i18n="nav.car">차종검색</span></button>
+      <button data-nav="preview"><span data-i18n="nav.preview">내차미리보기</span></button>
     </nav>
   </header>
   <div class="shopbar">
-    <span class="dot"></span> 영업중
-    <span class="sep">|</span> 경상남도 김해시 가야로 444
-    <span class="sep">|</span> 매일 08:00 ~ 20:00
-    <span class="sep">|</span> 전국 택배
+    <span class="dot"></span> <span data-i18n="shop.open">영업중</span>
+    <span class="sep">|</span> <span data-i18n="shop.addr">경상남도 김해시 가야로 444</span>
+    <span class="sep">|</span> <span data-i18n="shop.hours">매일 08:00 ~ 20:00</span>
+    <span class="sep">|</span> <span data-i18n="shop.ship">전국 택배</span>
   </div>
 
   <div id="homeTop">
@@ -573,18 +695,18 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
 </section>
 
   <section class="hero">
-    <div class="hero-kicker">KANGPRO WHEELS · 김해 · 17~22인치 휠·타이어 전문</div>
-    <h1>강프로 휠 타이어에<br><span>오신 것을 환영합니다</span></h1>
+    <div class="hero-kicker" data-i18n="hero.kicker">KANGPRO WHEELS · 김해 · 17~22인치 휠·타이어 전문</div>
+    <h1><span data-i18n="hero.h1a">강프로 휠 타이어에</span><br><span data-i18n="hero.h1b">오신 것을 환영합니다</span></h1>
     <div class="hero-how">
-      <b>현대 · 기아 · 제네시스 · KG모빌리티(쌍용) · 르노 · 쉐보레 · BMW · 벤츠 · 아우디 · 폭스바겐 · 볼보 · 포르쉐 · 미니 · 테슬라 · 렉서스 · 랜드로버</b> 등 국산·수입 전 차종 지원!
-      <span class="hh-s">원하시는 차종·브랜드를 검색하거나 아래 인치를 누르면 바로 보실 수 있습니다.</span>
+      <b>현대 · 기아 · 제네시스 · KG모빌리티(쌍용) · 르노 · 쉐보레 · BMW · 벤츠 · 아우디 · 폭스바겐 · 볼보 · 포르쉐 · 미니 · 테슬라 · 렉서스 · 랜드로버</b> <span data-i18n="hero.howTail">등 국산·수입 전 차종 지원!</span>
+      <span class="hh-s" data-i18n="hero.howSub">원하시는 차종·브랜드를 검색하거나 아래 인치를 누르면 바로 보실 수 있습니다.</span>
     </div>
 
     <div class="askcard">
       <div class="ask">
-        <div class="ask-h"><i>1</i>어떤 차종을 타고 계신가요?</div>
+        <div class="ask-h"><i>1</i><span data-i18n="hero.q1">어떤 차종을 타고 계신가요?</span></div>
         <div class="askbox">
-          <input id="qTop" type="search" placeholder="예: 그랜저, 투싼, BMW 5시리즈, 벤츠 E클래스" autocomplete="off" enterkeyhint="search" aria-label="차종 또는 브랜드 검색">
+          <input id="qTop" type="search" placeholder="예: 그랜저, 투싼, BMW 5시리즈, 벤츠 E클래스" data-i18n-ph="hero.q1ph" autocomplete="off" enterkeyhint="search" aria-label="차종 또는 브랜드 검색">
           <button class="askx" id="qTopClear" hidden aria-label="검색어 지우기">✕</button>
         </div>
         <div class="askchips" id="topCarChips">
@@ -596,27 +718,27 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
           <button data-topcar="아우디">아우디</button>
           <button data-topcar="폭스바겐">폭스바겐</button>
           <button data-topcat="포터·봉고">포터·봉고</button>
-          <button data-topall="1">전체 차종</button>
+          <button data-topall="1" data-i18n="hero.all">전체 차종</button>
         </div>
       </div>
       <div class="ask">
-        <div class="ask-h"><i>2</i>원하시는 휠 인치는 몇 인치인가요?</div>
+        <div class="ask-h"><i>2</i><span data-i18n="hero.q2">원하시는 휠 인치는 몇 인치인가요?</span></div>
         <div class="askinch" id="topInchChips">
-          <button data-inchtop="전체" class="on">전체<small></small></button>
-          <button data-inchtop="12~16">16인치 이하<small></small></button>
-          <button data-inchtop="17">17인치<small></small></button>
-          <button data-inchtop="18">18인치<small></small></button>
-          <button data-inchtop="19">19인치<small></small></button>
-          <button data-inchtop="20">20인치<small></small></button>
-          <button data-inchtop="21">21인치<small></small></button>
-          <button data-inchtop="22">22인치<small></small></button>
+          <button data-inchtop="전체" class="on"><span class="il">전체</span><small></small></button>
+          <button data-inchtop="12~16"><span class="il">16인치 이하</span><small></small></button>
+          <button data-inchtop="17"><span class="il">17인치</span><small></small></button>
+          <button data-inchtop="18"><span class="il">18인치</span><small></small></button>
+          <button data-inchtop="19"><span class="il">19인치</span><small></small></button>
+          <button data-inchtop="20"><span class="il">20인치</span><small></small></button>
+          <button data-inchtop="21"><span class="il">21인치</span><small></small></button>
+          <button data-inchtop="22"><span class="il">22인치</span><small></small></button>
         </div>
       </div>
-      <button class="cta" id="ctaTop">맞춤 휠 바로 보기</button>
+      <button class="cta" id="ctaTop" data-i18n="hero.cta">맞춤 휠 바로 보기</button>
     </div>
 
     <div class="hero-tags">
-      <span>매장 즉시 장착</span><span>대품 매입 환영</span><span>전국 택배</span><span id="heroCount">보유 휠 0종</span>
+      <span data-i18n="hero.t1">매장 즉시 장착</span><span data-i18n="hero.t2">대품 매입 환영</span><span data-i18n="hero.t3">전국 택배</span><span id="heroCount">보유 휠 0종</span>
     </div>
   </section>
 
@@ -627,27 +749,27 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
       <img src="images/rack_all.jpg" alt="포터 봉고 광폭 알루미늄 휠 세트">
       <div class="promo-shade"></div>
       <div class="promo-body">
-        <span class="promo-tag hot">이달의 특가</span>
-        <h3>포터·봉고 광폭 알루미늄 휠<br>+ 신품 넥센 CP321 세트 <b>99만원</b>!</h3>
-        <p>엔진오일 교환권 · 얼라이먼트 · 무상점검 · 할인쿠폰</p>
+        <span class="promo-tag hot" data-i18n="promo.1tag">이달의 특가</span>
+        <h3 data-i18n-html="promo.1t">포터·봉고 광폭 알루미늄 휠<br>+ 신품 넥센 CP321 세트 <b>99만원</b>!</h3>
+        <p data-i18n="promo.1d">엔진오일 교환권 · 얼라이먼트 · 무상점검 · 할인쿠폰</p>
       </div>
     </div>
     <div class="promo">
       <img src="images/tires_rack.jpg" alt="미쉐린 굿이어 넥센 타이어 진열">
       <div class="promo-shade"></div>
       <div class="promo-body">
-        <span class="promo-tag">오픈 특가</span>
-        <h3>미쉐린 · 굿이어 · 넥센<br>프리미엄 타이어 <b>할인행사</b></h3>
-        <p>브랜드별 사이즈 문의 · 장착 + 밸런스 포함</p>
+        <span class="promo-tag" data-i18n="promo.2tag">오픈 특가</span>
+        <h3 data-i18n-html="promo.2t">미쉐린 · 굿이어 · 넥센<br>프리미엄 타이어 <b>할인행사</b></h3>
+        <p data-i18n="promo.2d">브랜드별 사이즈 문의 · 장착 + 밸런스 포함</p>
       </div>
     </div>
     <div class="promo">
       <img src="images/michelin_primacy.jpg" alt="미쉐린 프라이머시 타이어">
       <div class="promo-shade"></div>
       <div class="promo-body">
-        <span class="promo-tag">상시</span>
-        <h3>인치업 · 대품 <b>최고가 매입</b><br>전국 택배 / 김해 매장 즉시 장착</h3>
-        <p>18→20인치, 19→21인치 상담 환영</p>
+        <span class="promo-tag" data-i18n="promo.3tag">상시</span>
+        <h3 data-i18n-html="promo.3t">인치업 · 대품 <b>최고가 매입</b><br>전국 택배 / 김해 매장 즉시 장착</h3>
+        <p data-i18n="promo.3d">18→20인치, 19→21인치 상담 환영</p>
       </div>
     </div>
   </div>
@@ -661,20 +783,22 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
     <div class="filterwrap">
       <div class="searchrow">
         <div class="searchbox">
-          <input id="q" type="search" placeholder="내 차종 또는 휠 이름 검색 (예: 그랜저, 쏘렌토, BMW 5시리즈)" autocomplete="off" aria-label="차종 또는 휠 이름 검색">
+          <input id="q" type="search" placeholder="내 차종 또는 휠 이름 검색 (예: 그랜저, 쏘렌토, BMW 5시리즈)" data-i18n-ph="filters.qph" autocomplete="off" aria-label="차종 또는 휠 이름 검색">
         </div>
       </div>
       <div class="cats" id="cats"></div>
     </div>
+    <div class="frow" id="sortRow"></div>
+    <div class="frow" id="budgetRow"></div>
     <div id="smartBanner"></div>
     <div class="inchrow" id="inchChips"></div>
-    <button class="pcdtoggle" id="pcdToggle" aria-expanded="false"><span>PCD 직접 선택 <small>· 잘 모르시면 건너뛰셔도 됩니다</small></span><i>▾</i></button>
+    <button class="pcdtoggle" id="pcdToggle" aria-expanded="false"><span><span data-i18n="filters.pcd">PCD 직접 선택</span> <small data-i18n="filters.pcdHint">· 잘 모르시면 건너뛰셔도 됩니다</small></span><i>▾</i></button>
     <div class="chiprow" id="pcdChips" hidden><span class="lab">PCD</span></div>
     <div class="countline">
-      <span class="n">전체 <b id="cnt">0</b></span>
-      <button class="map" id="openPcdLine">차종별 안내 →</button>
+      <span class="n"><span data-i18n="filters.total">전체</span> <b id="cnt">0</b></span>
+      <button class="map" id="openPcdLine" data-i18n="filters.map">차종별 안내 →</button>
     </div>
-    <div class="pricenote"><b>1짝 가격</b><span>표시된 가격은 휠 <b>1짝(개당)</b> 기준입니다 · 4짝 세트·대품·장착 문의 <a href="tel:01095081076">010-9508-1076</a></span></div>
+    <div class="pricenote"><b data-i18n="filters.priceTag">1짝 가격</b><span data-i18n-html="filters.priceNote">표시된 가격은 휠 <b>1짝(개당)</b> 기준입니다 · 4짝 세트·대품·장착 문의 <a href="tel:01095081076">010-9508-1076</a></span></div>
     <div id="activePcd"></div>
     <div class="grid" id="grid"></div>
     <div class="morewrap" id="moreWrap"></div>
@@ -683,19 +807,36 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
 
   <section id="view-pcd" hidden>
     <div class="sec-head">
-      <h2>차종별 휠 안내</h2>
-      <p>내 차에 맞는 휠을 찾는 가장 빠른 방법. 차종을 누르면 바로 휠을 볼 수 있습니다.</p>
+      <h2 data-i18n="pcd.title">차종별 휠 안내</h2>
+      <p data-i18n="pcd.sub">내 차에 맞는 휠을 찾는 가장 빠른 방법. 차종을 누르면 바로 휠을 볼 수 있습니다.</p>
     </div>
     <div class="pcdlist" id="pcdlist"></div>
-    <div class="note">※ 차량 연식·트림·순정 휠 옵션에 따라 PCD가 다를 수 있습니다. 정확한 장착 가능 여부는 매장(010-9508-1076)으로 확인해 주세요.</div>
+    <div class="note" data-i18n="pcd.note">※ 차량 연식·트림·순정 휠 옵션에 따라 PCD가 다를 수 있습니다. 정확한 장착 가능 여부는 매장(010-9508-1076)으로 확인해 주세요.</div>
   </section>
 
   <section id="view-orders" hidden>
     <div class="sec-head">
-      <h2>주문내역</h2>
-      <p>미니앱으로 접수된 견적·주문입니다. 상태를 바꾸면 이 기기에 바로 저장됩니다.</p>
+      <h2 data-i18n="orders.title">주문내역</h2>
+      <p data-i18n="orders.sub">미니앱으로 접수된 견적·주문입니다. 상태를 바꾸면 이 기기에 바로 저장됩니다.</p>
     </div>
     <div class="orderwrap" id="orderlist"></div>
+  </section>
+
+  <section class="contact" aria-label="contact">
+    <div class="ct-head">
+      <h2 data-i18n="contact.title">빠른 상담 & 실제 장착 영상</h2>
+      <p data-i18n="contact.sub">궁금한 점은 전화로 바로 물어보세요. 실제 장착 영상은 TikTok에서 보실 수 있습니다.</p>
+    </div>
+    <div class="ct-grid">
+      <a class="ct-card" href="tel:01079882008"><span class="ct-ic">☎</span><span class="ct-t"><span class="ct-k">010-7988-2008</span><span class="ct-l" data-i18n="contact.tel">매장 직통 · 상담/견적</span></span></a>
+      <a class="ct-card kakao" href="https://pf.kakao.com/_ayBXn" target="_blank" rel="noopener"><span class="ct-ic">💬</span><span class="ct-t"><span class="ct-k">KakaoTalk</span><span class="ct-l" data-i18n="ct.kakao">카카오톡 상담</span></span></a>
+      <a class="ct-card tiktok" href="https://www.tiktok.com/@gimhediskabalon" target="_blank" rel="noopener"><span class="ct-ic">♪</span><span class="ct-t"><span class="ct-k">@gimhediskabalon</span><span class="ct-l" data-i18n="contact.tiktok">실제 장착 영상 보기</span></span></a>
+    </div>
+    <div class="ct-nums">
+      <a href="tel:01095081076">010-9508-1076</a>
+      <a href="tel:01053561076">010-5356-1076</a>
+      <span class="ct-l" style="align-self:center" data-i18n="contact.num2">앱·문자 주문</span>
+    </div>
   </section>
 
   <footer class="foot">
@@ -717,16 +858,16 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
     </div>
     <div class="foot-cols">
       <div>
-        <h4>COMPANY INFO</h4>
-        <p>강프로 휠 타이어<br>경상남도 김해시 가야로 444<br>영업시간 매일 08:00 – 20:00</p>
+        <h4 data-i18n="footer.company">COMPANY INFO</h4>
+        <p data-i18n-html="footer.addr">강프로 휠 타이어<br>경상남도 김해시 가야로 444<br>영업시간 매일 08:00 – 20:00</p>
       </div>
       <div>
-        <h4>CONTACT US</h4>
-        <p><a href="tel:01095081076">010-9508-1076</a> · <a href="tel:01053561076">010-5356-1076</a><br>전화 상담 · 견적 문의<br>전국 택배 / 김해 매장 장착</p>
+        <h4 data-i18n="footer.contact">CONTACT US</h4>
+        <p data-i18n-html="footer.contactP"><a href="tel:01095081076">010-9508-1076</a> · <a href="tel:01053561076">010-5356-1076</a><br>전화 상담 · 견적 문의<br>전국 택배 / 김해 매장 장착</p>
       </div>
       <div>
-        <h4>SERVICE</h4>
-        <p>휠 · 타이어 장착<br>인치업 (18→20, 19→21)<br>대품 최고가 매입</p>
+        <h4 data-i18n="footer.service">SERVICE</h4>
+        <p data-i18n-html="footer.serviceP">휠 · 타이어 장착<br>인치업 (18→20, 19→21)<br>대품 최고가 매입</p>
       </div>
     </div>
     <div class="foot-bot">© 2026 KANGPRO WHEELS All Rights Reserved.</div>
@@ -736,20 +877,26 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
 
 <nav class="tabbar">
   <div class="tabbar-in">
-    <button class="tabbtn on" data-tab="catalog"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.2" y="3.2" width="5.6" height="5.6"/><rect x="11.2" y="3.2" width="5.6" height="5.6"/><rect x="3.2" y="11.2" width="5.6" height="5.6"/><rect x="11.2" y="11.2" width="5.6" height="5.6"/></svg></span>휠 카탈로그</button>
-    <button class="tabbtn" data-tab="pcd"><span class="ic"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M3 12.4l1.7-4.3A2.2 2.2 0 016.7 6.7h8.6a2.2 2.2 0 012 1.4l1.7 4.3"/><path d="M3 12.4h16V16h-2.2"/><path d="M5.2 16H3v-3.6"/><circle cx="7.2" cy="14.6" r="1.5"/><circle cx="14.8" cy="14.6" r="1.5"/></svg></span>차종별 안내</button>
-    <button class="tabbtn" data-tab="orders"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5.5h11"/><path d="M4.5 10h11"/><path d="M4.5 14.5h7"/></svg></span>주문내역<span class="bub" id="obadge" hidden>0</span></button>
+    <button class="tabbtn on" data-tab="catalog"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.2" y="3.2" width="5.6" height="5.6"/><rect x="11.2" y="3.2" width="5.6" height="5.6"/><rect x="3.2" y="11.2" width="5.6" height="5.6"/><rect x="11.2" y="11.2" width="5.6" height="5.6"/></svg></span><span data-i18n="tab.catalog">휠 카탈로그</span></button>
+    <button class="tabbtn" data-tab="pcd"><span class="ic"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M3 12.4l1.7-4.3A2.2 2.2 0 016.7 6.7h8.6a2.2 2.2 0 012 1.4l1.7 4.3"/><path d="M3 12.4h16V16h-2.2"/><path d="M5.2 16H3v-3.6"/><circle cx="7.2" cy="14.6" r="1.5"/><circle cx="14.8" cy="14.6" r="1.5"/></svg></span><span data-i18n="tab.pcd">차종별 안내</span></button>
+    <button class="tabbtn" data-tab="orders"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5.5h11"/><path d="M4.5 10h11"/><path d="M4.5 14.5h7"/></svg></span><span data-i18n="tab.orders">주문내역</span><span class="bub" id="obadge" hidden>0</span></button>
   </div>
 </nav>
 
 <button class="fab" id="fab">빠른 견적</button>
+
+<div class="cmpbar" id="cmpBar" hidden>
+  <span class="cbtxt" id="cmpBarTxt">선택됨 0/3</span>
+  <button class="cbgo" id="cmpGo" data-i18n="cmp.go">비교하기</button>
+  <button class="cbx" id="cmpClear" aria-label="clear selection">✕</button>
+</div>
 
 <!-- detail sheet -->
 <div class="sheet" id="sheet-detail">
   <div class="backdrop" data-close></div>
   <div class="panel">
     <div class="grab"></div>
-    <div class="shead"><h2>휠 상세</h2><button class="sclose" data-close>✕</button></div>
+    <div class="shead"><h2 data-i18n="detail.title">휠 상세</h2><button class="sclose" data-close>✕</button></div>
     <div id="detailBody"></div>
   </div>
 </div>
@@ -759,16 +906,16 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
   <div class="backdrop" data-close></div>
   <div class="panel">
     <div class="grab"></div>
-    <div class="shead"><h2>주문 / 견적 요청</h2><button class="sclose" data-close>✕</button></div>
+    <div class="shead"><h2 data-i18n="order.title">주문 / 견적 요청</h2><button class="sclose" data-close>✕</button></div>
     <div id="selwheel"></div>
     <form id="orderForm" novalidate>
       <div class="field">
-        <label>차종 <small>*</small></label>
-        <input class="inp" id="f-car" placeholder="예) 그랜저 IG, BMW 520d, 포터2" autocomplete="off">
-        <div class="carhint" id="carHint" hidden>검색하신 차종이 자동 입력되었습니다 · 수정하셔도 됩니다</div>
+        <label data-i18n="order.car">차종 *</label>
+        <input class="inp" id="f-car" placeholder="예) 그랜저 IG, BMW 520d, 포터2" data-i18n-ph="order.carPh" autocomplete="off">
+        <div class="carhint" id="carHint" hidden data-i18n="order.carHint">검색하신 차종이 자동 입력되었습니다 · 수정하셔도 됩니다</div>
       </div>
       <div class="field">
-        <label>희망 인치</label>
+        <label data-i18n="order.inch">희망 인치</label>
         <select class="inp" id="f-inch">
           <option value="17">17인치</option><option value="18">18인치</option><option value="19" selected>19인치</option>
           <option value="20">20인치</option><option value="21">21인치</option><option value="22">22인치</option>
@@ -776,43 +923,61 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
         </select>
       </div>
       <div class="field">
-        <label>타이어 패키지</label>
+        <label data-i18n="order.tire">타이어 패키지</label>
         <div class="seg" id="segTire">
           <button type="button" class="on" data-v="휠 단품만">휠 단품만</button>
-          <button type="button" data-v="신품 타이어 세트">신품 타이어 세트</button>
-          <button type="button" data-v="중고 A급 타이어 세트">중고 A급 타이어 세트</button>
+          <button type="button" data-v="중고 타이어 포함(상담)">중고 타이어 포함(상담)</button>
+          <button type="button" data-v="신품 타이어 포함(상담)">신품 타이어 포함(상담)</button>
         </div>
       </div>
       <div class="field">
-        <label>대품 (기존 휠)</label>
+        <label data-i18n="order.trade">대품 (기존 휠)</label>
         <div class="seg two" id="segTrade">
-          <button type="button" class="on" data-v="대품 있음 (추가 할인)">대품 있음 (추가 할인)</button>
-          <button type="button" data-v="대품 없음">대품 없음</button>
+          <button type="button" class="on" data-v="대품 없음">대품 없음</button>
+          <button type="button" data-v="대품 있음 (상태에 따라 추가 할인)">대품 있음 (상태에 따라 추가 할인)</button>
         </div>
       </div>
       <div class="field">
-        <label>장착 방법</label>
+        <label data-i18n="order.service">장착 방법</label>
         <div class="seg two" id="segService">
           <button type="button" class="on" data-v="김해 매장 방문 장착">김해 매장 방문 장착</button>
-          <button type="button" data-v="전국 택배 배송">전국 택배 배송</button>
+          <button type="button" data-v="전국 택배 발송">전국 택배 발송</button>
         </div>
       </div>
+      <div class="visitbox" id="visitBox" hidden>
+        <div class="vb-h"><span data-i18n="order.visitDay">방문 희망일</span><small data-i18n="order.visitNote">매장 방문 장착을 선택하시면 예약 시간을 남길 수 있습니다.</small></div>
+        <div class="seg" id="visitDaySeg">
+          <button type="button" data-vday="today" data-i18n="vday.today">오늘</button>
+          <button type="button" data-vday="tomorrow" data-i18n="vday.tomorrow">내일</button>
+          <button type="button" data-vday="weekend" data-i18n="vday.weekend">이번 주말</button>
+          <button type="button" data-vday="pick" data-i18n="vday.pick">날짜 선택</button>
+        </div>
+        <input class="inp" type="date" id="f-visitdate" aria-label="visit date">
+        <div class="vb-h" style="margin-top:10px"><span data-i18n="order.visitTime">희망 시간대</span></div>
+        <div class="seg" id="visitTimeSeg">
+          <button type="button" data-v="오전 08:00~12:00" data-i18n="slot.1">오전 08:00~12:00</button>
+          <button type="button" data-v="오후 12:00~16:00" data-i18n="slot.2">오후 12:00~16:00</button>
+          <button type="button" data-v="오후 16:00~20:00" data-i18n="slot.3">오후 16:00~20:00</button>
+        </div>
+      </div>
+      <div id="orderCalc"></div>
       <div class="field">
-        <label>연락처 <small>*</small></label>
+        <label data-i18n="order.phone">연락처 *</label>
         <input class="inp" id="f-phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
       </div>
       <div class="field">
-        <label>요청사항</label>
-        <textarea class="inp" id="f-note" placeholder="예) 21인치로 인치업 희망, 색상은 무광 블랙, 토요일 오후 방문"></textarea>
+        <label data-i18n="order.note">요청사항</label>
+        <textarea class="inp" id="f-note" placeholder="예) 21인치로 인치업 희망, 색상은 무광 블랙, 토요일 오후 방문" data-i18n-ph="order.notePh"></textarea>
       </div>
       <div class="bankbox">
-        <div class="bk-top"><span class="bk-tag">입금계좌 안내</span><button type="button" class="bk-copy" data-copybank>계좌 복사</button></div>
-        <div class="bk-main">새마을금고 · 예금주 강정훈</div>
+        <div class="bk-top"><span class="bk-tag" data-i18n="order.bankTag">입금계좌 안내</span><button type="button" class="bk-copy" data-copybank data-i18n="order.bankCopy">계좌 복사</button></div>
+        <div class="bk-main" data-i18n="order.bankHolder">새마을금고 · 예금주 강정훈</div>
         <div class="bk-num">9003-3092-5694-1</div>
-        <div class="bk-sub">입금자명은 주문자 성함 또는 연락처 뒤 4자리로 보내주세요.</div>
+        <div class="bk-sub" data-i18n="order.bankSub">입금자명은 주문자 성함 또는 연락처 뒤 4자리로 보내주세요.</div>
       </div>
-      <button class="submit" type="submit">주문 / 견적 요청 보내기</button>
-      <div class="formnote">접수 후 매장에서 확인 전화를 드립니다 · 010-9508-1076 / 010-5356-1076</div>
+      <button class="submit" type="submit" data-i18n="order.submit">주문 / 견적 요청 보내기</button>
+      <div class="formnote" data-i18n="order.formNote">접수 후 매장에서 확인 전화를 드립니다 · 010-9508-1076 / 010-5356-1076</div>
+      <a class="kakaoline" href="https://pf.kakao.com/_ayBXn" target="_blank" rel="noopener"><span class="ki">💬</span><span data-i18n="ct.kakao">카카오톡 상담</span></a>
     </form>
   </div>
 </div>
@@ -825,26 +990,47 @@ pre.plain{margin:0 0 14px;padding:12px 13px;border:1px solid var(--line);backgro
     <div class="receipt">
       <div class="rcheck">
         <div class="ic">✓</div>
-        <h2>견적 요청 접수 완료</h2>
-        <p>아래 계좌로 입금하시거나 주문서를 보내주세요.<br>매장에서 확인 후 연락드립니다.</p>
+        <h2 data-i18n="receipt.title">견적 요청 접수 완료</h2>
+        <p data-i18n-html="receipt.sub">아래 계좌로 입금하시거나 주문서를 보내주세요.<br>매장에서 확인 후 연락드립니다.</p>
       </div>
       <div class="bankbox">
         <div class="bk-top"><span class="bk-tag">입금계좌 안내</span><button type="button" class="bk-copy" data-copybank>계좌 복사</button></div>
         <div class="bk-main">새마을금고 · 예금주 강정훈</div>
         <div class="bk-num">9003-3092-5694-1</div>
-        <div class="bk-sub">입금 후 매장(010-9508-1076)으로 연락 주시면 빠르게 확인해 드립니다.</div>
+        <div class="bk-sub" data-i18n="receipt.bankSub">입금 후 매장(010-9508-1076)으로 연락 주시면 빠르게 확인해 드립니다.</div>
       </div>
       <div class="rbox" id="receiptBody"></div>
       <pre class="plain" id="orderPlain"></pre>
       <div class="ractions">
-        <button class="primary" id="smsBtn" type="button">문자로 주문서 보내기 (010-9508-1076)</button>
-        <a class="second" href="tel:01095081076">매장 바로 전화 010-9508-1076</a>
-        <a class="second" href="tel:01053561076">상담 바로 전화 010-5356-1076</a>
-        <button class="second" id="copyBtn" type="button">주문서 복사 (문자에 붙여넣기)</button>
+        <button class="primary" id="smsBtn" type="button" data-i18n="receipt.sms">문자로 주문서 보내기 (010-9508-1076)</button>
+        <a class="second" href="tel:01095081076" data-i18n="receipt.call">매장 바로 전화 010-9508-1076</a>
+        <a class="second" href="tel:01053561076" data-i18n="receipt.call2">상담 바로 전화 010-5356-1076</a>
+        <a class="second kakao" href="https://pf.kakao.com/_ayBXn" target="_blank" rel="noopener"><span style="margin-right:6px">💬</span><span data-i18n="ct.kakao">카카오톡 상담</span></a>
+        <button class="second" id="copyBtn" type="button" data-i18n="receipt.copy">주문서 복사 (문자에 붙여넣기)</button>
         <a class="third" href="prompt:강프로 휠 타이어 미니앱에서 새 주문/견적 요청을 보냈습니다. 확인해 주세요!">피클 채팅으로 보내기</a>
       </div>
-      <button class="rdone" data-close>닫기</button>
+      <button class="rdone" data-close data-i18n="receipt.close">닫기</button>
     </div>
+  </div>
+</div>
+
+<!-- language sheet -->
+<div class="sheet" id="sheet-lang">
+  <div class="backdrop" data-close></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="shead"><h2>LANGUAGE</h2><button class="sclose" data-close>✕</button></div>
+    <div class="langlist" id="langList"></div>
+  </div>
+</div>
+
+<!-- compare sheet -->
+<div class="sheet" id="sheet-compare">
+  <div class="backdrop" data-close></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="shead"><h2 data-i18n="cmp.title">상품 비교</h2><button class="sclose" data-close>✕</button></div>
+    <div id="cmpBody"></div>
   </div>
 </div>
 
@@ -856,7 +1042,7 @@ const CATS = [['전체','전체'],['국내 승용','국내 승용'],['국내 SUV
 const INCHES = [['전체','전체'],['12~16','16인치 이하'],['17','17인치'],['18','18인치'],['19','19인치'],['20','20인치'],['21','21인치'],['22','22인치'],['23~24','23인치 이상']];
 const PCDS = ['전체 PCD','114.3 5H','114.3 4H','112 5H','120 5H','139.7 6H','130 5H','108 5H','105 5H','114.3 6H','기타/화물'];
 const PHONE = '01095081076';
-const state = {cat:'전체', inch:'전체', pcd:'전체 PCD', q:'', exact:null, car:null, carKey:'', qRest:'', alt:[], tag:'', limit:30};
+const state = {cat:'전체', inch:'전체', pcd:'전체 PCD', q:'', exact:null, car:null, carKey:'', qRest:'', alt:[], tag:'', limit:30, sort:'default', budget:'all', favOnly:false};
 const PAGE_SIZE=30;
 
 const $ = (s,el)=> (el||document).querySelector(s);
@@ -864,22 +1050,24 @@ const $$ = (s,el)=> Array.from((el||document).querySelectorAll(s));
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nfmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const won = n => nfmt(n)+'원';
-const priceText = w => (w && w.pr) ? '1짝 '+won(w.pr) : '특가 문의';
+const priceText = w => (w && w.pr) ? (t('unit.onePiece')+' '+won(w.pr)) : t('price.ask');
 /* ---------- 재고 · 금액 (잔여 3짝 이하일 때는 4짝 금액을 보여주지 않습니다) ---------- */
 function stockNum(w){ const n=w?w.st:0; return (typeof n==='number'&&n>0)?n:0; }
 function isSoldOut(w){ return !!w && (w.st==='sold'||w.st==='품절'); }
 function lowStock(w){ const n=stockNum(w); return n>0 && n<4; }
-function packLabel(w){ return lowStock(w) ? ('잔여 '+stockNum(w)+'짝 기준') : '4짝 기준'; }
+/* 주문 메일은 매장(한국)이 읽으므로 금액 표기는 항상 한국어로 씁니다 */
+function packLabelKR(w){ return lowStock(w) ? ('잔여 '+stockNum(w)+'짝 기준') : '4짝 기준'; }
+function packLabel(w){ if(!w||!w.pr) return ''; return lowStock(w) ? t('pack.rest',{n:stockNum(w)}) : t('pack.four'); }
 function packTotal(w){ if(!w||!w.pr) return 0; return lowStock(w) ? w.pr*stockNum(w) : w.pr*4; }
 function packLine(w){
   if(!w||!w.pr) return '';
-  return lowStock(w) ? ('잔여 '+stockNum(w)+'짝 기준 '+won(packTotal(w))) : ('4짝 '+won(packTotal(w)));
+  return lowStock(w) ? t('pack.restLine',{n:stockNum(w),p:won(packTotal(w))}) : t('pack.fourLine',{p:won(packTotal(w))});
 }
 function packNote(w){
-  if(!w||!w.pr) return '매장 재고 상품입니다 · 010-9508-1076로 문의해 주세요';
+  if(!w||!w.pr) return t('pack.noteShop');
   return lowStock(w)
-    ? ('잔여 '+stockNum(w)+'짝 기준 '+won(packTotal(w))+' · 4짝(한대분) 주문은 재고 확인 후 안내')
-    : ('4짝 한대분 기준 '+won(packTotal(w))+' · 대품/장착 별도 상담');
+    ? t('pack.noteRest',{n:stockNum(w),p:won(packTotal(w))})
+    : t('pack.noteFour',{p:won(packTotal(w))});
 }
 
 /* ---------- car model → PCD smart search ---------- */
@@ -1148,6 +1336,7 @@ function pickCar(ent){
 function resetAllFilters(){
   state.cat='전체'; state.pcd='전체 PCD'; state.exact=null; state.inch='전체';
   state.car=null; state.carKey=''; state.qRest=''; state.alt=[]; state.q=''; state.tag=''; state.limit=PAGE_SIZE;
+  state.budget='all'; state.favOnly=false;
   setSearchText(''); syncFilters(); render();
 }
 function markTopCar(){
@@ -1241,10 +1430,19 @@ function toast(msg){
 }
 
 /* ---------- filters ---------- */
+function inchLabel(v){
+  if(v==='전체') return t('budget.all');
+  if(v==='12~16') return LANG==='KR' ? '16인치 이하' : ('≤ '+t('unit.inch',{n:16}));
+  if(v==='23~24') return LANG==='KR' ? '23인치 이상' : ('23"+');
+  return t('unit.inch',{n:v});
+}
+const CAT_I18N={'전체':'budget.all','국내 승용':'cat.domestic','국내 SUV/RV':'cat.domSuv','포터·봉고':'cat.truck','수입 승용':'cat.import','수입 SUV/밴':'cat.importSuv','매장 보유':'cat.shop'};
+function catLabel(v){ return (LANG==='KR') ? v : t(CAT_I18N[v]||v); }
 function buildFilters(){
-  $('#cats').innerHTML = CATS.map(([v,l])=>`<button class="cat${v===state.cat?' on':''}" data-cat="${esc(v)}">${esc(l)}</button>`).join('');
-  $('#inchChips').innerHTML = INCHES.map(([v,l])=>`<button class="chip" data-inch="${v}">${l}<i class="n"></i></button>`).join('');
+  $('#cats').innerHTML = CATS.map(([v])=>`<button class="cat${v===state.cat?' on':''}" data-cat="${esc(v)}">${esc(catLabel(v))}</button>`).join('');
+  $('#inchChips').innerHTML = INCHES.map(([v])=>`<button class="chip" data-inch="${esc(v)}">${esc(inchLabel(v))}<i class="n"></i></button>`).join('');
   $('#pcdChips').innerHTML = '<span class="lab">PCD</span>'+PCDS.map(p=>`<button class="chip${p===state.pcd?' on':''}" data-pcd="${esc(p)}">${esc(p)}</button>`).join('');
+  renderSortBudget();
   syncInchCounts();
 }
 function syncFilters(){
@@ -1252,6 +1450,7 @@ function syncFilters(){
   $$('#pcdChips .chip').forEach(b=>b.classList.toggle('on', b.dataset.pcd===state.pcd));
   syncInchCounts();
   markTopCar();
+  syncSortBudget();
 }
 /* inch helpers */
 function inchMatch(w,v){
@@ -1305,6 +1504,8 @@ function afterFilterChange(){
 }
 function passNoInch(w){
   if(!tagOk(w)) return false;
+  if(!budgetOk(w)) return false;
+  if(state.favOnly && !isFav(w.id)) return false;
   if(state.cat!=='전체' && w.g!==state.cat && w.g.indexOf(state.cat)<0) return false;
   if(state.exact){ if(w.p!==state.exact) return false; }
   else if(state.pcd!=='전체 PCD' && w.k!==state.pcd) return false;
@@ -1340,25 +1541,31 @@ function bg(w){
 }
 function card(w){
   const used=/중고/.test(w.b||'');
-  const isSold=w.st==='sold';
-  const badge = w.i ? `<span class="badge inch">${w.i}인치</span>` : (w.shop ? `<span class="badge shopb">매장 보유</span>` : `<span class="badge shopb">인치 문의</span>`);
-  const soldBadge = isSold ? '<span class="badge soldb">SOLD OUT</span>' : '';
+  const isSold=isSoldOut(w);
+  const badge = w.i ? `<span class="badge inch">${esc(inchTxt(w.i))}</span>` : (w.shop ? `<span class="badge shopb">${esc(t('card.shop'))}</span>` : `<span class="badge shopb">${esc(t('card.inchAsk'))}</span>`);
+  const soldBadge = isSold ? `<span class="badge soldb">${esc(t('card.sold'))}</span>` : '';
   const stockTag = isSold
-    ? '<span class="bd sold">품절</span>'
-    : (typeof w.st==='number' && w.st>0 ? `<span class="bd stock">잔여 ${w.st}짝</span>` : '');
+    ? `<span class="bd sold">${esc(t('card.soldTag'))}</span>`
+    : (typeof w.st==='number' && w.st>0 ? `<span class="bd stock">${esc(t('card.stock',{n:w.st}))}</span>` : '');
   const tags = (used
-    ? '<span class="bd used">중고</span>'
-    : (w.shop ? '<span class="bd new">매장보유</span>' : '<span class="bd new">신품</span>')) + stockTag;
+    ? `<span class="bd used">${esc(t('card.used'))}</span>`
+    : (w.shop ? `<span class="bd new">${esc(t('card.shopTag'))}</span>` : `<span class="bd new">${esc(t('card.new'))}</span>`)) + stockTag;
+  const fv=isFav(w.id), cp=cmpHas(w.id);
   return `<article class="card${isSold?' is-sold':''}" data-id="${esc(w.id)}">
-    <div class="thumb"><div class="wimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)} ${esc(w.s)}"></div>${badge}${soldBadge}</div>
+    <div class="thumb"><div class="wimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)} ${esc(w.s)}"></div>${badge}${soldBadge}
+      <button class="favbtn${fv?' on':''}" data-fav="${esc(w.id)}" aria-label="${esc(t('fav.add'))}" aria-pressed="${fv?'true':'false'}">${fv?'♥':'♡'}</button>
+    </div>
     <div class="cbody">
       <div class="badges">${tags}</div>
       <div class="cname">${esc(w.b)}</div>
-      <div class="cmeta">${w.i?w.i+'인치':'인치 문의'} · <b>${esc(w.p)}</b></div>
+      <div class="cmeta">${w.i?esc(inchTxt(w.i)):esc(t('card.inchAsk'))} · <b>${esc(w.p)}</b></div>
       <div class="cspec">${esc(w.s||w.col)}${w.s&&w.col?'<span class="col"> · '+esc(w.col)+'</span>':''}</div>
-      <div class="cprice"><span class="cpk">1짝</span>${w.pr?`<span class="cpv">${nfmt(w.pr)}<em>원</em></span>`:'<span class="cpv ask">특가 문의</span>'}</div>
+      <div class="cprice"><span class="cpk">${esc(t('unit.onePiece'))}</span>${w.pr?`<span class="cpv">${nfmt(w.pr)}<em>원</em></span>`:`<span class="cpv ask">${esc(t('price.ask'))}</span>`}</div>
       ${w.pr?`<div class="c4">${esc(packLine(w))}</div>`:''}
-      <button class="cquote" data-quote="${esc(w.id)}">자세히 보기 · 주문</button>
+      <div class="cfoot">
+        <button class="cquote" data-quote="${esc(w.id)}">${esc(t('card.detail'))}</button>
+        <button class="cmpbtn${cp?' on':''}" data-cmp="${esc(w.id)}" aria-label="${esc(t('cmp.add'))}" aria-pressed="${cp?'true':'false'}">⇄</button>
+      </div>
     </div>
   </article>`;
 }
@@ -1367,9 +1574,16 @@ function sortWheels(list){
   const bk=brandKeyOf(state.car);
   const rx=bk?BRAND_SIGS[bk]:null;
   const score=w=>rx?(rx.test((w.b||'')+' '+(w.c||'')+' '+(w.s||'')+' '+(w.col||''))?1:0):0;
+  const mode=state.sort||'default';
   return list.slice().sort((a,b)=>{
     const as=isSoldOut(a)?1:0, bs=isSoldOut(b)?1:0;
-    if(as!==bs) return as-bs;
+    if(as!==bs) return as-bs;                      /* 품절은 항상 마지막 */
+    if(mode==='asc'||mode==='desc'){
+      const ap=a.pr||0, bp=b.pr||0;
+      const an=ap?0:1, bn=bp?0:1;
+      if(an!==bn) return an-bn;                    /* 가격 문의 상품은 가격 정렬에서 뒤로 */
+      if(ap!==bp) return mode==='asc' ? (ap-bp) : (bp-ap);
+    }
     return score(b)-score(a);
   });
 }
@@ -1382,24 +1596,26 @@ function render(){
   const mw=$('#moreWrap');
   if(mw){
     mw.innerHTML = rest>0
-      ? `<button class="morebtn" id="moreBtn">더 보기 <small>(남은 ${nfmt(rest)}개)</small></button><span class="morehint">30개씩 불러옵니다 · 이 조건에 총 ${nfmt(all.length)}개</span>`
-      : (all.length>PAGE_SIZE?`<span class="morehint">마지막 휠까지 모두 보셨습니다 · 총 ${nfmt(all.length)}개</span>`:'');
+      ? `<button class="morebtn" id="moreBtn">${esc(t('more.more'))} <small>(${esc(t('more.left',{n:nfmt(rest)}))})</small></button><span class="morehint">${esc(t('more.hint',{n:nfmt(all.length)}))}</span>`
+      : (all.length>PAGE_SIZE?`<span class="morehint">${esc(t('more.end',{n:nfmt(all.length)}))}</span>`:'');
   }
   const empty=$('#empty');
   empty.hidden=all.length>0;
   if(!all.length){
-    const extra=state.qRest?`&lsquo;${esc(state.qRest)}&rsquo; 조건에 `:'';
-    empty.innerHTML = (state.car
-      ? `<b></b>&ldquo;${esc(state.car.name)}&rdquo; 장착 휠 중 ${extra}맞는 항목이 없습니다.<br>다른 차종·인치로 다시 찾아보시겠어요?`
-      : `<b></b>조건에 맞는 휠이 없습니다.<br>아래 버튼을 누르면 전체 휠을 다시 보여드립니다.`)
-      + '<button class="resetall" id="resetAll">전체 조건 초기화 (모두 보기)</button>'
-      + '<span class="hintsmall">찾으시는 휠이 없으면 매장 010-9508-1076으로 문의해 주세요</span>';
+    let msg;
+    if(state.favOnly) msg=t('empty.fav');
+    else if(state.car) msg=t('empty.car',{name:esc(state.car.name)})+'<br>'+t('empty.suggest');
+    else msg=t('empty.basic')+'<br>'+t('empty.suggest');
+    empty.innerHTML = `<b></b>${msg}`
+      + `<button class="resetall" id="resetAll">${esc(t('empty.reset'))}</button>`
+      + `<span class="hintsmall">${esc(t('empty.ask'))}</span>`;
   }
   const ap=$('#activePcd');
   if(state.exact){
-    ap.innerHTML=`<div class="activepcd">PCD <b>${esc(state.exact)}</b> 차종만 보는 중 · ${all.length}종<button id="clearExact">해제 ✕</button></div>`;
+    ap.innerHTML=`<div class="activepcd">PCD <b>${esc(state.exact)}</b> ${esc(t('pcd.only'))} · ${all.length}<button id="clearExact">${esc(t('pcd.release'))} ✕</button></div>`;
   } else ap.innerHTML='';
   syncInchCounts();
+  syncSortBudget();
   renderSmart();
 }
 
@@ -1412,20 +1628,20 @@ function renderSmart(){
   const cnt={};
   base.forEach(w=>{ const b=bucketInch(w.i); cnt[b]=(cnt[b]||0)+1; });
   const tot=base.length;
-  const items=[['전체','전체',tot]];
-  ['17','18','19','20','21','22'].forEach(v=>items.push([v,v+'인치',cnt[v]||0]));
-  INCHES.forEach(([v,l])=>{ if((v==='12~16'||v==='23~24') && cnt[v]) items.push([v,l,cnt[v]]); });
-  const btn=([v,l,n])=>`<button class="qi${state.inch===v?' on':''}${n?'':' off'}" data-qinch="${v}"${n?'':' disabled'}><b>${l}</b><i>${n?n+'종':'없음'}</i></button>`;
+  const items=[['전체',t('budget.all'),tot]];
+  ['17','18','19','20','21','22'].forEach(v=>items.push([v,t('unit.inch',{n:v}),cnt[v]||0]));
+  INCHES.forEach(([v])=>{ if((v==='12~16'||v==='23~24') && cnt[v]) items.push([v,inchLabel(v),cnt[v]]); });
+  const btn=([v,l,n])=>`<button class="qi${state.inch===v?' on':''}${n?'':' off'}" data-qinch="${v}"${n?'':' disabled'}><b>${esc(l)}</b><i>${n?esc(t('smart.cnt',{n:n})):esc(t('smart.none2'))}</i></button>`;
   const quick=`<div class="quick">${items.map(btn).join('')}</div>`;
   const alts=(state.alt&&state.alt.length)
-    ? `<div class="alts"><span>다른 차종</span>${state.alt.map(n=>`<button class="alt" data-setcar="${esc(n)}">${esc(n)}</button>`).join('')}</div>`
+    ? `<div class="alts"><span>${esc(t('smart.alts'))}</span>${state.alt.map(n=>`<button class="alt" data-setcar="${esc(n)}">${esc(n)}</button>`).join('')}</div>`
     : '';
   box.innerHTML=`<div class="smart">
-    <button class="x" id="smartClear" aria-label="차종 검색 해제">✕</button>
-    <div class="hd"><em>${esc(e.name)}</em> 장착 가능 휠</div>
-    <div class="pcdline">볼트 규격 <b>${esc(e.label)}</b>${e.note?`<small>${esc(e.note)}</small>`:''}</div>
-    ${tot ? quick+'<div class="hint">인치를 누르면 아래 목록이 바로 바뀝니다</div>'
-          : `<div class="none">해당 PCD 휠 재고를 확인해 드립니다 · <a href="tel:${PHONE}">010-9508-1076</a></div>`}
+    <button class="x" id="smartClear" aria-label="${esc(t('smart.clear'))}">✕</button>
+    <div class="hd">${t('smart.hd',{name:'<em>'+esc(e.name)+'</em>'})}</div>
+    <div class="pcdline">${esc(t('smart.pcd'))} <b>${esc(e.label)}</b>${e.note?`<small>${esc(e.note)}</small>`:''}</div>
+    ${tot ? quick+'<div class="hint">'+esc(t('smart.hint'))+'</div>'
+          : `<div class="none">${esc(t('smart.none'))} · <a href="tel:${PHONE}">010-9508-1076</a></div>`}
     ${alts}
   </div>`;
 }
@@ -1699,6 +1915,39 @@ function rerenderPv(w){
   pvBind(w);
 }
 
+let detailWheel=null;
+function renderDetailBody(w){
+  const title=[(w.i?esc(inchTxt(w.i)):''), esc(w.b), (w.c?esc(w.c):'')].filter(Boolean).join(' <b>|</b> ');
+  const stockLabel = isSoldOut(w)
+    ? '<span style="color:#B91C1C;font-weight:800">'+esc(t('detail.soldLabel'))+'</span>'
+    : (typeof w.st==='number' && w.st>0 ? '<span style="color:#B45309;font-weight:800">'+esc(t('card.stock',{n:w.st}))+'</span>' : esc(t('detail.inStock')));
+  const fv=isFav(w.id), cp=cmpHas(w.id);
+  $('#detailBody').innerHTML=`
+    <div class="dphoto"><div class="wimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)}"></div></div>
+    <h3 class="dtitle">${title}</h3>
+    <div class="dsub">${esc(w.col||w.s||w.g)}${(w.col&&w.s)?' · '+esc(w.s):''}</div>
+    <div class="drow2">
+      <button class="dside2${fv?' on':''}" data-fav="${esc(w.id)}" aria-pressed="${fv?'true':'false'}">${fv?'♥':'♡'} ${esc(t('fav.add'))}</button>
+      <button class="dside2${cp?' on':''}" data-cmp="${esc(w.id)}" aria-pressed="${cp?'true':'false'}">⇄ ${esc(t('cmp.add'))}</button>
+    </div>
+    <div class="dtable">
+      <div class="drow"><div class="dk">${esc(t('detail.price1'))}</div><div class="dv">${w.pr?'<em>'+nfmt(w.pr)+'</em> 원':'<span class="dc">'+esc(t('price.ask'))+'</span>'}<span class="note">${esc(packNote(w))}</span></div></div>
+      <div class="drow"><div class="dk">${esc(t('detail.stock'))}</div><div class="dv">${stockLabel}</div></div>
+      <div class="drow"><div class="dk">${esc(t('detail.size'))}</div><div class="dv">${esc(w.s||'-')}</div></div>
+      <div class="drow"><div class="dk">${esc(t('detail.pcd'))}</div><div class="dv">${esc(pcdParts(w))}</div></div>
+      <div class="drow"><div class="dk">${esc(t('detail.color'))}</div><div class="dv">${esc(w.col||'-')}</div></div>
+      <div class="drow"><div class="dk">${esc(t('detail.car'))}</div><div class="dv">${esc(w.g)}<span class="note">${w.i?esc(inchTxt(w.i)):esc(t('detail.inchAsk'))} · ${esc(w.p)}</span></div></div>
+    </div>
+    <div id="dCalc">${calcBlockHTML(w,'detail')}</div>
+    <a class="kakaoline" href="https://pf.kakao.com/_ayBXn" target="_blank" rel="noopener"><span class="ki">💬</span><span data-i18n="ct.kakao">카카오톡 상담</span></a>
+    ${pvHTML()}
+    <div class="daction">
+      <a class="dcall" href="tel:${PHONE}">${esc(t('detail.call'))}<small>010-9508-1076</small></a>
+      <button class="dquote" id="detailQuote">${esc(isSoldOut(w)?t('detail.soldQuote'):t('detail.quote'))}</button>
+    </div>`;
+  $('#detailQuote').onclick=()=>{ closeSheet($('#sheet-detail')); openOrder(w); };
+  pvBind(w);
+}
 function openDetail(id){
   const w=findWheel(id); if(!w) return;
   const _fromSearch=pvCarForSearch();
@@ -1707,27 +1956,9 @@ function openDetail(id){
   pvState.brand=_pce.b; pvState.car=_pce.k;
   pvFollow={name:_fromSearch?(state.car.name||''):'', exact:_fromSearch?!!_fromSearch.exact:true};
   pvState.inch=(w.i&&w.i>=16&&w.i<=22)?w.i:19;
-  const title=[(w.i?w.i+'인치':''), w.b, w.c].filter(Boolean).join(' <b>|</b> ');
-  const stockLabel = w.st==='sold' ? '<span style="color:#B91C1C;font-weight:800">품절 (SOLD OUT)</span>' : (typeof w.st==='number' && w.st>0 ? `<span style="color:#B45309;font-weight:800">잔여 ${w.st}짝</span>` : '판매중');
-  $('#detailBody').innerHTML=`
-    <div class="dphoto"><div class="wimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)}"></div></div>
-    <h3 class="dtitle">${title}</h3>
-    <div class="dsub">${esc(w.col||w.s||w.g)}${(w.col&&w.s)?' · '+esc(w.s):''}</div>
-    <div class="dtable">
-      <div class="drow"><div class="dk">판매가격 (1짝)</div><div class="dv">${w.pr?'<em>'+nfmt(w.pr)+'</em> 원':'<span class="dc">특가 문의</span>'}<span class="note">${packNote(w)}</span></div></div>
-      <div class="drow"><div class="dk">재고 상태</div><div class="dv">${stockLabel}</div></div>
-      <div class="drow"><div class="dk">SIZE</div><div class="dv">${esc(w.s||'-')}</div></div>
-      <div class="drow"><div class="dk">PCD | HOLE</div><div class="dv">${esc(pcdParts(w))}</div></div>
-      <div class="drow"><div class="dk">COLOR</div><div class="dv">${esc(w.col||'-')}</div></div>
-      <div class="drow"><div class="dk">차종</div><div class="dv">${esc(w.g)}<span class="note">${w.i?w.i+'인치 · ':'인치 문의 · '}${esc(w.p)}</span></div></div>
-    </div>
-    ${pvHTML()}
-    <div class="daction">
-      <a class="dcall" href="tel:${PHONE}">전화 문의<small>010-9508-1076</small></a>
-      <button class="dquote" id="detailQuote">${w.st==='sold'?'품절 · 재입고/대체 문의':'견적 · 주문하기'}</button>
-    </div>`;
-  $('#detailQuote').onclick=()=>{ closeSheet($('#sheet-detail')); openOrder(w); };
-  pvBind(w);
+  detailWheel=w;
+  calcState.n=calcMax(w);
+  renderDetailBody(w);
   openSheet('sheet-detail');
   setWheelUrl(w.id, [(w.i?w.i+'인치':''), w.b, (w.c?'#'+w.c:'')].filter(Boolean).join(' ')+' | 강프로 휠 타이어');
 }
@@ -1735,13 +1966,11 @@ function openDetail(id){
 /* ---------- order ---------- */
 function openOrder(w){
   picked=w||null;
-  const sw=$('#selwheel');
+  renderSelWheel();
   if(picked){
-    sw.innerHTML=`<div class="selwheel"><div class="swimg" style="${bg(picked)}"></div><div><div class="t">${picked.i?picked.i+'인치 ':''}${esc(picked.b)}${picked.c?' #'+esc(picked.c):''}</div><div class="s">${esc(picked.s)} · ${esc(picked.col)}</div><div class="p">${esc(priceText(picked))}${picked.pr?' · '+esc(packLine(picked)):''}</div></div><button class="x" id="clearPick">✕</button></div>`;
-    $('#clearPick').onclick=()=>{picked=null;openOrder(null);};
     if(picked.i){ const sel=$('#f-inch'); sel.value=String(picked.i); if(!sel.value) sel.value='상담'; }
+    calcState.n=calcMax(picked);
   } else {
-    sw.innerHTML=`<div class="selwheel"><div class="t" style="color:var(--mut);font-weight:600">휠을 선택하지 않아도 됩니다 · 일반 견적 문의</div></div>`;
     const sel=$('#f-inch');
     if(state.inch && /^\d+$/.test(state.inch) && Array.from(sel.options).some(o=>o.value===state.inch)) sel.value=state.inch;
   }
@@ -1749,6 +1978,8 @@ function openOrder(w){
   const ci=$('#f-car'), ch=$('#carHint');
   if(state.car && !ci.value.trim()){ ci.value=orderCarName(); if(ch) ch.hidden=false; }
   else if(ch){ ch.hidden=true; }
+  syncSegAreas();
+  renderCalcs();
   openSheet('sheet-order');
 }
 $('#fab').onclick=()=>openOrder(null);
@@ -1762,11 +1993,21 @@ $('#fab').onclick=()=>openOrder(null);
 
 function segInit(id){
   const box=$('#'+id);
-  $$('button',box).forEach(b=>b.onclick=()=>{ $$('button',box).forEach(x=>x.classList.remove('on')); b.classList.add('on'); });
+  if(!box) return;
+  $$('button',box).forEach(b=>b.onclick=()=>{
+    $$('button',box).forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    onSegChange(id,b.dataset.v);
+  });
 }
-['segTire','segTrade','segService'].forEach(segInit);
+['segTire','segTrade','segService','visitTimeSeg'].forEach(segInit);
+function onSegChange(id,v){
+  if(id==='segTire' && TIRE_VALS.indexOf(v)>=0) calcState.tire=v;
+  if(id==='segTrade' && TRADE_VALS.indexOf(v)>=0) calcState.trade=v;
+  if(id==='segService' && SERVICE_VALS.indexOf(v)>=0){ calcState.service=v; syncVisitBox(); }
+  renderCalcs();
+}
 function segVal(id){ const b=$('#'+id+' button.on'); return b?b.dataset.v:''; }
-
 function orderLine(o){
   const w=o.wheel;
   return (w? (w.i?w.i+'인치 ':'')+w.b+(w.c?' #'+w.c:'')+' / '+w.s+' / '+w.col : '일반 견적 문의');
@@ -1780,24 +2021,25 @@ function orderMailData(o){
   d['규격']=w?((w.i?w.i+'인치 ':'')+(w.s||'')+(w.col?' / '+w.col:'')):'-';  // size / spec / color
   d['1짝 가격']=(w&&w.pr)?won(w.pr):'-';
   if(w&&w.pr){
-    d[packLabel(w)+' 금액']=won(packTotal(w));
+    d[packLabelKR(w)+' 금액']=won(packTotal(w));
     if(lowStock(w)) d['재고']='잔여 '+stockNum(w)+'짝 · 4짝 한대분 주문은 재고 확인 후 안내';
   } else {
     d['4짝 기준 금액']='-';
   }
-  d['수량']='1짝 기준 견적 요청 (주문 폼에서 수량 미지정)';
+  d['수량']=o.count ? (o.count+'짝 기준 견적') : '1짝 기준 견적 요청 (주문 폼에서 수량 미지정)';
   d['차종']=o.car;
   d['희망 인치']=o.inch;
   d['타이어']=o.tire;
   d['대품']=o.trade;
   d['장착']=o.service;
+  if(o.visitDate){ d['방문 희망일']=prettyDate(o.visitDate); d['희망 시간대']=o.visitTime||'상담'; }
   d['연락처']=o.phone;
   d['요청사항']=o.note||'-';
   return d;
 }
 function orderMailSubject(o){
   const w=o.wheel;
-  return '[kprowheels.co.kr] 새 주문: '+(w?w.b:'일반 문의')+' / '+o.car+' ('+o.id.toUpperCase()+')';
+  return '[kprowheels.co.kr] 새 주문: '+(w?w.b:'일반 문의')+' / '+o.car+' ('+o.id.toUpperCase()+')'+(o.visitDate?' / 방문 '+prettyDate(o.visitDate):'');
 }
 /* Send a copy of the order to the shop's Naver Mail (gurinyang@naver.com) through Web3Forms.
    Never blocks or breaks the order flow: every failure is swallowed. */
@@ -1827,12 +2069,14 @@ function orderText(o){
     '[강프로 휠 타이어 견적 요청]',
     '접수번호: '+o.id.toUpperCase(),
     '휠: '+(w?orderLine(o):'선택 안 함 (일반 문의)'),
-    '가격: '+((w&&w.pr)?priceText(w)+' ('+packLabel(w)+' '+won(packTotal(w))+')':'매장 문의'),
+    '가격: '+((w&&w.pr)?('1짝 '+won(w.pr)+' ('+packLabelKR(w)+' '+won(packTotal(w))+')'):'매장 문의'),
+    o.count?('수량: '+o.count+'짝 기준'):'',
     '차종: '+o.car,
     '희망 인치: '+((/^\d+$/.test(o.inch))?o.inch+'인치':o.inch),
     '타이어: '+o.tire,
     '대품: '+o.trade,
     '장착: '+o.service,
+    o.visitDate?('방문 희망: '+prettyDate(o.visitDate)+' '+(o.visitTime||'상담')):'',
     '연락처: '+o.phone,
     o.note?('요청사항: '+o.note):'',
     '입금계좌: 새마을금고 강정훈 9003-3092-5694-1',
@@ -1854,35 +2098,39 @@ $('#orderForm').onsubmit=function(e){
   e.preventDefault();
   const car=$('#f-car').value.trim();
   const phone=$('#f-phone').value.trim();
-  if(!car){ toast('차종을 입력해 주세요'); $('#f-car').focus(); return; }
-  if(phone.replace(/\D/g,'').length<9){ toast('연락처를 정확히 입력해 주세요'); $('#f-phone').focus(); return; }
+  if(!car){ toast(t('toast.car')); $('#f-car').focus(); return; }
+  if(phone.replace(/\D/g,'').length<9){ toast(t('toast.phone')); $('#f-phone').focus(); return; }
+  const vs=visitSummary();
   const o={
     id: (Date.now().toString(36)+Math.random().toString(36).slice(2,5)),
     ts: Date.now(),
     wheel: picked? {b:picked.b,c:picked.c,i:picked.i,p:picked.p,s:picked.s,col:picked.col,sh:picked.sh,sx:picked.sx,sy:picked.sy,pr:picked.pr||0,st:picked.st} : null,
     pr: picked? (picked.pr||0) : 0,
+    count: (picked&&picked.pr)? Math.min(calcState.n||calcMax(picked), calcMax(picked)) : 0,
     car: car, inch: $('#f-inch').value,
     tire: segVal('segTire'), trade: segVal('segTrade'), service: segVal('segService'),
+    visitDate: vs.date, visitTime: vs.time,
     phone: phone, note: $('#f-note').value.trim(), status:'접수'
   };
   try{ localStorage.setItem('order_'+o.id, JSON.stringify(o)); }
-  catch(err){ toast('저장 공간이 부족합니다'); return; }
+  catch(err){ toast(t('toast.store')); return; }
   sendOrderMail(o);
 
   // receipt
   const rows=[
-    ['접수번호', o.id.toUpperCase()],
-    ['휠', orderLine(o)],
-    ['가격', (o.wheel&&o.wheel.pr)?priceText(o.wheel)+' ('+packLabel(o.wheel)+' '+won(packTotal(o.wheel))+')':(o.pr?'1짝 '+won(o.pr):'매장 문의')],
-    ...((o.wheel&&lowStock(o.wheel))?[['재고', '잔여 '+stockNum(o.wheel)+'짝 · 4짝 주문은 매장 확인 필요']]:[]),
-    ['차종', o.car],
-    ['희망 인치', o.inch],
-    ['타이어', o.tire],
-    ['대품', o.trade],
-    ['장착', o.service],
-    ['연락처', o.phone],
-    ['입금계좌', '새마을금고 강정훈 9003-3092-5694-1'],
-    ['요청사항', o.note||'—']
+    [t('receipt.id'), o.id.toUpperCase()],
+    [t('receipt.wheel'), orderLine(o)],
+    [t('receipt.price'), (o.wheel&&o.wheel.pr)?(priceText(o.wheel)+' ('+packLabel(o.wheel)+' '+won(packTotal(o.wheel))+')'):(o.pr?(t('unit.onePiece')+' '+won(o.pr)):t('price.ask'))],
+    ...((o.wheel&&lowStock(o.wheel))?[[t('receipt.stock'), t('card.stock',{n:stockNum(o.wheel)})]]:[]),
+    [t('receipt.car'), o.car],
+    [t('receipt.inch'), (/^\d+$/.test(o.inch))?inchTxt(o.inch):o.inch],
+    [t('receipt.tire'), optLabel(o.tire)],
+    [t('receipt.trade'), optLabel(o.trade)],
+    [t('receipt.service'), optLabel(o.service)],
+    ...(o.visitDate?[[t('receipt.visit'), prettyDate(o.visitDate)+' '+(o.visitTime||t('misc.consult'))]]:[]),
+    [t('receipt.phone'), o.phone],
+    [t('receipt.bank'), '새마을금고 강정훈 9003-3092-5694-1'],
+    [t('receipt.note'), o.note||'—']
   ];
   $('#receiptBody').innerHTML=rows.map(([k,v])=>`<div class="rline"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('');
   const txt=orderText(o);
@@ -1892,19 +2140,25 @@ $('#orderForm').onsubmit=function(e){
     const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove();
     window.location.href='sms:01095081076?body='+encodeURIComponent(txt);
-    toast('문자 앱이 열리지 않으면 주문서가 복사되었으니 붙여넣어 보내주세요');
+    toast(t('toast.sms'));
   };
   $('#copyBtn').onclick=()=>{
     const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select();
     let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
     ta.remove();
-    toast(ok?'주문서를 복사했습니다. 문자에 붙여넣어 보내세요':'아래 주문서를 길게 눌러 복사해 주세요');
+    toast(ok?t('toast.copied'):t('toast.copyfail'));
   };
   closeSheet($('#sheet-order'));
   openSheet('sheet-receipt');
   this.reset(); picked=null;
-  ['segTire','segTrade','segService'].forEach(id=>{ const b=$('#'+id+' button'); $$('#'+id+' button').forEach(x=>x.classList.remove('on')); if(b) b.classList.add('on'); });
+  calcState.n=4; calcState.tire=TIRE_VALS[0]; calcState.trade=TRADE_VALS[0]; calcState.service=SERVICE_VALS[0];
+  $$('#segTire button').forEach((x,i)=>x.classList.toggle('on',i===0));
+  $$('#segTrade button').forEach((x,i)=>x.classList.toggle('on',i===0));
+  $$('#segService button').forEach((x,i)=>x.classList.toggle('on',i===0));
+  $$('#visitTimeSeg button').forEach(x=>x.classList.remove('on'));
+  $$('#visitDaySeg button').forEach(x=>x.classList.remove('on'));
+  syncVisitBox();
   $('#f-inch').value='19';
   renderOrders();
 };
@@ -1933,29 +2187,31 @@ function renderOrders(){
   const bub=$('#obadge');
   bub.textContent=cnt; bub.hidden=cnt===0;
   if(!list.length){
-    box.innerHTML=`<div class="empty"><b></b>아직 접수된 주문이 없습니다.<br>휠 카탈로그에서 견적을 요청해 보세요.</div>`;
+    box.innerHTML=`<div class="empty"><b></b>${t('orders.empty')}</div>`;
     return;
   }
   box.innerHTML=list.map(o=>{
     const s=o.status||'접수';
     const cls=s==='완료'?'s3':(s==='상담중'?'s2':'s1');
+    const vt=(o.visitDate?`<span class="otag">${esc(prettyDate(o.visitDate))}${o.visitTime?' '+esc(o.visitTime):''}</span>`:'');
     return `<div class="ocard">
-      <div class="ohead"><span class="ostatus ${cls}">${esc(s)}</span><span class="otime">${fmtTime(o.ts)}</span></div>
-      <div class="otitle">${esc(o.car)} · ${esc(/^\d+$/.test(o.inch)?o.inch+'인치':o.inch)}</div>
+      <div class="ohead"><span class="ostatus ${cls}">${esc(t('st.'+s))}</span><span class="otime">${fmtTime(o.ts)}</span></div>
+      <div class="otitle">${esc(o.car)} · ${esc((/^\d+$/.test(o.inch))?inchTxt(o.inch):o.inch)}</div>
       <div class="osub">${esc(orderLine(o))}</div>
-      <div class="oline">${(o.wheel&&o.wheel.pr)||o.pr?`<span class="otag" style="color:#D92027;border-color:#D92027;background:#FFFFFF;font-weight:700">${esc(o.wheel?priceText(o.wheel):'1짝 '+won(o.pr))}</span>`:''}<span class="otag">${esc(o.tire)}</span><span class="otag">${esc(o.trade)}</span><span class="otag">${esc(o.service)}</span><span class="otag">${esc(o.phone)}</span></div>
+      <div class="oline">${(o.wheel&&o.wheel.pr)||o.pr?`<span class="otag" style="color:#D92027;border-color:#D92027;background:#FFFFFF;font-weight:700">${esc(o.wheel?priceText(o.wheel):(t('unit.onePiece')+' '+won(o.pr)))}</span>`:''}<span class="otag">${esc(optLabel(o.tire))}</span><span class="otag">${esc(optLabel(o.trade))}</span><span class="otag">${esc(optLabel(o.service))}</span>${vt}<span class="otag">${esc(o.phone)}</span></div>
       ${(o.addr||o.addr2)?`<div class="onote">📍 ${esc([o.addr,o.addr2].filter(Boolean).join(' '))}</div>`:''}
       ${o.note?`<div class="onote">${esc(o.note)}</div>`:''}
       <div class="osteps" data-id="${esc(o.id)}">
-        ${['접수','상담중','완료'].map(x=>`<button data-s="${x}" class="${x===s?'on':''}">${x}</button>`).join('')}
+        ${['접수','상담중','완료'].map(x=>`<button data-s="${x}" class="${x===s?'on':''}">${esc(t('st.'+x))}</button>`).join('')}
       </div>
-      <div class="oactions"><a class="callc" href="tel:${esc(String(o.phone).replace(/[^0-9+]/g,''))}">고객에게 전화</a></div>
+      <div class="oactions"><a class="callc" href="tel:${esc(String(o.phone).replace(/[^0-9+]/g,''))}">${esc(t('ord.callCustomer'))}</a></div>
     </div>`;
   }).join('');
 }
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
+  if(e.target.closest('[data-fav],[data-cmp],[data-sort],[data-budget],#favFilter,#cmpGo,#cmpClear,#langBtn,[data-lang],[data-vday],[data-caltire],[data-caltrade],[data-calservice],[data-cmporder],[data-close-cmp]')) return;
   const ac=e.target.closest('[data-setcar]');
   if(ac){ pickCar(CAR_SEARCH_MAP.find(x=>x.name===ac.dataset.setcar)); return; }
   const tc=e.target.closest('[data-topcar]');
@@ -2101,6 +2357,650 @@ if(hdrSearchBtn) hdrSearchBtn.onclick=()=>{
   const q=$('#q');
   if(q){ q.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>q.focus(),260); }
 };
+
+/* ============================== 4개 언어 (KR · UZ · RU · EN) ============================== */
+const I18N = {
+KR:{
+ 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'중고장터','nav.car':'차종검색','nav.preview':'내차미리보기',
+ 'shop.open':'영업중','shop.addr':'경상남도 김해시 가야로 444','shop.hours':'매일 08:00 ~ 20:00','shop.ship':'전국 택배',
+ 'hero.kicker':'KANGPRO WHEELS · 김해 · 17~22인치 휠·타이어 전문',
+ 'hero.h1a':'강프로 휠 타이어에','hero.h1b':'오신 것을 환영합니다',
+ 'hero.howTail':'등 국산·수입 전 차종 지원!',
+ 'hero.howSub':'원하시는 차종·브랜드를 검색하거나 아래 인치를 누르면 바로 보실 수 있습니다.',
+ 'hero.q1':'어떤 차종을 타고 계신가요?','hero.q1ph':'예: 그랜저, 투싼, BMW 5시리즈, 벤츠 E클래스','hero.all':'전체 차종',
+ 'hero.q2':'원하시는 휠 인치는 몇 인치인가요?','hero.cta':'맞춤 휠 바로 보기',
+ 'hero.t1':'매장 즉시 장착','hero.t2':'대품 매입 환영','hero.t3':'전국 택배','hero.cnt':'보유 휠 {n}종',
+ 'promo.1tag':'이달의 특가','promo.1t':'포터·봉고 광폭 알루미늄 휠<br>+ 신품 넥센 CP321 세트 <b>99만원</b>!','promo.1d':'엔진오일 교환권 · 얼라이먼트 · 무상점검 · 할인쿠폰',
+ 'promo.2tag':'오픈 특가','promo.2t':'미쉐린 · 굿이어 · 넥센<br>프리미엄 타이어 <b>할인행사</b>','promo.2d':'브랜드별 사이즈 문의 · 장착 + 밸런스 포함',
+ 'promo.3tag':'상시','promo.3t':'인치업 · 대품 <b>최고가 매입</b><br>전국 택배 / 김해 매장 즉시 장착','promo.3d':'18→20인치, 19→21인치 상담 환영',
+ 'filters.qph':'내 차종 또는 휠 이름 검색 (예: 그랜저, 쏘렌토, BMW 5시리즈)',
+ 'filters.sort':'정렬','sort.default':'기본순','sort.asc':'낮은 가격순','sort.desc':'높은 가격순',
+ 'filters.budget':'예산','budget.all':'전체','budget.b30':'1짝 ~30만원','budget.b3050':'1짝 30~50만원','budget.b50':'1짝 50만원+',
+ 'fav.filter':'관심상품','filters.total':'전체','filters.map':'차종별 안내 →','filters.priceTag':'1짝 가격',
+ 'filters.priceNote':'표시된 가격은 휠 <b>1짝(개당)</b> 기준입니다 · 4짝 세트·대품·장착 문의 <a href="tel:01095081076">010-9508-1076</a>',
+ 'filters.pcd':'PCD 직접 선택','filters.pcdHint':'· 잘 모르시면 건너뛰셔도 됩니다',
+ 'unit.inch':'{n}인치','unit.onePiece':'1짝','price.ask':'특가 문의',
+ 'card.shop':'매장 보유','card.inchAsk':'인치 문의','card.sold':'SOLD OUT','card.soldTag':'품절','card.stock':'잔여 {n}짝',
+ 'card.used':'중고','card.shopTag':'매장보유','card.new':'신품','card.detail':'자세히 보기 · 주문','card.inStock':'재고 있음',
+ 'pack.four':'4짝 기준','pack.rest':'잔여 {n}짝 기준','pack.fourLine':'4짝 {p}','pack.restLine':'잔여 {n}짝 기준 {p}',
+ 'pack.noteFour':'4짝 한대분 기준 {p} · 대품/장착 별도 상담','pack.noteRest':'잔여 {n}짝 기준 {p} · 4짝(한대분) 주문은 재고 확인 후 안내',
+ 'pack.noteShop':'매장 재고 상품입니다 · 010-9508-1076로 문의해 주세요',
+ 'more.more':'더 보기','more.left':'남은 {n}개','more.hint':'30개씩 불러옵니다 · 이 조건에 총 {n}개','more.end':'마지막 휠까지 모두 보셨습니다 · 총 {n}개',
+ 'empty.basic':'조건에 맞는 휠이 없습니다.','empty.car':'“{name}” 장착 휠 중 맞는 항목이 없습니다.','empty.suggest':'다른 차종·인치로 다시 찾아보시겠어요?',
+ 'empty.reset':'전체 조건 초기화 (모두 보기)','empty.ask':'찾으시는 휠이 없으면 매장 010-9508-1076으로 문의해 주세요','empty.fav':'저장한 관심상품이 없습니다.<br>카드의 ♡를 눌러 담아 보세요.',
+ 'smart.hd':'{name} 장착 가능 휠','smart.pcd':'볼트 규격','smart.hint':'인치를 누르면 아래 목록이 바로 바뀝니다','smart.none':'해당 PCD 휠 재고를 확인해 드립니다',
+ 'smart.alts':'다른 차종','smart.clear':'차종 검색 해제','smart.none2':'없음','smart.cnt':'{n}종',
+ 'pcd.title':'차종별 휠 안내','pcd.sub':'내 차에 맞는 휠을 찾는 가장 빠른 방법. 차종을 누르면 바로 휠을 볼 수 있습니다.',
+ 'pcd.note':'※ 차량 연식·트림·순정 휠 옵션에 따라 PCD가 다를 수 있습니다. 정확한 장착 가능 여부는 매장(010-9508-1076)으로 확인해 주세요.',
+ 'orders.title':'주문내역','orders.sub':'미니앱으로 접수된 견적·주문입니다. 상태를 바꾸면 이 기기에 바로 저장됩니다.',
+ 'orders.empty':'아직 접수된 주문이 없습니다.<br>휠 카탈로그에서 견적을 요청해 보세요.',
+ 'detail.title':'휠 상세','detail.price1':'판매가격 (1짝)','detail.stock':'재고 상태','detail.size':'SIZE','detail.pcd':'PCD | HOLE','detail.color':'COLOR',
+ 'detail.car':'차종','detail.soldLabel':'품절 (SOLD OUT)','detail.inStock':'판매중','detail.call':'전화 문의','detail.quote':'견적 · 주문하기',
+ 'detail.soldQuote':'품절 · 재입고/대체 문의','detail.inchAsk':'인치 문의',
+ 'fav.add':'관심상품','cmp.add':'비교','cmp.title':'상품 비교','cmp.sel':'선택됨 {n}/{max}','cmp.go':'비교하기','cmp.clear':'선택 해제',
+ 'cmp.max':'최대 3개까지 비교할 수 있습니다','cmp.empty':'비교할 상품을 선택해 주세요.','cmp.inch':'인치','cmp.spec':'사이즈 · PCD',
+ 'cmp.cond':'상태','cmp.stock':'재고','cmp.p1':'1짝 가격','cmp.pack':'4짝 금액','cmp.order':'주문하기','cmp.added':'비교 목록에 담았습니다',
+ 'calc.title':'실시간 예상 견적','calc.base':'휠 금액 기준','calc.count':'수량','calc.tire':'타이어','calc.trade':'대품','calc.install':'장착',
+ 'calc.wheelN':'휠 {n}짝','calc.estimate':'예상 합계','calc.afterCheck':'실제 확인 후 안내','calc.discount':'실제 확인 후 추가 할인',
+ 'calc.na':'—','calc.note':'※ 타이어·대품·장착 금액은 매장 확인 후 안내됩니다. 표시 금액은 휠 가격만 계산한 예상치입니다.',
+ 'calc.noPrice':'가격은 매장 문의 후 안내됩니다.','calc.sold':'품절 상품입니다 · 재입고/대체 상품 문의',
+ 'opt.wheelOnly':'휠 단품만','opt.tireUsed':'중고 타이어 포함(상담)','opt.tireNew':'신품 타이어 포함(상담)',
+ 'opt.tradeNo':'대품 없음','opt.tradeYes':'대품 있음 (상태에 따라 추가 할인)',
+ 'opt.store':'김해 매장 방문 장착','opt.ship':'전국 택배 발송',
+ 'order.title':'주문 / 견적 요청','order.car':'차종 *','order.carPh':'예) 그랜저 IG, BMW 520d, 포터2',
+ 'order.carHint':'검색하신 차종이 자동 입력되었습니다 · 수정하셔도 됩니다','order.inch':'희망 인치','order.tire':'타이어 패키지',
+ 'order.trade':'대품 (기존 휠)','order.service':'장착 방법','order.visitDay':'방문 희망일','order.visitTime':'희망 시간대',
+ 'vday.today':'오늘','vday.tomorrow':'내일','vday.weekend':'이번 주말','vday.pick':'날짜 선택',
+ 'order.visitNote':'매장 방문 장착을 선택하시면 예약 시간을 남길 수 있습니다.','order.inchAsk':'잘 모르겠어요 (상담)',
+ 'order.phone':'연락처 *','order.note':'요청사항','order.notePh':'예) 21인치로 인치업 희망, 색상은 무광 블랙, 토요일 오후 방문',
+ 'order.bankTag':'입금계좌 안내','order.bankCopy':'계좌 복사','order.bankHolder':'새마을금고 · 예금주 강정훈',
+ 'order.bankSub':'입금자명은 주문자 성함 또는 연락처 뒤 4자리로 보내주세요.','order.submit':'주문 / 견적 요청 보내기',
+ 'order.formNote':'접수 후 매장에서 확인 전화를 드립니다 · 010-9508-1076 / 010-5356-1076',
+ 'receipt.title':'견적 요청 접수 완료','receipt.sub':'아래 계좌로 입금하시거나 주문서를 보내주세요.<br>매장에서 확인 후 연락드립니다.',
+ 'receipt.sms':'문자로 주문서 보내기 (010-9508-1076)','receipt.call':'매장 바로 전화 010-9508-1076','receipt.call2':'상담 바로 전화 010-5356-1076',
+ 'receipt.copy':'주문서 복사 (문자에 붙여넣기)','receipt.close':'닫기','receipt.bankSub':'입금 후 매장(010-9508-1076)으로 연락 주시면 빠르게 확인해 드립니다.',
+ 'receipt.id':'접수번호','receipt.wheel':'휠','receipt.price':'가격','receipt.stock':'재고','receipt.car':'차종','receipt.inch':'희망 인치',
+ 'receipt.tire':'타이어','receipt.trade':'대품','receipt.service':'장착','receipt.visit':'방문 희망','receipt.phone':'연락처','receipt.bank':'입금계좌','receipt.note':'요청사항',
+ 'tab.catalog':'휠 카탈로그','tab.pcd':'차종별 안내','tab.orders':'주문내역',
+ 'contact.title':'빠른 상담 & 실제 장착 영상','contact.sub':'궁금한 점은 전화로 바로 물어보세요. 실제 장착 영상은 TikTok에서 보실 수 있습니다.',
+ 'contact.tel':'매장 직통 · 상담/견적','contact.tiktok':'실제 장착 영상 보기','contact.num2':'앱·문자 주문',
+ 'footer.company':'COMPANY INFO','footer.contact':'CONTACT US','footer.service':'SERVICE',
+ 'footer.addr':'강프로 휠 타이어<br>경상남도 김해시 가야로 444<br>영업시간 매일 08:00 – 20:00',
+ 'footer.contactP':'<a href="tel:01095081076">010-9508-1076</a> · <a href="tel:01053561076">010-5356-1076</a><br>전화 상담 · 견적 문의<br>전국 택배 / 김해 매장 장착',
+ 'footer.serviceP':'휠 · 타이어 장착<br>인치업 (18→20, 19→21)<br>대품 최고가 매입',
+ 'st.접수':'접수','st.상담중':'상담중','st.완료':'완료','ord.callCustomer':'고객에게 전화',
+ 'misc.consult':'상담','misc.chosen30':'조건에 맞는 휠 {n}종을 보여드립니다'
+},
+UZ:{
+ 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Ishlatilgan','nav.car':'Model bo‘yicha','nav.preview':'Mashinamda',
+ 'shop.open':'Ochiq','shop.addr':'Koreya, Kimhae, Gayaro 444','shop.hours':'Har kuni 08:00 ~ 20:00','shop.ship':'Butun Koreyaga yetkazish',
+ 'hero.kicker':'KANGPRO WHEELS · Kimhae · 17–22 dyuym disk va balon',
+ 'hero.h1a':'KANGPRO WHEEL & TIRE','hero.h1b':'xush kelibsiz',
+ 'hero.howTail':'va boshqa barcha mahalliy hamda import avtomobillar uchun!',
+ 'hero.howSub':'Mashinangiz yoki brendni qidiring, yoki quyidagi dyuymni bosing — disklar darhol ko‘rinadi.',
+ 'hero.q1':'Qanday mashinada yurasiz?','hero.q1ph':'Masalan: Grandeur, Tucson, BMW 5, Benz E','hero.all':'Barcha modellar',
+ 'hero.q2':'Qanday dyuymli disk kerak?','hero.cta':'Mos disklarni ko‘rish',
+ 'hero.t1':'Do‘konda darhol o‘rnatish','hero.t2':'Eski diska qabul qilinadi','hero.t3':'Butun Koreyaga yetkazish','hero.cnt':'{n} xil disk bor',
+ 'promo.1tag':'Oyning taklifi','promo.1t':'Porter·Bongo keng alyuminiy disklar<br>+ yangi Nexen CP321 to‘plam <b>990 000 von</b>!','promo.1d':'Motor moyi kuponi · razval · bepul tekshiruv · chegirma kuponi',
+ 'promo.2tag':'Ochilish taklifi','promo.2t':'Michelin · Goodyear · Nexen<br>premium balonlarga <b>chegirma</b>','promo.2d':'Brend bo‘yicha o‘lcham so‘rang · o‘rnatish + balans bilan',
+ 'promo.3tag':'Doimiy','promo.3t':'Insh-up · eski diska <b>eng yuqori narxda</b><br>Koreya bo‘ylab yetkazish / Kimhae do‘konida o‘rnatish','promo.3d':'18→20, 19→21 dyuymga oshirish bo‘yicha maslahat',
+ 'filters.qph':'Mashina yoki disk nomi (masalan: Grandeur, Sorento, BMW 5)',
+ 'filters.sort':'Tartib','sort.default':'Asosiy','sort.asc':'Arzondan','sort.desc':'Qimmatdan',
+ 'filters.budget':'Byudjet','budget.all':'Hammasi','budget.b30':'1 dona · 300 minggacha','budget.b3050':'1 dona · 300–500 ming','budget.b50':'1 dona · 500 mingdan',
+ 'fav.filter':'Saqlanganlar','filters.total':'Jami','filters.map':'Model bo‘yicha →','filters.priceTag':'1 dona narxi',
+ 'filters.priceNote':'Narxlar disk <b>1 donasi</b> uchun · 4 dona to‘plam, eski diska va o‘rnatish: <a href="tel:01095081076">010-9508-1076</a>',
+ 'filters.pcd':'PCD ni o‘zim tanlayman','filters.pcdHint':'· bilmasangiz o‘tkazib yuboring',
+ 'unit.inch':'{n} dyuym','unit.onePiece':'1 dona','price.ask':'Narx so‘rang',
+ 'card.shop':'Do‘konda bor','card.inchAsk':'Dyuym so‘rang','card.sold':'SOLD OUT','card.soldTag':'Tugagan','card.stock':'{n} dona qoldi',
+ 'card.used':'Ishlatilgan','card.shopTag':'Do‘konda','card.new':'Yangi','card.detail':'Batafsil · buyurtma','card.inStock':'Sotuvda',
+ 'pack.four':'4 dona','pack.rest':'{n} dona','pack.fourLine':'4 dona {p}','pack.restLine':'{n} dona {p}',
+ 'pack.noteFour':'4 dona {p} · eski diska va o‘rnatish alohida maslahat','pack.noteRest':'{n} dona {p} · 4 dona buyurtma zaxira tekshirilgach',
+ 'pack.noteShop':'Do‘kondagi mahsulot · 010-9508-1076 ga qo‘ng‘iroq qiling',
+ 'more.more':'Yana ko‘rsatish','more.left':'{n} ta qoldi','more.hint':'30 tadan · bu shartda jami {n} ta','more.end':'Hammasi ko‘rildi · jami {n} ta',
+ 'empty.basic':'Bu shartlarga mos disk yo‘q.','empty.car':'“{name}” uchun mos disk topilmadi.','empty.suggest':'Boshqa model yoki dyuymni sinab ko‘ring.',
+ 'empty.reset':'Filtrlarni tozalash (hammasi)','empty.ask':'Disk topilmasa 010-9508-1076 ga qo‘ng‘iroq qiling','empty.fav':'Saqlangan disk yo‘q.<br>Kartadagi ♡ ni bosing.',
+ 'smart.hd':'{name} uchun mos disklar','smart.pcd':'Bolt o‘lchami','smart.hint':'Dyuymni bosing — ro‘yxat darhol o‘zgaradi','smart.none':'Bu PCD bo‘yicha zaxirani tekshirib beramiz',
+ 'smart.alts':'Boshqa modellar','smart.clear':'Qidiruvni tozalash','smart.none2':'yo‘q','smart.cnt':'{n} ta',
+ 'pcd.title':'Model bo‘yicha disklar','pcd.sub':'Mashinangizga mos diskni topishning eng tez yo‘li. Modelni bosing — disklar darhol ko‘rinadi.',
+ 'pcd.note':'※ PCD yil, trim va zavod diska optsiyasiga qarab farq qilishi mumkin. Aniq mosligini do‘kondan (010-9508-1076) so‘rang.',
+ 'orders.title':'Buyurtmalar','orders.sub':'Ilova orqali yuborilgan so‘rovlar. Holatni o‘zgartirsangiz shu qurilmada saqlanadi.',
+ 'orders.empty':'Hali buyurtma yo‘q.<br>Katalogdan so‘rov yuboring.',
+ 'detail.title':'Disk haqida','detail.price1':'Narx (1 dona)','detail.stock':'Zaxira','detail.size':'O‘LCHAM','detail.pcd':'PCD | TESHIQ','detail.color':'RANG',
+ 'detail.car':'Model','detail.soldLabel':'Tugagan (SOLD OUT)','detail.inStock':'Sotuvda','detail.call':'Qo‘ng‘iroq','detail.quote':'So‘rov · buyurtma',
+ 'detail.soldQuote':'Tugagan · kelishi/almashtirish','detail.inchAsk':'Dyuym so‘rang',
+ 'fav.add':'Saqlash','cmp.add':'Taqqoslash','cmp.title':'Disklarni taqqoslash','cmp.sel':'Tanlandi {n}/{max}','cmp.go':'Taqqoslash','cmp.clear':'Tozalash',
+ 'cmp.max':'Ko‘pi bilan 3 tasini taqqoslash mumkin','cmp.empty':'Taqqoslash uchun disk tanlang.','cmp.inch':'Dyuym','cmp.spec':'O‘lcham · PCD',
+ 'cmp.cond':'Holati','cmp.stock':'Zaxira','cmp.p1':'1 dona narxi','cmp.pack':'4 dona narxi','cmp.order':'Buyurtma','cmp.added':'Taqqoslashga qo‘shildi',
+ 'calc.title':'Taxminiy hisob','calc.base':'disk narxi bo‘yicha','calc.count':'Soni','calc.tire':'Balon','calc.trade':'Eski diska','calc.install':'O‘rnatish',
+ 'calc.wheelN':'{n} dona disk','calc.estimate':'Taxminiy jami','calc.afterCheck':'do‘konda aniqlanadi','calc.discount':'do‘konda qo‘shimcha chegirma',
+ 'calc.na':'—','calc.note':'※ Balon, eski diska va o‘rnatish narxi do‘konda aytiladi. Bu faqat disk narxi bo‘yicha taxmin.',
+ 'calc.noPrice':'Narx do‘konda aytiladi.','calc.sold':'Tugagan · kelishi yoki almashtirishni so‘rang',
+ 'opt.wheelOnly':'Faqat disk','opt.tireUsed':'Ishlatilgan balon bilan (maslahat)','opt.tireNew':'Yangi balon bilan (maslahat)',
+ 'opt.tradeNo':'Eski diska yo‘q','opt.tradeYes':'Eski diska bor (holatiga qarab chegirma)',
+ 'opt.store':'Kimhae do‘konida o‘rnatish','opt.ship':'Koreya bo‘ylab yetkazish',
+ 'order.title':'Buyurtma / so‘rov','order.car':'Mashina *','order.carPh':'Masalan: Grandeur IG, BMW 520d, Porter2',
+ 'order.carHint':'Qidirgan modelingiz yozildi · o‘zgartirsangiz bo‘ladi','order.inch':'Kerakli dyuym','order.tire':'Balon to‘plami',
+ 'order.trade':'Eski diska (mavjud)','order.service':'O‘rnatish usuli','order.visitDay':'Borish sanasi','order.visitTime':'Vaqt',
+ 'vday.today':'Bugun','vday.tomorrow':'Ertaga','vday.weekend':'Shu dam olish','vday.pick':'Sana tanlash',
+ 'order.visitNote':'Do‘konda o‘rnatishni tanlasangiz, tashrif vaqtini qoldiring.','order.inchAsk':'Bilmayman (maslahat)',
+ 'order.phone':'Telefon *','order.note':'Izoh','order.notePh':'Masalan: 21 dyuymga oshirish, mat qora rang, shanba tushdan keyin',
+ 'order.bankTag':'To‘lov hisobi','order.bankCopy':'Nusxalash','order.bankHolder':'Saemaeul bank · Kang Jeonghun',
+ 'order.bankSub':'To‘lovchi nomiga ismingiz yoki telefon raqamingizning oxirgi 4 raqamini yozing.','order.submit':'So‘rov yuborish',
+ 'order.formNote':'So‘rovdan so‘ng do‘kon qo‘ng‘iroq qiladi · 010-9508-1076 / 010-5356-1076',
+ 'receipt.title':'So‘rov qabul qilindi','receipt.sub':'Quyidagi hisobga to‘lang yoki buyurtmani yuboring.<br>Do‘kon tekshirib qo‘ng‘iroq qiladi.',
+ 'receipt.sms':'SMS bilan yuborish (010-9508-1076)','receipt.call':'Do‘konga qo‘ng‘iroq 010-9508-1076','receipt.call2':'Maslahat 010-5356-1076',
+ 'receipt.copy':'Buyurtmani nusxalash (SMS ga)','receipt.close':'Yopish','receipt.bankSub':'To‘lovdan so‘ng 010-9508-1076 ga qo‘ng‘iroq qiling.',
+ 'receipt.id':'So‘rov raqami','receipt.wheel':'Disk','receipt.price':'Narx','receipt.stock':'Zaxira','receipt.car':'Mashina','receipt.inch':'Dyuym',
+ 'receipt.tire':'Balon','receipt.trade':'Eski diska','receipt.service':'O‘rnatish','receipt.visit':'Tashrif','receipt.phone':'Telefon','receipt.bank':'Hisob','receipt.note':'Izoh',
+ 'tab.catalog':'Disk katalogi','tab.pcd':'Model bo‘yicha','tab.orders':'Buyurtmalar',
+ 'contact.title':'Tez aloqa va o‘rnatish videolari','contact.sub':'Savollaringizni telefon orqali so‘rang. Haqiqiy o‘rnatish videolari TikTok’da.',
+ 'contact.tel':'Do‘kon telefoni · maslahat','contact.tiktok':'O‘rnatish videolarini ko‘rish','contact.num2':'Ilova · SMS buyurtma',
+ 'footer.company':'KOMPANIYA','footer.contact':'ALOQA','footer.service':'XIZMATLAR',
+ 'footer.addr':'KANGPRO WHEEL & TIRE<br>Koreya, Kimhae, Gayaro 444<br>Har kuni 08:00 – 20:00',
+ 'footer.contactP':'<a href="tel:01095081076">010-9508-1076</a> · <a href="tel:01053561076">010-5356-1076</a><br>Telefon maslahat · so‘rov<br>Koreya bo‘ylab yetkazish / Kimhae do‘konida o‘rnatish',
+ 'footer.serviceP':'Disk va balon o‘rnatish<br>Insh-up (18→20, 19→21)<br>Eski diska eng yuqori narxda',
+ 'st.접수':'Qabul','st.상담중':'Maslahatda','st.완료':'Bajarildi','ord.callCustomer':'Mijozga qo‘ng‘iroq',
+ 'misc.consult':'maslahat','misc.chosen30':'{n} xil mos disk ko‘rsatildi'
+},
+RU:{
+ 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Б/у','nav.car':'По авто','nav.preview':'Примерка',
+ 'shop.open':'Открыто','shop.addr':'Корея, Кимхэ, Кая-ро 444','shop.hours':'Ежедневно 08:00 ~ 20:00','shop.ship':'Доставка по Корее',
+ 'hero.kicker':'KANGPRO WHEELS · Кимхэ · диски и шины 17–22"',
+ 'hero.h1a':'Добро пожаловать в','hero.h1b':'KANGPRO WHEEL & TIRE',
+ 'hero.howTail':'и другие корейские и импортные авто!',
+ 'hero.howSub':'Найдите авто или бренд либо нажмите диаметр ниже — диски появятся сразу.',
+ 'hero.q1':'На какой машине вы ездите?','hero.q1ph':'Напр.: Grandeur, Tucson, BMW 5, Benz E','hero.all':'Все авто',
+ 'hero.q2':'Какой диаметр дисков нужен?','hero.cta':'Показать подходящие диски',
+ 'hero.t1':'Установка на месте','hero.t2':'Принимаем старые диски','hero.t3':'Доставка по Корее','hero.cnt':'В наличии {n} моделей',
+ 'promo.1tag':'Предложение месяца','promo.1t':'Широкие диски Porter·Bongo<br>+ новый комплект Nexen CP321 <b>990 000 вон</b>!','promo.1d':'Купон на масло · развал · бесплатная проверка · скидка',
+ 'promo.2tag':'Открытие','promo.2t':'Michelin · Goodyear · Nexen<br><b>скидки</b> на премиум шины','promo.2d':'Размеры по брендам · установка + балансировка',
+ 'promo.3tag':'Постоянно','promo.3t':'Апгрейд · старые диски <b>по лучшей цене</b><br>Доставка по Корее / установка в Кимхэ','promo.3d':'Консультация по 18→20 и 19→21',
+ 'filters.qph':'Поиск авто или диска (напр. Grandeur, Sorento, BMW 5)',
+ 'filters.sort':'Сортировка','sort.default':'По умолчанию','sort.asc':'Дешёвые','sort.desc':'Дорогие',
+ 'filters.budget':'Бюджет','budget.all':'Все','budget.b30':'1 шт. до 300 000','budget.b3050':'1 шт. 300–500 тыс.','budget.b50':'1 шт. от 500 тыс.',
+ 'fav.filter':'Избранное','filters.total':'Всего','filters.map':'По авто →','filters.priceTag':'Цена за 1 шт.',
+ 'filters.priceNote':'Цены за <b>1 шт.</b> · комплект из 4, trade-in, установка: <a href="tel:01095081076">010-9508-1076</a>',
+ 'filters.pcd':'Выбрать PCD','filters.pcdHint':'· можно пропустить',
+ 'unit.inch':'{n}"','unit.onePiece':'1 шт.','price.ask':'Цена по запросу',
+ 'card.shop':'На складе','card.inchAsk':'Уточнить диаметр','card.sold':'SOLD OUT','card.soldTag':'Нет в наличии','card.stock':'осталось {n} шт.',
+ 'card.used':'Б/у','card.shopTag':'Со склада','card.new':'Новый','card.detail':'Подробнее · заказ','card.inStock':'В наличии',
+ 'pack.four':'комплект 4 шт.','pack.rest':'{n} шт.','pack.fourLine':'4 шт. {p}','pack.restLine':'{n} шт. {p}',
+ 'pack.noteFour':'4 шт. {p} · trade-in и установка отдельно','pack.noteRest':'{n} шт. {p} · заказ 4 шт. после проверки склада',
+ 'pack.noteShop':'Товар в магазине · звоните 010-9508-1076',
+ 'more.more':'Показать ещё','more.left':'осталось {n}','more.hint':'по 30 · всего {n}','more.end':'Всё показано · всего {n}',
+ 'empty.basic':'Нет дисков по этим условиям.','empty.car':'Для «{name}» подходящих дисков нет.','empty.suggest':'Попробуйте другую модель или размер.',
+ 'empty.reset':'Сбросить фильтры (показать все)','empty.ask':'Если не нашли — звоните 010-9508-1076','empty.fav':'В избранном пусто.<br>Нажмите ♡ на карточке.',
+ 'smart.hd':'Диски для {name}','smart.pcd':'Разболтовка','smart.hint':'Нажмите диаметр — список обновится','smart.none':'Проверим наличие по этому PCD',
+ 'smart.alts':'Другие модели','smart.clear':'Сбросить поиск','smart.none2':'нет','smart.cnt':'{n}',
+ 'pcd.title':'Диски по моделям','pcd.sub':'Самый быстрый способ найти диски для своей машины. Нажмите модель.',
+ 'pcd.note':'※ PCD может отличаться по году, комплектации и заводским опциям. Точную совместимость уточняйте: 010-9508-1076.',
+ 'orders.title':'Заказы','orders.sub':'Заявки, отправленные из приложения. Статус сохраняется на этом устройстве.',
+ 'orders.empty':'Заказов пока нет.<br>Отправьте заявку из каталога.',
+ 'detail.title':'О диске','detail.price1':'Цена (1 шт.)','detail.stock':'Наличие','detail.size':'РАЗМЕР','detail.pcd':'PCD | ОТВ.','detail.color':'ЦВЕТ',
+ 'detail.car':'Модель','detail.soldLabel':'Нет в наличии (SOLD OUT)','detail.inStock':'В продаже','detail.call':'Позвонить','detail.quote':'Заявка · заказ',
+ 'detail.soldQuote':'Нет в наличии · замена','detail.inchAsk':'Уточнить диаметр',
+ 'fav.add':'В избранное','cmp.add':'Сравнить','cmp.title':'Сравнение дисков','cmp.sel':'Выбрано {n}/{max}','cmp.go':'Сравнить','cmp.clear':'Очистить',
+ 'cmp.max':'Можно сравнить не более 3','cmp.empty':'Выберите диски для сравнения.','cmp.inch':'Диаметр','cmp.spec':'Размер · PCD',
+ 'cmp.cond':'Состояние','cmp.stock':'Наличие','cmp.p1':'Цена за 1 шт.','cmp.pack':'За 4 шт.','cmp.order':'Заказать','cmp.added':'Добавлено к сравнению',
+ 'calc.title':'Расчёт стоимости','calc.base':'по цене дисков','calc.count':'Кол-во','calc.tire':'Шины','calc.trade':'Trade-in','calc.install':'Установка',
+ 'calc.wheelN':'Диски {n} шт.','calc.estimate':'Итого','calc.afterCheck':'уточняется в магазине','calc.discount':'скидка при подтверждении',
+ 'calc.na':'—','calc.note':'※ Цены шин, trade-in и установки сообщим в магазине. Это расчёт только по дискам.',
+ 'calc.noPrice':'Цена уточняется в магазине.','calc.sold':'Нет в наличии · уточним поступление',
+ 'opt.wheelOnly':'Только диски','opt.tireUsed':'С б/у шинами (по запросу)','opt.tireNew':'С новыми шинами (по запросу)',
+ 'opt.tradeNo':'Без trade-in','opt.tradeYes':'Есть trade-in (скидка по состоянию)',
+ 'opt.store':'Установка в Кимхэ','opt.ship':'Доставка по Корее',
+ 'order.title':'Заказ / запрос','order.car':'Авто *','order.carPh':'Напр.: Grandeur IG, BMW 520d, Porter2',
+ 'order.carHint':'Модель подставлена из поиска · можно изменить','order.inch':'Нужный диаметр','order.tire':'Шины',
+ 'order.trade':'Trade-in (старые диски)','order.service':'Способ получения','order.visitDay':'Дата визита','order.visitTime':'Время',
+ 'vday.today':'Сегодня','vday.tomorrow':'Завтра','vday.weekend':'В выходные','vday.pick':'Выбрать дату',
+ 'order.visitNote':'Если выбрана установка в магазине, укажите дату и время визита.','order.inchAsk':'Не знаю (консультация)',
+ 'order.phone':'Телефон *','order.note':'Пожелания','order.notePh':'Напр.: апгрейд до 21", матовый чёрный, суббота после обеда',
+ 'order.bankTag':'Реквизиты','order.bankCopy':'Копировать','order.bankHolder':'Saemaeul · Кан Чонхун',
+ 'order.bankSub':'В назначении укажите имя или 4 последние цифры телефона.','order.submit':'Отправить заявку',
+ 'order.formNote':'После заявки магазин позвонит · 010-9508-1076 / 010-5356-1076',
+ 'receipt.title':'Заявка принята','receipt.sub':'Оплатите на счёт ниже или отправьте заказ.<br>Магазин свяжется с вами.',
+ 'receipt.sms':'Отправить SMS (010-9508-1076)','receipt.call':'Позвонить 010-9508-1076','receipt.call2':'Консультация 010-5356-1076',
+ 'receipt.copy':'Копировать заказ (для SMS)','receipt.close':'Закрыть','receipt.bankSub':'После оплаты позвоните 010-9508-1076.',
+ 'receipt.id':'Номер','receipt.wheel':'Диск','receipt.price':'Цена','receipt.stock':'Наличие','receipt.car':'Авто','receipt.inch':'Диаметр',
+ 'receipt.tire':'Шины','receipt.trade':'Trade-in','receipt.service':'Установка','receipt.visit':'Визит','receipt.phone':'Телефон','receipt.bank':'Счёт','receipt.note':'Пожелания',
+ 'tab.catalog':'Каталог дисков','tab.pcd':'По авто','tab.orders':'Заказы',
+ 'contact.title':'Связь и видео установки','contact.sub':'Спрашивайте по телефону. Настоящие видео установки — в TikTok.',
+ 'contact.tel':'Прямой телефон · заявки','contact.tiktok':'Смотреть видео установки','contact.num2':'Приложение · SMS',
+ 'footer.company':'КОМПАНИЯ','footer.contact':'КОНТАКТЫ','footer.service':'УСЛУГИ',
+ 'footer.addr':'KANGPRO WHEEL &amp; TIRE<br>Корея, Кимхэ, Кая-ро 444<br>Ежедневно 08:00 – 20:00',
+ 'footer.contactP':'<a href="tel:01095081076">010-9508-1076</a> · <a href="tel:01053561076">010-5356-1076</a><br>Консультация · заявки<br>Доставка по Корее / установка в Кимхэ',
+ 'footer.serviceP':'Установка дисков и шин<br>Апгрейд (18→20, 19→21)<br>Старые диски по лучшей цене',
+ 'st.접수':'Принято','st.상담중':'В работе','st.완료':'Готово','ord.callCustomer':'Позвонить клиенту',
+ 'misc.consult':'консультация','misc.chosen30':'Показано {n} подходящих дисков'
+},
+EN:{
+ 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Used','nav.car':'By car','nav.preview':'Preview',
+ 'shop.open':'Open','shop.addr':'444 Gayaro, Gimhae, Korea','shop.hours':'Daily 08:00 ~ 20:00','shop.ship':'Nationwide shipping',
+ 'hero.kicker':'KANGPRO WHEELS · Gimhae · 17–22" wheels & tires',
+ 'hero.h1a':'Welcome to','hero.h1b':'KANGPRO WHEEL & TIRE',
+ 'hero.howTail':'and every other domestic and imported model!',
+ 'hero.howSub':'Search your car or brand, or tap a size below to see wheels right away.',
+ 'hero.q1':'What car do you drive?','hero.q1ph':'e.g. Grandeur, Tucson, BMW 5, Benz E','hero.all':'All cars',
+ 'hero.q2':'Which wheel size do you want?','hero.cta':'Show matching wheels',
+ 'hero.t1':'Fitted at the shop','hero.t2':'Trade-in welcome','hero.t3':'Nationwide shipping','hero.cnt':'{n} wheels in stock',
+ 'promo.1tag':'Deal of the month','promo.1t':'Wide Porter·Bongo alloy wheels<br>+ new Nexen CP321 set <b>₩990,000</b>!','promo.1d':'Oil change coupon · alignment · free check · discount coupon',
+ 'promo.2tag':'Opening deal','promo.2t':'Michelin · Goodyear · Nexen<br>premium tire <b>sale</b>','promo.2d':'Ask for sizes by brand · fitting + balancing included',
+ 'promo.3tag':'Always','promo.3t':'Size upgrade · old wheels <b>bought at top price</b><br>Nationwide shipping / fitted in Gimhae','promo.3d':'18→20 and 19→21 upgrade advice',
+ 'filters.qph':'Search a car or wheel (e.g. Grandeur, Sorento, BMW 5)',
+ 'filters.sort':'Sort','sort.default':'Default','sort.asc':'Low price','sort.desc':'High price',
+ 'filters.budget':'Budget','budget.all':'All','budget.b30':'1 pc ≤ ₩300k','budget.b3050':'1 pc ₩300–500k','budget.b50':'1 pc ₩500k+',
+ 'fav.filter':'Saved','filters.total':'All','filters.map':'By car →','filters.priceTag':'Price per wheel',
+ 'filters.priceNote':'Prices are <b>per wheel</b> · 4-wheel set, trade-in, fitting: <a href="tel:01095081076">010-9508-1076</a>',
+ 'filters.pcd':'Choose PCD','filters.pcdHint':'· you can skip this',
+ 'unit.inch':'{n}"','unit.onePiece':'1 pc','price.ask':'Ask price',
+ 'card.shop':'In shop','card.inchAsk':'Ask size','card.sold':'SOLD OUT','card.soldTag':'Sold out','card.stock':'{n} left',
+ 'card.used':'Used','card.shopTag':'In shop','card.new':'New','card.detail':'Details · order','card.inStock':'In stock',
+ 'pack.four':'set of 4','pack.rest':'{n} pcs','pack.fourLine':'4 pcs {p}','pack.restLine':'{n} pcs {p}',
+ 'pack.noteFour':'4 pcs {p} · trade-in and fitting quoted separately','pack.noteRest':'{n} pcs {p} · a 4-pc order needs a stock check',
+ 'pack.noteShop':'Shop stock item · call 010-9508-1076',
+ 'more.more':'Load more','more.left':'{n} left','more.hint':'30 at a time · {n} total','more.end':'All shown · {n} total',
+ 'empty.basic':'No wheels match these filters.','empty.car':'No matching wheels for “{name}”.','empty.suggest':'Try another model or size.',
+ 'empty.reset':'Reset filters (show all)','empty.ask':'Not finding it? Call 010-9508-1076','empty.fav':'No saved wheels yet.<br>Tap ♡ on a card to save it.',
+ 'smart.hd':'Wheels for {name}','smart.pcd':'Bolt pattern','smart.hint':'Tap a size to filter the list right away','smart.none':'We will check stock for this PCD',
+ 'smart.alts':'Other cars','smart.clear':'Clear car search','smart.none2':'none','smart.cnt':'{n}',
+ 'pcd.title':'Wheels by car','pcd.sub':'The fastest way to find wheels for your car. Tap a model.',
+ 'pcd.note':'※ PCD can differ by year, trim and factory wheel options. Confirm fitment: 010-9508-1076.',
+ 'orders.title':'Orders','orders.sub':'Requests sent from the app. Status changes are saved on this device.',
+ 'orders.empty':'No requests yet.<br>Send one from the catalog.',
+ 'detail.title':'Wheel details','detail.price1':'Price (1 wheel)','detail.stock':'Stock','detail.size':'SIZE','detail.pcd':'PCD | HOLES','detail.color':'COLOR',
+ 'detail.car':'Car','detail.soldLabel':'Sold out (SOLD OUT)','detail.inStock':'Available','detail.call':'Call','detail.quote':'Quote · order',
+ 'detail.soldQuote':'Sold out · restock/alternative','detail.inchAsk':'Ask size',
+ 'fav.add':'Save','cmp.add':'Compare','cmp.title':'Compare wheels','cmp.sel':'Selected {n}/{max}','cmp.go':'Compare','cmp.clear':'Clear',
+ 'cmp.max':'You can compare up to 3','cmp.empty':'Pick wheels to compare.','cmp.inch':'Size','cmp.spec':'Size · PCD',
+ 'cmp.cond':'Condition','cmp.stock':'Stock','cmp.p1':'Price per wheel','cmp.pack':'Set price','cmp.order':'Order','cmp.added':'Added to compare',
+ 'calc.title':'Live estimate','calc.base':'wheel price only','calc.count':'Qty','calc.tire':'Tires','calc.trade':'Trade-in','calc.install':'Fitting',
+ 'calc.wheelN':'{n} wheels','calc.estimate':'Estimated total','calc.afterCheck':'confirmed in shop','calc.discount':'discount on confirmation',
+ 'calc.na':'—','calc.note':'※ Tire, trade-in and fitting prices are confirmed in the shop. This counts wheel price only.',
+ 'calc.noPrice':'Price is confirmed in the shop.','calc.sold':'Sold out · ask about restock',
+ 'opt.wheelOnly':'Wheels only','opt.tireUsed':'With used tires (quoted)','opt.tireNew':'With new tires (quoted)',
+ 'opt.tradeNo':'No trade-in','opt.tradeYes':'Trade-in (discount by condition)',
+ 'opt.store':'Fitted at Gimhae shop','opt.ship':'Shipped nationwide',
+ 'order.title':'Order / quote','order.car':'Car *','order.carPh':'e.g. Grandeur IG, BMW 520d, Porter2',
+ 'order.carHint':'Filled in from your search · you can edit it','order.inch':'Desired size','order.tire':'Tire package',
+ 'order.trade':'Trade-in (old wheels)','order.service':'Fitting method','order.visitDay':'Visit date','order.visitTime':'Time slot',
+ 'vday.today':'Today','vday.tomorrow':'Tomorrow','vday.weekend':'This weekend','vday.pick':'Pick a date',
+ 'order.visitNote':'Choose shop fitting to leave a visit date and time.','order.inchAsk':'Not sure (advice)',
+ 'order.phone':'Phone *','order.note':'Notes','order.notePh':'e.g. upgrade to 21", matte black, Saturday afternoon',
+ 'order.bankTag':'Bank account','order.bankCopy':'Copy','order.bankHolder':'Saemaeul Bank · Kang Jeonghun',
+ 'order.bankSub':'Use your name or the last 4 digits of your phone as the sender.','order.submit':'Send request',
+ 'order.formNote':'We will call you after the request · 010-9508-1076 / 010-5356-1076',
+ 'receipt.title':'Request received','receipt.sub':'Pay to the account below or send the order.<br>We will contact you after checking.',
+ 'receipt.sms':'Send by SMS (010-9508-1076)','receipt.call':'Call the shop 010-9508-1076','receipt.call2':'Consult 010-5356-1076',
+ 'receipt.copy':'Copy the order (for SMS)','receipt.close':'Close','receipt.bankSub':'After paying, call 010-9508-1076.',
+ 'receipt.id':'Number','receipt.wheel':'Wheel','receipt.price':'Price','receipt.stock':'Stock','receipt.car':'Car','receipt.inch':'Size',
+ 'receipt.tire':'Tires','receipt.trade':'Trade-in','receipt.service':'Fitting','receipt.visit':'Visit','receipt.phone':'Phone','receipt.bank':'Account','receipt.note':'Notes',
+ 'tab.catalog':'Catalog','tab.pcd':'By car','tab.orders':'Orders',
+ 'contact.title':'Contact & fitting videos','contact.sub':'Call us with any question. Real fitting videos are on TikTok.',
+ 'contact.tel':'Shop line · quotes','contact.tiktok':'Watch fitting videos','contact.num2':'App · SMS orders',
+ 'footer.company':'COMPANY INFO','footer.contact':'CONTACT US','footer.service':'SERVICE',
+ 'footer.addr':'KANGPRO WHEEL &amp; TIRE<br>444 Gayaro, Gimhae, Korea<br>Daily 08:00 – 20:00',
+ 'footer.contactP':'<a href="tel:01095081076">010-9508-1076</a> · <a href="tel:01053561076">010-5356-1076</a><br>Phone advice · quotes<br>Nationwide shipping / fitted in Gimhae',
+ 'footer.serviceP':'Wheel and tire fitting<br>Size upgrade (18→20, 19→21)<br>Old wheels bought at top price',
+ 'st.접수':'Received','st.상담중':'In progress','st.완료':'Done','ord.callCustomer':'Call customer',
+ 'misc.consult':'advice','misc.chosen30':'Showing {n} matching wheels'
+}
+};
+const LANGS=[['KR','🇰🇷','한국어'],['UZ','🇺🇿','O‘zbekcha'],['RU','🇷🇺','Русский'],['EN','🇺🇸','English']];
+const LANG_KEY='kp_lang';
+let LANG='KR';
+function t(k,rep){
+  let s=(I18N[LANG]&&I18N[LANG][k]!=null)?I18N[LANG][k]:((I18N.KR[k]!=null)?I18N.KR[k]:k);
+  if(rep) Object.keys(rep).forEach(r=>{ s=String(s).split('{'+r+'}').join(rep[r]); });
+  return s;
+}
+function LSget(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function LSset(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} }
+function LSdel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+/* ====== 추가 문구 (2026-12-17) — i18n.js 에 합쳐집니다 ====== */
+const I18N_X={
+KR:{
+ 'cat.domestic':'국내 승용','cat.domSuv':'국내 SUV·RV','cat.truck':'포터·봉고','cat.import':'수입 승용','cat.importSuv':'수입 SUV·밴','cat.shop':'매장 보유',
+ 'slot.1':'오전 08:00~12:00','slot.2':'오후 12:00~16:00','slot.3':'오후 16:00~20:00',
+ 'ct.kakao':'카카오톡 상담',
+ 'pcd.only':'차종만 보는 중','pcd.release':'해제',
+ 'order.noWheel':'휠을 선택하지 않아도 됩니다 · 일반 견적 문의',
+ 'toast.car':'차종을 입력해 주세요','toast.phone':'연락처를 정확히 입력해 주세요','toast.store':'저장 공간이 부족합니다',
+ 'toast.copied':'주문서를 복사했습니다. 문자에 붙여넣어 보세요','toast.copyfail':'아래 주문서를 길게 눌러 복사해 주세요',
+ 'toast.sms':'문자 앱이 열리지 않으면 주문서가 복사되었으니 붙여넣어 보내주세요',
+ 'toast.favAdd':'관심상품에 담았습니다','toast.favDel':'관심상품에서 뺐습니다'
+},
+UZ:{
+ 'cat.domestic':'Mahalliy yengil','cat.domSuv':'Mahalliy SUV','cat.truck':'Porter·Bongo','cat.import':'Import yengil','cat.importSuv':'Import SUV/van','cat.shop':'Do‘konda bor',
+ 'slot.1':'08:00–12:00 (ertalab)','slot.2':'12:00–16:00 (kunduz)','slot.3':'16:00–20:00 (kechqurun)',
+ 'ct.kakao':'KakaoTalk maslahat',
+ 'pcd.only':'faqat shu PCD','pcd.release':'tozalash',
+ 'order.noWheel':'Disk tanlamasangiz ham bo‘ladi · umumiy so‘rov',
+ 'toast.car':'Mashina modelini kiriting','toast.phone':'Telefonni to‘g‘ri kiriting','toast.store':'Xotirada joy yetarli emas',
+ 'toast.copied':'Nusxalandi. SMS ga qo‘ying.','toast.copyfail':'Pastdagi matnni uzoq bosib nusxalang',
+ 'toast.sms':'SMS ilovasi ochilmasa, matn nusxalangan — qo‘yib yuboring',
+ 'toast.favAdd':'Saqlanganlarga qo‘shildi','toast.favDel':'Saqlanganlardan olib tashlandi'
+},
+RU:{
+ 'cat.domestic':'Корейские легковые','cat.domSuv':'Корейские SUV','cat.truck':'Porter·Bongo','cat.import':'Импорт легковые','cat.importSuv':'Импорт SUV/фургоны','cat.shop':'Со склада',
+ 'slot.1':'08:00–12:00 (утро)','slot.2':'12:00–16:00 (день)','slot.3':'16:00–20:00 (вечер)',
+ 'ct.kakao':'Консультация KakaoTalk',
+ 'pcd.only':'только этот PCD','pcd.release':'сброс',
+ 'order.noWheel':'Можно и без выбора диска · общий запрос',
+ 'toast.car':'Введите модель авто','toast.phone':'Введите корректный телефон','toast.store':'Недостаточно места',
+ 'toast.copied':'Скопировано. Вставьте в SMS.','toast.copyfail':'Скопируйте текст ниже',
+ 'toast.sms':'Если SMS не открылось, текст уже скопирован',
+ 'toast.favAdd':'Добавлено в избранное','toast.favDel':'Удалено из избранного'
+},
+EN:{
+ 'cat.domestic':'Domestic cars','cat.domSuv':'Domestic SUV','cat.truck':'Porter·Bongo','cat.import':'Imported cars','cat.importSuv':'Imported SUV/van','cat.shop':'In shop',
+ 'slot.1':'08:00–12:00 (morning)','slot.2':'12:00–16:00 (afternoon)','slot.3':'16:00–20:00 (evening)',
+ 'ct.kakao':'KakaoTalk Chat',
+ 'pcd.only':'this PCD only','pcd.release':'clear',
+ 'order.noWheel':'No wheel needed · general request',
+ 'toast.car':'Please enter your car','toast.phone':'Please enter a valid phone','toast.store':'Storage is full',
+ 'toast.copied':'Copied. Paste it into your SMS.','toast.copyfail':'Press and hold to copy the text below',
+ 'toast.sms':'If SMS did not open, the text is copied',
+ 'toast.favAdd':'Saved','toast.favDel':'Removed from saved'
+}
+};
+Object.keys(I18N_X).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],I18N_X[l]); });
+
+/* ============================== 2026-12-17 added features ============================== */
+const KAKAO='https://pf.kakao.com/_ayBXn';
+const CMP_MAX=3;
+const TIRE_VALS=['휠 단품만','중고 타이어 포함(상담)','신품 타이어 포함(상담)'];
+const TRADE_VALS=['대품 없음','대품 있음 (상태에 따라 추가 할인)'];
+const SERVICE_VALS=['김해 매장 방문 장착','전국 택배 발송'];
+const OPT_KEY={
+  '휠 단품만':'opt.wheelOnly','중고 타이어 포함(상담)':'opt.tireUsed','신품 타이어 포함(상담)':'opt.tireNew',
+  '대품 없음':'opt.tradeNo','대품 있음 (상태에 따라 추가 할인)':'opt.tradeYes',
+  '김해 매장 방문 장착':'opt.store','전국 택배 발송':'opt.ship'
+};
+function optLabel(v){ return t(OPT_KEY[v]||v); }
+function inchTxt(n){ return t('unit.inch',{n:n}); }
+
+/* ---------- 정렬 · 예산 · 관심상품 줄 ---------- */
+const SORTS=[['default','sort.default'],['asc','sort.asc'],['desc','sort.desc']];
+const BUDGETS=[['all','budget.all'],['b30','budget.b30'],['b3050','budget.b3050'],['b50','budget.b50']];
+function renderSortBudget(){
+  const sr=$('#sortRow');
+  if(sr) sr.innerHTML=`<span class="lab">${t('filters.sort')}</span>`+SORTS.map(([v,k])=>`<button class="fchip${state.sort===v?' on':''}" data-sort="${v}">${esc(t(k))}</button>`).join('');
+  const br=$('#budgetRow');
+  if(br) br.innerHTML=`<span class="lab">${t('filters.budget')}</span>`+BUDGETS.map(([v,k])=>`<button class="fchip${state.budget===v?' on':''}" data-budget="${v}">${esc(t(k))}</button>`).join('')
+    +`<button class="fchip fav${state.favOnly?' on':''}" id="favFilter">♥ ${esc(t('fav.filter'))} <b>${favCount()}</b></button>`;
+}
+function syncSortBudget(){
+  $$('#sortRow [data-sort]').forEach(b=>b.classList.toggle('on', b.dataset.sort===state.sort));
+  $$('#budgetRow [data-budget]').forEach(b=>b.classList.toggle('on', b.dataset.budget===state.budget));
+  const f=$('#favFilter');
+  if(f){ f.classList.toggle('on',!!state.favOnly); const b=f.querySelector('b'); if(b) b.textContent=favCount(); }
+}
+function budgetOk(w){
+  if(state.budget==='all') return true;
+  const p=(w&&w.pr)||0;
+  if(!p) return false;
+  if(state.budget==='b30') return p<=300000;
+  if(state.budget==='b3050') return p>300000&&p<=500000;
+  return p>500000;
+}
+
+/* ---------- 관심상품 (localStorage: fav_<id>) ---------- */
+function isFav(id){ return LSget('fav_'+id)==='1'; }
+function favCount(){
+  let n=0;
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.indexOf('fav_')===0&&localStorage.getItem(k)==='1') n++; } }catch(e){}
+  return n;
+}
+function favToggle(id){
+  if(!id) return;
+  const on=!isFav(id);
+  if(on) LSset('fav_'+id,'1'); else LSdel('fav_'+id);
+  syncFavUI();
+  if(state.favOnly) render();
+  toast(on? t('toast.favAdd') : t('toast.favDel'));
+}
+function syncFavUI(){
+  $$('[data-fav]').forEach(b=>{
+    const on=isFav(b.dataset.fav);
+    b.classList.toggle('on',on);
+    b.textContent=on?'♥':'♡';
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  const c=$('#favFilter b'); if(c) c.textContent=favCount();
+}
+
+/* ---------- 비교하기 (localStorage: cmp_list) ---------- */
+function cmpList(){
+  let arr=[];
+  try{ arr=JSON.parse(LSget('cmp_list')||'[]'); }catch(e){ arr=[]; }
+  if(!Array.isArray(arr)) arr=[];
+  return arr.filter(id=>!!findWheel(id)).slice(0,CMP_MAX);
+}
+function cmpHas(id){ return cmpList().indexOf(id)>=0; }
+function cmpToggle(id){
+  let l=cmpList();
+  if(l.indexOf(id)>=0){ l=l.filter(x=>x!==id); }
+  else{
+    if(l.length>=CMP_MAX){ toast(t('cmp.max')); return; }
+    l.push(id); toast(t('cmp.added'));
+  }
+  LSset('cmp_list',JSON.stringify(l));
+  syncCmp();
+}
+function syncCmp(){
+  const l=cmpList();
+  $$('[data-cmp]').forEach(b=>b.classList.toggle('on', l.indexOf(b.dataset.cmp)>=0));
+  const bar=$('#cmpBar');
+  if(bar){
+    bar.hidden=l.length===0;
+    const txt=$('#cmpBarTxt');
+    if(txt) txt.innerHTML=t('cmp.sel',{n:l.length,max:CMP_MAX});
+  }
+  document.body.classList.toggle('cmphas', l.length>0);
+  const box=$('#sheet-compare');
+  if(box&&box.classList.contains('open')) renderCmp();
+}
+function renderCmp(){
+  const list=cmpList().map(findWheel).filter(Boolean);
+  const box=$('#cmpBody'); if(!box) return;
+  if(!list.length){ box.innerHTML=`<div class="empty">${esc(t('cmp.empty'))}</div>`; return; }
+  const n=list.length;
+  const row=(lk,cells)=>`<div class="cmprow"><div class="lk">${lk}</div>${cells}</div>`;
+  const cells=(fn)=>list.map(w=>`<div>${fn(w)}</div>`).join('');
+  let h=`<div class="cmpwrap"><div class="cmpgrid" style="--n:${n}">`;
+  h+=row('', list.map(w=>`<div><div class="cmpimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)}"></div></div>`).join(''));
+  h+=row('', list.map(w=>`<div class="nm">${esc(w.b)}${w.c?' #'+esc(w.c):''}</div>`).join(''));
+  h+=row(esc(t('cmp.inch')), cells(w=>w.i?esc(inchTxt(w.i)):'—'));
+  h+=row(esc(t('cmp.spec')), cells(w=>`${esc(w.s||'—')}<div class="mut">${esc(pcdParts(w))}</div>`));
+  h+=row(esc(t('cmp.cond')), cells(w=>esc(/중고/.test(w.b||'')?t('card.used'):(w.shop?t('card.shopTag'):t('card.new')))));
+  h+=row(esc(t('cmp.stock')), cells(w=>esc(isSoldOut(w)?t('card.soldTag'):(stockNum(w)?t('card.stock',{n:stockNum(w)}):t('card.inStock')))));
+  h+=row(esc(t('cmp.p1')), cells(w=>w.pr?`<b>${won(w.pr)}</b>`:'<span class="mut">'+esc(t('price.ask'))+'</span>'));
+  h+=row(esc(t('cmp.pack')), cells(w=>w.pr?esc(packLine(w)):'—'));
+  h+=row('', list.map(w=>`<div style="border-bottom:0;padding-top:2px"><button class="cmporder" data-cmporder="${esc(w.id)}">${esc(t('cmp.order'))}</button></div>`).join(''));
+  h+='</div></div>';
+  h+=`<button class="rdone" data-close-cmp>${esc(t('receipt.close'))}</button>`;
+  box.innerHTML=h;
+}
+
+/* ---------- 실시간 예상 견적 ---------- */
+const calcState={n:4, tire:TIRE_VALS[0], trade:TRADE_VALS[0], service:SERVICE_VALS[0]};
+function calcMax(w){ return (w&&lowStock(w))?stockNum(w):4; }
+function calcBlockHTML(w,mode){
+  if(!w) return '';
+  if(isSoldOut(w)) return `<div class="calc"><div class="calc-h">${esc(t('calc.title'))}<small>${esc(t('calc.base'))}</small></div><div class="calc-note">${esc(t('calc.sold'))}</div></div>`;
+  if(!w.pr) return `<div class="calc"><div class="calc-h">${esc(t('calc.title'))}<small>${esc(t('calc.base'))}</small></div><div class="calc-note">${esc(t('calc.noPrice'))}</div></div>`;
+  const max=calcMax(w);
+  const n=Math.min(calcState.n||max,max)||max;
+  const total=w.pr*n;
+  const opts=mode==='detail'?`<div class="calc-opts">
+      <div class="calc-line"><span class="lb">${esc(t('calc.tire'))}</span>${TIRE_VALS.map(v=>`<button type="button" data-caltire="${esc(v)}" class="${v===calcState.tire?'on':''}">${esc(optLabel(v))}</button>`).join('')}</div>
+      <div class="calc-line"><span class="lb">${esc(t('calc.trade'))}</span>${TRADE_VALS.map(v=>`<button type="button" data-caltrade="${esc(v)}" class="${v===calcState.trade?'on':''}">${esc(optLabel(v))}</button>`).join('')}</div>
+      <div class="calc-line"><span class="lb">${esc(t('calc.install'))}</span>${SERVICE_VALS.map(v=>`<button type="button" data-calservice="${esc(v)}" class="${v===calcState.service?'on':''}">${esc(optLabel(v))}</button>`).join('')}</div>
+    </div>`:'';
+  const tireVal=(calcState.tire===TIRE_VALS[0])?t('calc.na'):t('calc.afterCheck');
+  const tradeVal=(calcState.trade===TRADE_VALS[0])?t('calc.na'):t('calc.discount');
+  return `<div class="calc">
+    <div class="calc-h">${esc(t('calc.title'))}<small>${esc(t('calc.base'))}</small></div>
+    ${opts}
+    <div class="calc-body">
+      <div class="calc-row"><span>${esc(t('calc.wheelN',{n:n}))}${lowStock(w)?' ('+esc(t('card.stock',{n:max}))+')':''}</span><b>${won(total)}</b></div>
+      <div class="calc-row mut"><span>${esc(t('calc.tire'))} · ${esc(optLabel(calcState.tire))}</span><b>${esc(tireVal)}</b></div>
+      <div class="calc-row mut"><span>${esc(t('calc.trade'))} · ${esc(optLabel(calcState.trade))}</span><b>${esc(tradeVal)}</b></div>
+      <div class="calc-row mut"><span>${esc(t('calc.install'))} · ${esc(optLabel(calcState.service))}</span><b>${esc(t('calc.afterCheck'))}</b></div>
+      <div class="calc-total"><span>${esc(t('calc.estimate'))}</span><b>${won(total)}</b></div>
+      <div class="calc-note">${esc(t('calc.note'))}</div>
+    </div>
+  </div>`;
+}
+function renderCalcs(){
+  const d=$('#dCalc'); if(d) d.innerHTML=calcBlockHTML(detailWheel,'detail');
+  const o=$('#orderCalc'); if(o) o.innerHTML=calcBlockHTML(picked,'order');
+  syncSegAreas();
+}
+function syncSegAreas(){
+  const set=(id,v)=>{ const box=$('#'+id); if(!box) return; $$('button',box).forEach(b=>b.classList.toggle('on', b.dataset.v===v)); };
+  set('segTire',calcState.tire); set('segTrade',calcState.trade); set('segService',calcState.service);
+  syncVisitBox();
+}
+
+/* ---------- 방문 예약 ---------- */
+function isoOf(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function visitDayIso(kind){
+  const now=new Date();
+  const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(kind==='tomorrow') d.setDate(d.getDate()+1);
+  if(kind==='weekend'){ const day=d.getDay(); const add=(6-day+7)%7; d.setDate(d.getDate()+add); }
+  return isoOf(d);
+}
+function prettyDate(iso){
+  if(!iso) return '';
+  const p=iso.split('-').map(Number);
+  if(p.length!==3||!p[0]) return iso;
+  const d=new Date(p[0],p[1]-1,p[2]);
+  const loc={KR:'ko-KR',UZ:'uz-UZ',RU:'ru-RU',EN:'en-US'}[LANG]||'ko-KR';
+  let wd='';
+  try{ wd=d.toLocaleDateString(loc,{weekday:'short'}); }catch(e){}
+  return iso+(wd?' ('+wd+')':'');
+}
+function syncVisitBox(){
+  const box=$('#visitBox'); if(!box) return;
+  const show=(segVal('segService')===SERVICE_VALS[0]);
+  box.hidden=!show;
+  if(!show){ const d=$('#f-visitdate'); if(d) d.value=''; $$('#visitTimeSeg button').forEach(b=>b.classList.remove('on')); }
+}
+function visitSummary(){
+  if(segVal('segService')!==SERVICE_VALS[0]) return {date:'',time:''};
+  const d=$('#f-visitdate');
+  return {date:(d&&d.value)||'', time:segVal('visitTimeSeg')||''};
+}
+function setVisitDay(kind){
+  const inp=$('#f-visitdate'); if(!inp) return;
+  if(kind==='pick'){ inp.focus(); try{ inp.showPicker&&inp.showPicker(); }catch(e){} return; }
+  inp.value=visitDayIso(kind);
+}
+
+/* ---------- 언어 적용 ---------- */
+function applyStaticI18n(){
+  $$('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  $$('[data-i18n-html]').forEach(el=>{ el.innerHTML=t(el.dataset.i18nHtml); });
+  $$('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
+  const hc=$('#heroCount'); if(hc) hc.textContent=t('hero.cnt',{n:nfmt(DATA.wheels.length)});
+  $$('#topInchChips button').forEach(b=>{ const s=b.querySelector('.il'); if(s) s.textContent=inchLabel(b.dataset.inchtop); });
+  ['segTire','segTrade','segService'].forEach(id=>{ const box=$('#'+id); if(!box) return; $$('button',box).forEach(b=>{ if(b.dataset.v) b.textContent=optLabel(b.dataset.v); }); });
+  const inchSel=$('#f-inch');
+  if(inchSel) Array.from(inchSel.options).forEach(o=>{
+    if(/^\d+$/.test(o.value)) o.textContent=t('unit.inch',{n:o.value});
+    else if(o.value==='상담') o.textContent=t('order.inchAsk');
+  });
+  const langSel=$('#langCode'); if(langSel) langSel.textContent=LANG;
+  const langFlag=$('#langFlag');
+  if(langFlag){ const L=LANGS.find(x=>x[0]===LANG)||LANGS[0]; langFlag.textContent=L[1]; }
+  $$('#langList [data-lang]').forEach(b=>b.classList.toggle('on', b.dataset.lang===LANG));
+  document.documentElement.lang=(LANG==='KR'?'ko':LANG==='UZ'?'uz':LANG==='RU'?'ru':'en');
+  const sel=$('#selwheel .p'); if(sel) renderSelWheel();
+}
+function setLang(code){
+  if(!I18N[code]) code='KR';
+  LANG=code; LSset(LANG_KEY,code);
+  applyStaticI18n();
+  buildFilters(); renderSortBudget(); renderPcd(); renderOrders(); render();
+  syncFavUI(); syncCmp(); renderCalcs();
+  if(detailWheel && $('#sheet-detail').classList.contains('open')) renderDetailBody(detailWheel);
+  const cmpSheet=$('#sheet-compare'); if(cmpSheet&&cmpSheet.classList.contains('open')) renderCmp();
+  langBtnPaint();
+}
+function langBtnPaint(){
+  const L=LANGS.find(x=>x[0]===LANG)||LANGS[0];
+  const f=$('#langFlag'), c=$('#langCode');
+  if(f) f.textContent=L[1]; if(c) c.textContent=L[0];
+}
+
+/* ---------- 새 컨트롤 클릭 ---------- */
+document.addEventListener('click',function(e){
+  const sort=e.target.closest('[data-sort]');
+  if(sort){ state.sort=sort.dataset.sort; state.limit=PAGE_SIZE; syncSortBudget(); render(); return; }
+  const bud=e.target.closest('[data-budget]');
+  if(bud){ state.budget=bud.dataset.budget; state.limit=PAGE_SIZE; syncSortBudget(); render(); return; }
+  const ff=e.target.closest('#favFilter');
+  if(ff){ state.favOnly=!state.favOnly; state.limit=PAGE_SIZE; syncSortBudget(); render(); return; }
+  const fav=e.target.closest('[data-fav]');
+  if(fav){ e.preventDefault(); favToggle(fav.dataset.fav); return; }
+  const cmp=e.target.closest('[data-cmp]');
+  if(cmp){ e.preventDefault(); cmpToggle(cmp.dataset.cmp); return; }
+  const go=e.target.closest('#cmpGo');
+  if(go){ renderCmp(); openSheet('sheet-compare'); return; }
+  const cc=e.target.closest('#cmpClear');
+  if(cc){ LSset('cmp_list','[]'); syncCmp(); return; }
+  const cdc=e.target.closest('[data-close-cmp]');
+  if(cdc){ closeSheet($('#sheet-compare')); return; }
+  const co=e.target.closest('[data-cmporder]');
+  if(co){ const w=findWheel(co.dataset.cmporder); closeSheet($('#sheet-compare')); if(w) openOrder(w); return; }
+  const lb=e.target.closest('#langBtn');
+  if(lb){ renderLangList(); openSheet('sheet-lang'); return; }
+  const lg=e.target.closest('[data-lang]');
+  if(lg){ setLang(lg.dataset.lang); closeSheet($('#sheet-lang')); return; }
+  const ct=e.target.closest('[data-caltire]');
+  if(ct){ calcState.tire=ct.dataset.caltire; renderCalcs(); return; }
+  const ctr=e.target.closest('[data-caltrade]');
+  if(ctr){ calcState.trade=ctr.dataset.caltrade; renderCalcs(); return; }
+  const cs=e.target.closest('[data-calservice]');
+  if(cs){ calcState.service=cs.dataset.calservice; renderCalcs(); return; }
+  const vd=e.target.closest('[data-vday]');
+  if(vd){
+    const kind=vd.dataset.vday;
+    if(kind!=='pick'){
+      const box=$('#visitDaySeg');
+      if(box) $$('button',box).forEach(b=>b.classList.toggle('on', b===vd));
+      const d=$('#f-visitdate'); if(d) d.value=visitDayIso(kind);
+    } else { setVisitDay('pick'); }
+    return;
+  }
+});
+function renderLangList(){
+  const box=$('#langList'); if(!box) return;
+  box.innerHTML=LANGS.map(([c,f,n])=>`<button class="langrow${c===LANG?' on':''}" data-lang="${c}"><span class="fl">${f}</span>${esc(n)}<span class="cd">${c}</span></button>`).join('');
+}
+function renderSelWheel(){
+  if(!picked){ const sw=$('#selwheel'); if(sw) sw.innerHTML=`<div class="selwheel"><div class="t" style="color:var(--mut);font-weight:600">${esc(t('order.noWheel'))}</div></div>`; return; }
+  const sw=$('#selwheel');
+  sw.innerHTML=`<div class="selwheel"><div class="swimg" style="${bg(picked)}"></div><div><div class="t">${picked.i?inchTxt(picked.i)+' ':''}${esc(picked.b)}${picked.c?' #'+esc(picked.c):''}</div><div class="s">${esc(picked.s)} · ${esc(picked.col)}</div><div class="p">${esc(priceText(picked))}${picked.pr?' · '+esc(packLine(picked)):''}</div></div><button class="x" id="clearPick">✕</button></div>`;
+  const cl=$('#clearPick'); if(cl) cl.onclick=()=>{picked=null;openOrder(null);};
+}
+
+/* ---------- 시작 ---------- */
+(function(){
+  const saved=LSget(LANG_KEY);
+  if(saved&&I18N[saved]) LANG=saved;
+  langBtnPaint();
+  applyStaticI18n();
+  renderSortBudget();
+  syncFavUI();
+  syncCmp();
+  syncSegAreas();
+  const d=$('#f-visitdate');
+  if(d) d.addEventListener('change',()=>{ const box=$('#visitDaySeg'); if(box) $$('button',box).forEach(b=>b.classList.remove('on')); });
+})();
 
 /* boot */
 $('#heroCount').textContent='보유 휠 '+nfmt(DATA.wheels.length)+'종';
