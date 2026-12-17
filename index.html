@@ -334,6 +334,29 @@ input,select,textarea{font:inherit;color:var(--txt)}
 .osteps{display:flex;gap:4px;margin-top:9px}
 .osteps button{flex:1;height:29px;border:1px solid var(--line);font-size:10px;color:var(--dim);background:#FFFFFF;border-radius:0}
 .osteps button.on{background:var(--ink2);color:#FFFFFF;border-color:var(--ink2)}
+/* customer / admin order view · visitor stats */
+.adminstats{display:flex;align-items:stretch;margin:2px 16px 10px;background:var(--ink2);border:1px solid var(--ink2);color:#FFFFFF}
+.adminstats .as-i{flex:1;min-width:0;padding:10px 12px;border-right:1px solid #3A3A3A}
+.adminstats .as-k{display:block;font-size:9.5px;font-weight:600;color:#BFBFBF;letter-spacing:.2px}
+.adminstats .as-v{display:block;margin-top:3px;font-family:'Barlow Condensed','Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:24px;font-weight:700;letter-spacing:.4px;line-height:1.05}
+.adminstats .as-v small{font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:0;margin-left:2px;color:#DDDDDD}
+.adminstats .as-v b{font-weight:700}
+.adminstats .as-r{flex:none;align-self:center;margin:0 9px;padding:7px 9px;min-height:34px;border:1px solid #555555;color:#FFFFFF;font-size:10px;font-weight:700;background:transparent}
+.adminbar{display:flex;align-items:center;gap:8px;margin:0 16px 8px;padding:8px 11px;background:var(--surface);border:1px solid var(--line);font-size:10.5px;color:var(--mut)}
+.adminbar .ab-t{flex:1;min-width:0;font-weight:600}
+.adminbar .ab-out{flex:none;padding:7px 10px;min-height:34px;border:1px solid var(--ink2);background:#FFFFFF;color:var(--ink2);font-size:10.5px;font-weight:700}
+.ocallwrap{display:flex;gap:5px;margin-top:11px}
+.ocallwrap a{height:38px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;border:1px solid var(--ink2);background:#FFFFFF;color:var(--ink2);border-radius:0;white-space:nowrap}
+.ocallwrap a.main{flex:1;min-width:0;background:var(--ink2);border-color:var(--ink2);color:#FFFFFF;padding:0 8px}
+.ocallwrap a.kakao{flex:none;padding:0 11px;background:#FEE500;border-color:#FEE500;color:#3C1E1E}
+.adminfoot{display:flex;justify-content:center;padding:6px 16px calc(22px + env(safe-area-inset-bottom))}
+.adminlink{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;font-size:10px;font-weight:600;color:var(--faint);letter-spacing:.2px}
+.adminlink::before{content:'🔒';font-size:9px;opacity:.75}
+.adminlink:active{color:var(--ink2)}
+.adminpin{display:flex;flex-direction:column;gap:10px}
+.adminpin .ap-hint{margin:0 0 2px;font-size:12px;color:var(--mut);line-height:1.55}
+.adminpin .ap-err{font-size:11px;font-weight:700;color:var(--red)}
+.adminpin .adm-close{height:44px;border:1px solid var(--line);background:var(--surface);color:var(--txt2);font-size:12px;font-weight:700}
 
 /* ============================= footer ============================= */
 .foot{background:var(--ink);color:#FFFFFF;margin-top:14px;padding:26px 18px calc(26px + env(safe-area-inset-bottom))}
@@ -820,10 +843,22 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
 
   <section id="view-orders" hidden>
     <div class="sec-head">
-      <h2 data-i18n="orders.title">주문내역</h2>
-      <p data-i18n="orders.sub">미니앱으로 접수된 견적·주문입니다. 상태를 바꾸면 이 기기에 바로 저장됩니다.</p>
+      <h2 id="ordersTitle" data-i18n="orders.title">내 주문내역</h2>
+      <p id="ordersSub" data-i18n="orders.sub">이 기기에서 신청한 내 견적·주문 내역입니다.</p>
+    </div>
+    <div class="adminstats" id="adminStats" hidden>
+      <div class="as-i"><span class="as-k" data-i18n="stats.today">오늘 방문자</span><span class="as-v"><b id="statToday">—</b><small data-i18n="stats.unit">명</small></span></div>
+      <div class="as-i"><span class="as-k" data-i18n="stats.total">누적 방문자</span><span class="as-v"><b id="statTotal">—</b><small data-i18n="stats.unit">명</small></span></div>
+      <button class="as-r" id="statRefresh" type="button" data-i18n="stats.refresh">새로고침</button>
+    </div>
+    <div class="adminbar" id="adminBar" hidden>
+      <span class="ab-t" data-i18n="orders.adminMode">관리자 모드 · 이 기기에 저장된 모든 주문</span>
+      <button class="ab-out" id="adminLogout" type="button" data-i18n="orders.logout">로그아웃</button>
     </div>
     <div class="orderwrap" id="orderlist"></div>
+    <div class="adminfoot" id="adminFoot">
+      <button class="adminlink" id="adminOpen" type="button" data-i18n="orders.admin">관리자</button>
+    </div>
   </section>
 
   <section class="contact" aria-label="contact">
@@ -883,7 +918,7 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
   <div class="tabbar-in">
     <button class="tabbtn on" data-tab="catalog"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.2" y="3.2" width="5.6" height="5.6"/><rect x="11.2" y="3.2" width="5.6" height="5.6"/><rect x="3.2" y="11.2" width="5.6" height="5.6"/><rect x="11.2" y="11.2" width="5.6" height="5.6"/></svg></span><span data-i18n="tab.catalog">휠 카탈로그</span></button>
     <button class="tabbtn" data-tab="pcd"><span class="ic"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M3 12.4l1.7-4.3A2.2 2.2 0 016.7 6.7h8.6a2.2 2.2 0 012 1.4l1.7 4.3"/><path d="M3 12.4h16V16h-2.2"/><path d="M5.2 16H3v-3.6"/><circle cx="7.2" cy="14.6" r="1.5"/><circle cx="14.8" cy="14.6" r="1.5"/></svg></span><span data-i18n="tab.pcd">차종별 안내</span></button>
-    <button class="tabbtn" data-tab="orders"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5.5h11"/><path d="M4.5 10h11"/><path d="M4.5 14.5h7"/></svg></span><span data-i18n="tab.orders">주문내역</span><span class="bub" id="obadge" hidden>0</span></button>
+    <button class="tabbtn" data-tab="orders"><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5.5h11"/><path d="M4.5 10h11"/><path d="M4.5 14.5h7"/></svg></span><span data-i18n="tab.orders">내 주문내역</span><span class="bub" id="obadge" hidden>0</span></button>
   </div>
 </nav>
 
@@ -1035,6 +1070,22 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
     <div class="grab"></div>
     <div class="shead"><h2 data-i18n="cmp.title">상품 비교</h2><button class="sclose" data-close>✕</button></div>
     <div id="cmpBody"></div>
+  </div>
+</div>
+
+<!-- admin login sheet (site owner only) -->
+<div class="sheet" id="sheet-admin">
+  <div class="backdrop" data-close></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="shead"><h2 data-i18n="admin.title">관리자 로그인</h2><button class="sclose" data-close>✕</button></div>
+    <div class="adminpin">
+      <p class="ap-hint" data-i18n="admin.hint">관리자 PIN을 입력해 주세요.</p>
+      <input class="inp" id="adminPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN" data-i18n-ph="admin.ph" aria-label="Admin PIN">
+      <div class="ap-err" id="adminPinErr" hidden data-i18n="admin.wrong">PIN이 올바르지 않습니다.</div>
+      <button class="submit" id="adminPinGo" type="button" data-i18n="admin.go">확인</button>
+      <button class="adm-close" type="button" data-close data-i18n="admin.cancel">취소</button>
+    </div>
   </div>
 </div>
 
@@ -2224,11 +2275,20 @@ function fmtTime(ts){
   return `${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 function renderOrders(){
+  const admin=isAdminOn();
   const list=loadOrders();
   const box=$('#orderlist');
   const cnt=list.filter(o=>o.status==='접수').length;
   const bub=$('#obadge');
   bub.textContent=cnt; bub.hidden=cnt===0;
+  /* customer view by default · the site owner opens the admin view with a PIN */
+  const tt=$('#ordersTitle'), sb=$('#ordersSub');
+  if(tt){ tt.dataset.i18n=admin?'orders.adminTitle':'orders.title'; tt.textContent=t(tt.dataset.i18n); }
+  if(sb){ sb.dataset.i18n=admin?'orders.adminSub':'orders.sub'; sb.textContent=t(sb.dataset.i18n); }
+  const ab=$('#adminBar'); if(ab) ab.hidden=!admin;
+  const stt=$('#adminStats'); if(stt) stt.hidden=!admin;
+  const ft=$('#adminFoot'); if(ft) ft.hidden=admin;
+  if(admin) paintVisits();
   if(!list.length){
     box.innerHTML=`<div class="empty"><b></b>${t('orders.empty')}</div>`;
     return;
@@ -2237,20 +2297,124 @@ function renderOrders(){
     const s=o.status||'접수';
     const cls=s==='완료'?'s3':(s==='상담중'?'s2':'s1');
     const vt=(o.visitDate?`<span class="otag">${esc(prettyDate(o.visitDate))}${o.visitTime?' '+esc(visitTimeLabel(o.visitTime)):''}</span>`:'');
-    return `<div class="ocard">
+    const price=((o.wheel&&o.wheel.pr)||o.pr)?`<span class="otag" style="color:#D92027;border-color:#D92027;background:#FFFFFF;font-weight:700">${esc(o.wheel?priceText(o.wheel):(t('unit.onePiece')+' '+won(o.pr)))}</span>`:'';
+    /* customer view never prints a full phone number or an address */
+    const phoneTag=admin?`<span class="otag">${esc(o.phone)}</span>`:`<span class="otag">${esc(maskPhone(o.phone))}</span>`;
+    return `<div class="ocard" data-id="${esc(o.id)}">
       <div class="ohead"><span class="ostatus ${cls}">${esc(t('st.'+s))}</span><span class="otime">${fmtTime(o.ts)}</span></div>
       <div class="otitle">${esc(o.car)} · ${esc((/^\d+$/.test(o.inch))?inchTxt(o.inch):o.inch)}</div>
       <div class="osub">${esc(orderLine(o))}</div>
-      <div class="oline">${(o.wheel&&o.wheel.pr)||o.pr?`<span class="otag" style="color:#D92027;border-color:#D92027;background:#FFFFFF;font-weight:700">${esc(o.wheel?priceText(o.wheel):(t('unit.onePiece')+' '+won(o.pr)))}</span>`:''}<span class="otag">${esc(optLabel(o.tire))}</span><span class="otag">${esc(optLabel(o.trade))}</span><span class="otag">${esc(optLabel(o.service))}</span>${vt}<span class="otag">${esc(o.phone)}</span></div>
-      ${(o.addr||o.addr2)?`<div class="onote">📍 ${esc([o.addr,o.addr2].filter(Boolean).join(' '))}</div>`:''}
+      <div class="oline">${price}<span class="otag">${esc(optLabel(o.tire))}</span><span class="otag">${esc(optLabel(o.trade))}</span><span class="otag">${esc(optLabel(o.service))}</span>${vt}${phoneTag}</div>
+      ${admin&&(o.addr||o.addr2)?`<div class="onote">📍 ${esc([o.addr,o.addr2].filter(Boolean).join(' '))}</div>`:''}
       ${o.note?`<div class="onote">${esc(o.note)}</div>`:''}
+      ${admin?`
       <div class="osteps" data-id="${esc(o.id)}">
         ${['접수','상담중','완료'].map(x=>`<button data-s="${x}" class="${x===s?'on':''}">${esc(t('st.'+x))}</button>`).join('')}
       </div>
-      <div class="oactions"><a class="callc" href="tel:${esc(String(o.phone).replace(/[^0-9+]/g,''))}">${esc(t('ord.callCustomer'))}</a></div>
+      <div class="oactions"><a class="callc" href="tel:${esc(String(o.phone).replace(/[^0-9+]/g,''))}">${esc(t('ord.callCustomer'))}</a></div>`:`
+      <div class="ocallwrap">
+        <a class="main" href="tel:01079882008">${esc(t('orders.askShop'))} 010-7988-2008</a>
+        <a class="kakao" href="https://pf.kakao.com/_ayBXn" target="_blank" rel="noopener">💬 ${esc(t('orders.kakao'))}</a>
+      </div>`}
     </div>`;
   }).join('');
 }
+
+/* ---------- admin view (site owner) · PIN unlock ---------- */
+function pinHash(v){
+  let h=2166136261; const s='kprowheels-admin:'+String(v||'');
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  return (h>>>0).toString(16);
+}
+const ADMIN_PIN_HASH='39733523'; /* FNV-1a of 'kprowheels-admin:' + PIN (PIN is known to the shop owner only) */
+function isAdminOn(){ try{ return sessionStorage.getItem('kp_admin')==='1'; }catch(e){ return false; } }
+function setAdminOn(on){ try{ if(on) sessionStorage.setItem('kp_admin','1'); else sessionStorage.removeItem('kp_admin'); }catch(e){} }
+function maskPhone(p){
+  const s=String(p||''); const d=s.replace(/\D/g,'');
+  if(d.length<7) return s;
+  return d.slice(0,3)+'-****-'+d.slice(-4);
+}
+function openAdminSheet(){
+  const err=$('#adminPinErr'); if(err) err.hidden=true;
+  const inp=$('#adminPin'); if(inp) inp.value='';
+  openSheet('sheet-admin');
+  setTimeout(()=>{ try{ if(inp) inp.focus(); }catch(e){} },80);
+}
+function tryAdminLogin(){
+  const inp=$('#adminPin'); const v=((inp&&inp.value)||'').trim();
+  if(!v) return;
+  if(pinHash(v)===ADMIN_PIN_HASH){
+    setAdminOn(true);
+    closeSheet($('#sheet-admin'));
+    renderOrders();
+    refreshVisits(true);
+    toast(t('admin.ok'));
+  } else {
+    const err=$('#adminPinErr'); if(err) err.hidden=false;
+    if(inp){ inp.value=''; try{ inp.focus(); }catch(e){} }
+  }
+}
+function adminLogout(){
+  setAdminOn(false);
+  try{ const u=new URL(location.href); if(u.searchParams.has('admin')){ u.searchParams.delete('admin'); const qs=u.searchParams.toString(); history.replaceState(null,'',u.pathname+(qs?'?'+qs:'')+u.hash); } }catch(e){}
+  renderOrders();
+  toast(t('admin.out'));
+}
+
+/* ---------- visitor counter (Abacus · shown only in the admin view) ---------- */
+const VISIT_API='https://abacus.jasoncameron.dev';
+const VISIT_NS='kprowheels.co.kr';
+function kstDay(){ return new Date(Date.now()+9*3600*1000).toISOString().slice(0,10).replace(/-/g,''); }
+function readVisitCache(){ try{ const c=JSON.parse(localStorage.getItem('kp_visit_stats')||'null'); if(c&&typeof c==='object') return c; }catch(e){} return null; }
+function paintVisits(){
+  const c=readVisitCache()||{}; const day=kstDay();
+  const today=(c.day===day&&typeof c.today==='number')?c.today:null;
+  const total=(typeof c.total==='number')?c.total:null;
+  const et=$('#statToday'), etot=$('#statTotal');
+  if(et) et.textContent=(today==null?'—':nfmt(today));
+  if(etot) etot.textContent=(total==null?'—':nfmt(total));
+}
+function visitReq(path){
+  try{
+    return fetch(VISIT_API+path,{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.json(); }).then(j=>{
+      if(j&&typeof j.value==='number') return j.value;
+      throw new Error('bad value');
+    }).catch(()=>null);
+  }catch(e){ return Promise.resolve(null); }
+}
+let visitBusy=false;
+function refreshVisits(force){
+  /* one count per browser session: hit once, then only read */
+  const day=kstDay();
+  let countedTotal=false, countedDay='';
+  try{ countedTotal=sessionStorage.getItem('kp_visit_total')==='1'; countedDay=sessionStorage.getItem('kp_visit_day')||''; }catch(e){}
+  const hitTotal=!countedTotal;
+  const hitDay=(countedDay!==day);
+  if(!hitTotal && !hitDay && !force){ paintVisits(); return Promise.resolve(); }
+  if(visitBusy) return Promise.resolve();
+  visitBusy=true;
+  const pTotal=visitReq('/'+(hitTotal?'hit':'get')+'/'+VISIT_NS+'/visits');
+  const pDay=visitReq('/'+(hitDay?'hit':'get')+'/'+VISIT_NS+'/day-'+day);
+  return Promise.all([pTotal,pDay]).then(([total,today])=>{
+    if(total!=null && hitTotal){ try{ sessionStorage.setItem('kp_visit_total','1'); }catch(e){} }
+    if(today!=null && hitDay){ try{ sessionStorage.setItem('kp_visit_day',day); }catch(e){} }
+    /* nothing came back (offline, or the Pickle mini-app has no network): stay silent, keep the cache */
+    if(total!=null || today!=null){
+      const prev=readVisitCache()||{};
+      const c={
+        total:(total!=null)?total:(typeof prev.total==='number'?prev.total:null),
+        today:(today!=null)?today:((prev.day===day&&typeof prev.today==='number')?prev.today:null),
+        day:day, ts:Date.now()
+      };
+      try{ localStorage.setItem('kp_visit_stats', JSON.stringify(c)); }catch(e){}
+    }
+    paintVisits();
+  }).then(()=>{ visitBusy=false; });
+}
+(function(){
+  const ap=$('#adminPin');
+  if(ap) ap.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); tryAdminLogin(); } });
+})();
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
@@ -2303,6 +2467,14 @@ document.addEventListener('click',function(e){
     if(o){ o.status=s; try{ localStorage.setItem('order_'+id, JSON.stringify(o)); }catch(err){} toast('상태를 "'+s+'"로 바꿨습니다'); renderOrders(); }
     return;
   }
+  const aop=e.target.closest('#adminOpen');
+  if(aop){ openAdminSheet(); return; }
+  const alo=e.target.closest('#adminLogout');
+  if(alo){ adminLogout(); return; }
+  const apg=e.target.closest('#adminPinGo');
+  if(apg){ tryAdminLogin(); return; }
+  const srf=e.target.closest('#statRefresh');
+  if(srf){ refreshVisits(true); return; }
 });
 
 $('#q').addEventListener('input',function(){
@@ -2779,6 +2951,59 @@ I18N_X.EN=Object.assign(I18N_X.EN,{
  'pv.shopNote':'Shop stock wheel · ask the shop (010-9508-1076) for a real photo.',
  'pv.synth':'Illustration','pv.synthInch':'{n} → on {m}','pv.inchBase':'on {m}','pv.real':'fitment confirmed in shop'
 });
+/* ====== 2026-12-18: customer / admin orders + visitor stats ====== */
+I18N_X.KR=Object.assign(I18N_X.KR,{
+ 'tab.orders':'내 주문내역',
+ 'orders.title':'내 주문내역','orders.sub':'이 기기에서 신청한 내 견적·주문 내역입니다.',
+ 'orders.empty':'아직 접수된 주문이 없습니다.<br>휠 카탈로그에서 견적을 요청해 보세요.',
+ 'orders.askShop':'매장 문의하기','orders.kakao':'카카오톡',
+ 'orders.admin':'관리자','orders.adminTitle':'관리자 주문내역',
+ 'orders.adminSub':'이 기기에 저장된 모든 주문입니다. 상태를 바꾸면 이 기기에 저장됩니다.',
+ 'orders.adminMode':'관리자 모드 · 이 기기에 저장된 모든 주문','orders.logout':'로그아웃',
+ 'admin.title':'관리자 로그인','admin.hint':'관리자 PIN을 입력해 주세요.','admin.ph':'PIN',
+ 'admin.go':'확인','admin.cancel':'취소','admin.wrong':'PIN이 올바르지 않습니다.',
+ 'admin.ok':'관리자 모드로 열었습니다','admin.out':'로그아웃했습니다',
+ 'stats.today':'오늘 방문자','stats.total':'누적 방문자','stats.unit':'명','stats.refresh':'새로고침'
+});
+I18N_X.UZ=Object.assign(I18N_X.UZ,{
+ 'tab.orders':'Mening buyurtmalarim',
+ 'orders.title':'Mening buyurtmalarim','orders.sub':'Shu qurilmadan yuborgan so‘rov va buyurtmalarim.',
+ 'orders.empty':'Hali buyurtma yo‘q.<br>Katalogdan so‘rov yuboring.',
+ 'orders.askShop':'Do‘konga murojaat','orders.kakao':'KakaoTalk',
+ 'orders.admin':'Admin','orders.adminTitle':'Admin — buyurtmalar',
+ 'orders.adminSub':'Shu qurilmada saqlangan barcha buyurtmalar. Holatni o‘zgartirsangiz shu qurilmada saqlanadi.',
+ 'orders.adminMode':'Admin rejimi · shu qurilmadagi barcha buyurtmalar','orders.logout':'Chiqish',
+ 'admin.title':'Administrator kirishi','admin.hint':'Administrator PIN kodini kiriting.','admin.ph':'PIN',
+ 'admin.go':'Kirish','admin.cancel':'Bekor qilish','admin.wrong':'PIN noto‘g‘ri.',
+ 'admin.ok':'Administrator rejimi ochildi','admin.out':'Chiqdingiz',
+ 'stats.today':'Bugun tashrifchilar','stats.total':'Jami tashrifchilar','stats.unit':'ta','stats.refresh':'Yangilash'
+});
+I18N_X.RU=Object.assign(I18N_X.RU,{
+ 'tab.orders':'Мои заказы',
+ 'orders.title':'Мои заказы','orders.sub':'Ваши заявки и заказы, отправленные с этого устройства.',
+ 'orders.empty':'Заказов пока нет.<br>Отправьте заявку из каталога.',
+ 'orders.askShop':'Написать в магазин','orders.kakao':'KakaoTalk',
+ 'orders.admin':'Админ','orders.adminTitle':'Админ — заказы',
+ 'orders.adminSub':'Все заказы на этом устройстве. Статус сохраняется на этом устройстве.',
+ 'orders.adminMode':'Режим админа · все заказы на этом устройстве','orders.logout':'Выйти',
+ 'admin.title':'Вход администратора','admin.hint':'Введите PIN администратора.','admin.ph':'PIN',
+ 'admin.go':'Войти','admin.cancel':'Отмена','admin.wrong':'Неверный PIN.',
+ 'admin.ok':'Режим администратора включён','admin.out':'Вы вышли',
+ 'stats.today':'Сегодня','stats.total':'Всего','stats.unit':'чел.','stats.refresh':'Обновить'
+});
+I18N_X.EN=Object.assign(I18N_X.EN,{
+ 'tab.orders':'My orders',
+ 'orders.title':'My orders','orders.sub':'Your quotes and orders sent from this device.',
+ 'orders.empty':'No requests yet.<br>Send one from the catalog.',
+ 'orders.askShop':'Ask the shop','orders.kakao':'KakaoTalk',
+ 'orders.admin':'Admin','orders.adminTitle':'Admin orders',
+ 'orders.adminSub':'All orders saved on this device. Status changes are saved on this device.',
+ 'orders.adminMode':'Admin mode · all orders on this device','orders.logout':'Log out',
+ 'admin.title':'Admin sign in','admin.hint':'Enter the admin PIN.','admin.ph':'PIN',
+ 'admin.go':'Unlock','admin.cancel':'Cancel','admin.wrong':'Wrong PIN.',
+ 'admin.ok':'Admin mode on','admin.out':'Signed out',
+ 'stats.today':'Visitors today','stats.total':'Total visitors','stats.unit':'','stats.refresh':'Refresh'
+});
 Object.keys(I18N_X).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],I18N_X[l]); });
 
 /* ============================== 2026-12-17 added features ============================== */
@@ -3088,6 +3313,15 @@ renderOrders();
 syncFilters();
 render();
 try{ const t=sessionStorage.getItem('kp_tab'); if(t&&['catalog','pcd','orders'].includes(t)) showTab(t); }catch(e){}
+/* 방문자 수 계: 사이트(http/https)에서만, 세션당 1번 카운트 (관리자 패널에만 보임) */
+try{ if(location.protocol==='http:'||location.protocol==='https:') refreshVisits(false); }catch(e){}
+/* 관리자 진입 링크: ?admin=1 → 주문내역 탭 + PIN 입력창 */
+(function(){
+  let ap=false; try{ ap=new URLSearchParams(location.search).get('admin')==='1'; }catch(e){}
+  if(!ap || wheelIdFromUrl()) return;
+  showTab('orders');
+  if(isAdminOn()) renderOrders(); else openAdminSheet();
+})();
 /* 공유 링크(?wheel=<id>)로 들어오면 그 휠 상세를 바로 엽니다 */
 (function(){
   function openFromUrl(){
