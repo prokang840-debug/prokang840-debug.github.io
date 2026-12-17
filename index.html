@@ -856,7 +856,7 @@ const CATS = [['전체','전체'],['국내 승용','국내 승용'],['국내 SUV
 const INCHES = [['전체','전체'],['12~16','16인치 이하'],['17','17인치'],['18','18인치'],['19','19인치'],['20','20인치'],['21','21인치'],['22','22인치'],['23~24','23인치 이상']];
 const PCDS = ['전체 PCD','114.3 5H','114.3 4H','112 5H','120 5H','139.7 6H','130 5H','108 5H','105 5H','114.3 6H','기타/화물'];
 const PHONE = '01095081076';
-const state = {cat:'전체', inch:'전체', pcd:'전체 PCD', q:'', exact:null, car:null, qRest:'', alt:[], tag:'', limit:30};
+const state = {cat:'전체', inch:'전체', pcd:'전체 PCD', q:'', exact:null, car:null, carKey:'', qRest:'', alt:[], tag:'', limit:30};
 const PAGE_SIZE=30;
 
 const $ = (s,el)=> (el||document).querySelector(s);
@@ -865,6 +865,22 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const nfmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const won = n => nfmt(n)+'원';
 const priceText = w => (w && w.pr) ? '1짝 '+won(w.pr) : '특가 문의';
+/* ---------- 재고 · 금액 (잔여 3짝 이하일 때는 4짝 금액을 보여주지 않습니다) ---------- */
+function stockNum(w){ const n=w?w.st:0; return (typeof n==='number'&&n>0)?n:0; }
+function isSoldOut(w){ return !!w && (w.st==='sold'||w.st==='품절'); }
+function lowStock(w){ const n=stockNum(w); return n>0 && n<4; }
+function packLabel(w){ return lowStock(w) ? ('잔여 '+stockNum(w)+'짝 기준') : '4짝 기준'; }
+function packTotal(w){ if(!w||!w.pr) return 0; return lowStock(w) ? w.pr*stockNum(w) : w.pr*4; }
+function packLine(w){
+  if(!w||!w.pr) return '';
+  return lowStock(w) ? ('잔여 '+stockNum(w)+'짝 기준 '+won(packTotal(w))) : ('4짝 '+won(packTotal(w)));
+}
+function packNote(w){
+  if(!w||!w.pr) return '매장 재고 상품입니다 · 010-9508-1076로 문의해 주세요';
+  return lowStock(w)
+    ? ('잔여 '+stockNum(w)+'짝 기준 '+won(packTotal(w))+' · 4짝(한대분) 주문은 재고 확인 후 안내')
+    : ('4짝 한대분 기준 '+won(packTotal(w))+' · 대품/장착 별도 상담');
+}
 
 /* ---------- car model → PCD smart search ---------- */
 const CAR_SEARCH_MAP=[
@@ -1048,12 +1064,12 @@ function analyzeCar(raw){
   if(toks.length>1){
     const d0=decompose(toks.join(''));
     if(d0){
-      let ent=null,best=-1;
-      d0.forEach(d=>{ if(d.key.length>best){best=d.key.length;ent=d.entry;} });
-      return {entry:ent, rest:'', frag:''};
+      let ent=null,best=-1,bkey='';
+      d0.forEach(d=>{ if(d.key.length>best){best=d.key.length;ent=d.entry;bkey=d.key;} });
+      return {entry:ent, rest:'', frag:'', key:bkey, inch:''};
     }
   }
-  let entry=null, bestLen=-1, frag='', inchTok='';
+  let entry=null, bestLen=-1, bestKey='', frag='', inchTok='';
   const rest=[];
   const take=t=>{
     const m=norm(t).match(/^(\d{2})(인치|인치업|인치다운|인치휠)?$/);
@@ -1061,7 +1077,7 @@ function analyzeCar(raw){
     if(skip(t)) return;
     rest.push(t);
   };
-  const consider=(len,ent)=>{ if(len>=bestLen){ bestLen=len; entry=ent; } };
+  const consider=(len,ent,key)=>{ if(len>=bestLen){ bestLen=len; entry=ent; bestKey=key||''; } };
   for(let i=0;i<toks.length;i++){
     /* merge neighbouring tokens: 아반떼 4홀 · santa fe · bmw 520d */
     let used=0, dec=null, merged='';
@@ -1071,7 +1087,7 @@ function analyzeCar(raw){
       if(d){ dec=d; used=j-i+1; }
     }
     if(dec){
-      dec.forEach(d=>consider(d.key.length,d.entry));
+      dec.forEach(d=>consider(d.key.length,d.entry,d.key));
       i+=used-1;
       continue;
     }
@@ -1080,7 +1096,7 @@ function analyzeCar(raw){
       const h=hitInToken(t);
       if(!h) break;
       hit=true;
-      consider(h.key.length,h.entry);
+      consider(h.key.length,h.entry,h.key);
       t=t.slice(0,h.at)+t.slice(h.at+h.key.length);
     }
     if(hit){ if(t) take(t); continue; }
@@ -1092,10 +1108,10 @@ function analyzeCar(raw){
         for(const k of e.nk){ if(k.indexOf(toks[i])===0 && !pf) pf={entry:e,key:k}; }
       }
     }
-    if(pf){ if(!entry){ entry=pf.entry; bestLen=0; } if(!frag) frag=toks[i]; continue; }
+    if(pf){ if(!entry){ entry=pf.entry; bestLen=0; bestKey=pf.key; } if(!frag) frag=toks[i]; continue; }
     take(toks[i]);
   }
-  return {entry:entry, rest:rest.join(' '), frag:frag, inch:inchTok};
+  return {entry:entry, rest:rest.join(' '), frag:frag, inch:inchTok, key:bestKey};
 }
 const BRAND_SIGS={
   '벤츠':/(벤츠|메르세데스|benz|amg|마이바흐|브라부스|s580|s680|s500|s550|s350|s63|e클래스|c클래스|cls63|\bcls\b|e\.s\.cls|g바겐|g63|gla|glb|glc|gle|gls|gt63)/i,
@@ -1119,19 +1135,19 @@ function carFit(w,e){
 }
 function hay(w){ return (w.b+' '+w.c+' '+w.s+' '+w.col+' '+w.p+' '+w.g+' '+(w.i?w.i+'인치':'')).toLowerCase(); }
 function bucketInch(v){ if(!v) return 'none'; if(v>=12&&v<=16) return '12~16'; if(v>=23&&v<=24) return '23~24'; return String(v); }
-function clearCar(){ state.car=null; state.qRest=''; state.alt=[]; state.q=''; const q=$('#q'); if(q) q.value=''; const qt=$('#qTop'); if(qt) qt.value=''; toggleTopClear(); }
+function clearCar(){ state.car=null; state.carKey=''; state.qRest=''; state.alt=[]; state.q=''; const q=$('#q'); if(q) q.value=''; const qt=$('#qTop'); if(qt) qt.value=''; toggleTopClear(); }
 function setSearchText(v){ const q=$('#q'); if(q) q.value=v; const qt=$('#qTop'); if(qt) qt.value=v; toggleTopClear(); }
 function toggleTopClear(){ const b=$('#qTopClear'), i=$('#qTop'); if(b) b.hidden=!(i && i.value.trim()); }
 function setInch(v){ state.inch=v; state.limit=PAGE_SIZE; syncFilters(); render(); }
 function pickCar(ent){
   if(!ent) return;
-  state.car=ent; state.qRest=''; state.alt=[]; state.cat='전체'; state.exact=null; state.pcd='전체 PCD';
+  state.car=ent; state.carKey=''; state.q=ent.name||''; state.qRest=''; state.alt=[]; state.cat='전체'; state.exact=null; state.pcd='전체 PCD';
   setSearchText(ent.name);
   afterFilterChange();
 }
 function resetAllFilters(){
   state.cat='전체'; state.pcd='전체 PCD'; state.exact=null; state.inch='전체';
-  state.car=null; state.qRest=''; state.alt=[]; state.q=''; state.tag=''; state.limit=PAGE_SIZE;
+  state.car=null; state.carKey=''; state.qRest=''; state.alt=[]; state.q=''; state.tag=''; state.limit=PAGE_SIZE;
   setSearchText(''); syncFilters(); render();
 }
 function markTopCar(){
@@ -1153,7 +1169,71 @@ function gotoResults(){
     if(t&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',block:'start'});
   },80);
 }
-CAR_SEARCH_MAP.forEach(e=>{ e.nk=e.keys.map(norm); e.label=e.label||e.pcd.join(' · '); });
+/* ---------- 브랜드 · 차종 이름 (주문서 '차종'에 브랜드+모델 전체를 씁니다) ---------- */
+const BRAND_OF={
+  '투싼':'현대','싼타페':'현대','쏘나타':'현대','아반떼':'현대','아반떼 4홀':'현대','그랜저':'현대','펠리세이드':'현대',
+  '코나':'현대','아이오닉':'현대','베뉴':'현대','벨로스터':'현대','i30':'현대','i40':'현대','엑센트':'현대','캐스퍼':'현대',
+  '스타리아':'현대','스타렉스':'현대','쏠라티':'현대','타스만':'현대','포터':'현대',
+  '쏘렌토':'기아','카니발':'기아','스팅어':'기아','K3':'기아','K5':'기아','K7':'기아','K8':'기아','K9':'기아',
+  '스포티지':'기아','셀토스':'기아','모닝':'기아','레이':'기아','소울':'기아','니로':'기아','모하비':'기아','프라이드':'기아','봉고':'기아',
+  '렉스턴':'KG모빌리티','무쏘':'KG모빌리티','코란도 스포츠':'KG모빌리티','코란도C':'KG모빌리티','토레스':'KG모빌리티',
+  '티볼리':'KG모빌리티','로디우스':'KG모빌리티','체어맨':'KG모빌리티',
+  '크루즈':'쉐보레','트랙스':'쉐보레','아베오':'쉐보레','말리부':'쉐보레','다마스':'쉐보레','라보':'쉐보레','마티즈':'쉐보레',
+  '콜로라도':'쉐보레','트래버스':'쉐보레','실버라도':'쉐보레',
+  '꼴레오스':'르노','르노마스터':'르노',
+  'BMW G바디':'BMW','BMW F·E바디':'BMW',
+  'G바겐':'벤츠','스프린터':'벤츠',
+  '마칸':'포르쉐',
+  '이보크':'랜드로버',
+  '레니게이드':'지프',
+  '프리우스':'토요타','툰드라':'토요타','랜드크루저':'토요타',
+  '뉴비틀':'폭스바겐',
+  'PT크루저':'크라이슬러','300C':'크라이슬러',
+  '챌린저':'닷지','다코타':'닷지',
+  '램1500':'램','램3500':'램',
+  '듀카토':'피아트',
+  '트랜짓':'포드','F150':'포드','F350':'포드',
+  '씨에라':'GMC','사바나':'GMC',
+  '허머':'허머','이베코':'이베코','스마트':'스마트'
+};
+/* 이름 자체가 브랜드인 항목 — 검색된 모델 키를 뒤에 붙여 전체 이름을 만듭니다 */
+const BRAND_ENTRIES={'제네시스':1,'현대':1,'기아':1,'KG모빌리티(쌍용)':1,'쉐보레':1,'르노':1,'벤츠':1,'아우디':1,
+  '폭스바겐':1,'BMW':1,'볼보':1,'푸조':1,'재규어':1,'링컨':1,'시트로엥':1,'렉서스':1,'닛산':1,'인피니티':1,'혼다':1,
+  '캐딜락':1,'지프':1,'포르쉐':1,'벤틀리':1,'테슬라':1,'토요타':1,'랜드로버':1,'포드':1,'미니':1,'피아트':1};
+function prettyKey(k){
+  k=String(k||'').replace(/[^0-9a-zA-Z가-힣]/g,'');
+  if(!k) return '';
+  if(/^[a-z0-9]+$/i.test(k)) return k.toUpperCase();
+  return k.charAt(0).toUpperCase()+k.slice(1);
+}
+function titleCaseLatin(s){ return String(s||'').replace(/[a-z0-9]+/gi,m=>/[a-z]/i.test(m)?m.toUpperCase():m); }
+/* 주문서에 넣을 차종 — 브랜드만 잡혔고 검색어에 모델이 더 있으면 검색어를 그대로 씁니다 (예: 아우디 A6) */
+function orderCarName(){
+  const e=state.car; if(!e) return '';
+  const full=carFullName(e,state.carKey);
+  const q=String(state.q||'').replace(/\s+/g,' ').trim();
+  if(full && q){
+    const qn=norm(q), fn=norm(full);
+    if(qn!==fn && qn.indexOf(fn)===0) return titleCaseLatin(q);
+  }
+  return full;
+}
+function carFullName(ent,key){
+  if(!ent) return '';
+  const name=ent.name||'';
+  const model=prettyKey(key);
+  const base=(ent.fill||'').trim();
+  const withModel=prefix=>{
+    if(!model || model===prefix.toUpperCase() || name.indexOf(model)>=0) return prefix;
+    return prefix+' '+model;
+  };
+  if(base) return withModel(base);
+  if(BRAND_ENTRIES[name]) return withModel(name);
+  const brand=BRAND_OF[name]||'';
+  if(brand && brand!==name && name.indexOf(brand)<0) return brand+' '+name;
+  return name;
+}
+CAR_SEARCH_MAP.forEach(e=>{ e.nk=e.keys.map(norm); e.label=e.label||e.pcd.join(' · '); e.br=BRAND_OF[e.name]||e.fill||''; });
 
 function toast(msg){
   const t=$('#toast'); t.textContent=msg; t.classList.add('on');
@@ -1265,7 +1345,7 @@ function card(w){
   const soldBadge = isSold ? '<span class="badge soldb">SOLD OUT</span>' : '';
   const stockTag = isSold
     ? '<span class="bd sold">품절</span>'
-    : (typeof w.st==='number' && w.st>0 ? `<span class="bd stock">잔여재고 ${w.st}개</span>` : '');
+    : (typeof w.st==='number' && w.st>0 ? `<span class="bd stock">잔여 ${w.st}짝</span>` : '');
   const tags = (used
     ? '<span class="bd used">중고</span>'
     : (w.shop ? '<span class="bd new">매장보유</span>' : '<span class="bd new">신품</span>')) + stockTag;
@@ -1277,22 +1357,24 @@ function card(w){
       <div class="cmeta">${w.i?w.i+'인치':'인치 문의'} · <b>${esc(w.p)}</b></div>
       <div class="cspec">${esc(w.s||w.col)}${w.s&&w.col?'<span class="col"> · '+esc(w.col)+'</span>':''}</div>
       <div class="cprice"><span class="cpk">1짝</span>${w.pr?`<span class="cpv">${nfmt(w.pr)}<em>원</em></span>`:'<span class="cpv ask">특가 문의</span>'}</div>
-      ${w.pr?`<div class="c4">4짝 ${nfmt(w.pr*4)}원</div>`:''}
+      ${w.pr?`<div class="c4">${esc(packLine(w))}</div>`:''}
       <button class="cquote" data-quote="${esc(w.id)}">자세히 보기 · 주문</button>
     </div>
   </article>`;
 }
-function render(){
-  let all=DATA.wheels.filter(match);
+/* 품절(SOLD OUT)은 어떤 정렬에서도 항상 맨 뒤로 보냅니다 */
+function sortWheels(list){
   const bk=brandKeyOf(state.car);
-  if(bk){
-    const rx=BRAND_SIGS[bk];
-    all=all.slice().sort((a,b)=>{
-      const am=rx.test((a.b||'')+' '+(a.c||'')+' '+(a.s||'')+' '+(a.col||''))?1:0;
-      const bm=rx.test((b.b||'')+' '+(b.c||'')+' '+(b.s||'')+' '+(b.col||''))?1:0;
-      return bm-am;
-    });
-  }
+  const rx=bk?BRAND_SIGS[bk]:null;
+  const score=w=>rx?(rx.test((w.b||'')+' '+(w.c||'')+' '+(w.s||'')+' '+(w.col||''))?1:0):0;
+  return list.slice().sort((a,b)=>{
+    const as=isSoldOut(a)?1:0, bs=isSoldOut(b)?1:0;
+    if(as!==bs) return as-bs;
+    return score(b)-score(a);
+  });
+}
+function render(){
+  const all=sortWheels(DATA.wheels.filter(match));
   const list=all.slice(0,state.limit||PAGE_SIZE);
   $('#grid').innerHTML=list.map(card).join('');
   $('#cnt').textContent=nfmt(all.length);
@@ -1351,12 +1433,12 @@ function renderSmart(){
 /* ---------- search input ---------- */
 function applyQuery(raw){
   state.q=(raw||'').trim();
-  state.car=null; state.qRest=''; state.alt=[];
+  state.car=null; state.carKey=''; state.qRest=''; state.alt=[];
   let explicitInch=false;
   if(state.q){
     const a=analyzeCar(state.q);
     if(a.entry){
-      state.car=a.entry;
+      state.car=a.entry; state.carKey=a.key||'';
       state.cat='전체'; state.exact=null; state.pcd='전체 PCD';
       let rest=norm(a.rest);
       if(a.inch){
@@ -1401,9 +1483,26 @@ function showTab(name){
 }
 $$('.tabbtn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
+/* ---------- deep link: /?wheel=<id> ---------- */
+const BASE_TITLE=document.title;
+let WHEEL_TITLE='';
+function wheelIdFromUrl(){
+  try{ return new URLSearchParams(location.search).get('wheel')||''; }catch(e){ return ''; }
+}
+function setWheelUrl(id,title){
+  if(title) WHEEL_TITLE=title;
+  try{
+    const u=new URL(location.href);
+    if(id) u.searchParams.set('wheel',id); else u.searchParams.delete('wheel');
+    const qs=u.searchParams.toString();
+    history.replaceState({wheel:id||''}, '', u.pathname+(qs?'?'+qs:'')+u.hash);
+  }catch(e){}
+  document.title = id ? (WHEEL_TITLE||BASE_TITLE) : BASE_TITLE;
+}
+
 /* ---------- sheets ---------- */
 function openSheet(id){ $('#'+id).classList.add('open'); document.body.style.overflow='hidden'; }
-function closeSheet(el){ el.classList.remove('open'); document.body.style.overflow=''; }
+function closeSheet(el){ el.classList.remove('open'); document.body.style.overflow=''; if(el&&el.id==='sheet-detail') setWheelUrl(''); }
 $$('.sheet').forEach(sh=>{
   $$('[data-close]',sh).forEach(b=>b.onclick=()=>closeSheet(sh));
   sh.querySelector('.backdrop').onclick=()=>closeSheet(sh);
@@ -1465,6 +1564,41 @@ const PVFIT=[91,96,95,94,96,98,83,94,92,94,89,91,98,93,88,92,91,95,91,96,92,90,9
 const PVBRANDS=['현대','기아','제네시스','BMW','벤츠','포터·봉고'];
 const PVINCH=[17,18,19,20,21,22];
 let pvState={brand:'제네시스',car:'g80',inch:19};
+/* 검색한 차종 → 미리보기 차량. 사진이 있는 차량은 그대로, 없으면 같은 차체로 보여줍니다. */
+const PV_CAR_KEYS={
+  'g80':['g80',1],'gv80':['gv80',1],'g70':['g80',0],'g90':['g80',0],'gv70':['gv80',0],'제네시스':['g80',0],
+  '그랜저':['grandeur',1],'grandeur':['grandeur',1],'쏘나타':['grandeur',0],'아반떼':['grandeur',0],'아반떼4홀':['grandeur',0],
+  '아이오닉':['grandeur',0],'현대':['grandeur',0],
+  '싼타페':['santafe',1],'santafe':['santafe',1],'투싼':['santafe',0],'코나':['santafe',0],'펠리세이드':['santafe',0],'베뉴':['santafe',0],
+  '쏘렌토':['sorento',1],'sorento':['sorento',1],'스포티지':['sorento',0],'셀토스':['sorento',0],'니로':['sorento',0],
+  '카니발':['carnival',1],'carnival':['carnival',1],
+  'k5':['k5',1],'k3':['k5',0],'k7':['k5',0],'k8':['k5',0],'k9':['k5',0],'스팅어':['k5',0],'기아':['k5',0],
+  '레이':['ray',1],'모닝':['ray',0],'소울':['ray',0],'캐스퍼':['ray',0],'스파크':['ray',0],'마티즈':['ray',0],'프라이드':['ray',0],
+  '포터':['porter',1],'porter':['porter',1],'봉고':['porter',0],'스타리아':['porter',0],'스타렉스':['porter',0],
+  'bmw':['bmw5',0],'5시리즈':['bmw5',1],'3시리즈':['bmw5',0],'7시리즈':['bmw5',0],'m3':['bmw5',0],'m4':['bmw5',0],'m5':['bmw5',0],
+  'g20':['bmw5',0],'g30':['bmw5',0],'f10':['bmw5',0],'f30':['bmw5',0],'e60':['bmw5',0],'e90':['bmw5',0],
+  'x5':['x5',1],'x3':['x5',0],'x1':['x5',0],'x6':['x5',0],
+  '벤츠':['benze',0],'e클래스':['benze',1],'c클래스':['benze',0],'s클래스':['benze',0],'a클래스':['benze',0],'b클래스':['benze',0],'cla':['benze',0],'cls':['benze',0],
+  'gle':['x5',0],'glc':['x5',0],'gls':['x5',0],'gla':['x5',0],'glb':['x5',0],
+  '아우디':['bmw5',0],'폭스바겐':['bmw5',0],'볼보':['bmw5',0],'푸조':['bmw5',0],'재규어':['bmw5',0],'시트로엥':['bmw5',0],
+  '테슬라':['bmw5',0],'혼다':['bmw5',0],'닛산':['bmw5',0],'인피니티':['bmw5',0],'링컨':['benze',0],'렉서스':['benze',0],
+  '토요타':['benze',0],'캐딜락':['benze',0],'지프':['x5',0],'랜드로버':['x5',0],'포드':['x5',0],'KG모빌리티(쌍용)':['x5',0],
+  '르노':['k5',0],'쉐보레':['k5',0],'미니':['ray',0]
+};
+let pvFollow={name:'',exact:true};
+/* 검색 중인 차종에 맞는 미리보기 차량 (없으면 같은 차체) */
+function pvCarForSearch(){
+  const e=state.car; if(!e) return null;
+  const keys=[norm(state.carKey||''), norm(e.name)].filter(Boolean);
+  for(const k of keys){ if(PV_CAR_KEYS[k]) return {k:PV_CAR_KEYS[k][0], exact:!!PV_CAR_KEYS[k][1]}; }
+  const pcd=(e.pcd||[]).join(' ');
+  if(/포터|봉고/.test(pcd)) return {k:'porter', exact:false};
+  if(/4H/.test(pcd) && !/5H|6H|8H/.test(pcd)) return {k:'ray', exact:false};
+  if(/112 5H/.test(pcd)) return {k:'benze', exact:false};
+  if(/108 5H/.test(pcd)) return {k:'bmw5', exact:false};
+  if(/139\.7 6H|130 5H|165\.1 8H|180 8H|200 8H|120 6H|135 6H|150 5H|127 5H|110 5H|118 5H/.test(pcd)) return {k:'x5', exact:false};
+  return {k:'grandeur', exact:false};
+}
 
 function pvCarFor(w){
   if(w.g && w.g.indexOf('포터')>=0) return 'porter';
@@ -1509,7 +1643,7 @@ function pvRender(w){
     photo.style.backgroundPosition=((idx/(PVCARS.length-1))*100).toFixed(3)+'% 0';
   }
   const car=PVCARS[idx];
-  const bd=$('#pvBadge'); if(bd) bd.textContent=car.n;
+  const bd=$('#pvBadge'); if(bd) bd.textContent=car.n+((pvFollow.name && !pvFollow.exact)?' · 유사 차체':'');
   const coords=PVW[pvState.car]||PVW.g80;
   const url=wheelUrl(w), pos=wheelPos(w);
   const scl=1+((pvState.inch-19)*0.022);
@@ -1533,21 +1667,23 @@ function pvRender(w){
   });
   const nt=$('#pvNote');
   if(nt){
-    nt.textContent = w.ph
+    const fl=(pvFollow.name && !pvFollow.exact) ? ('검색하신 '+pvFollow.name+' 기준 · '+car.n+' 같은 차체 이미지입니다 · ') : '';
+    nt.textContent = fl + (w.ph
       ? '매장 보유 휠입니다 · 실제 사진은 매장(010-9508-1076)에서 확인해 주세요.'
-      : ('합성 이미지 · ' + (w.i&&w.i!==pvState.inch ? (w.i+'인치 상품 → '+pvState.inch+'인치 기준') : (pvState.inch+'인치 기준')) + ' · 실제 장착은 매장에서 확인');
+      : ('합성 이미지 · ' + (w.i&&w.i!==pvState.inch ? (w.i+'인치 상품 → '+pvState.inch+'인치 기준') : (pvState.inch+'인치 기준')) + ' · 실제 장착은 매장에서 확인'));
   }
 }
 function pvBind(w){
   pvRender(w);
   const box=$('#detailBody');
   $$('[data-pvbrand]',box).forEach(b=>b.onclick=()=>{
+    pvFollow={name:'',exact:true};
     pvState.brand=b.dataset.pvbrand;
     const list=pvCarsOf(pvState.brand);
     if(list.length && !list.some(c=>c.k===pvState.car)) pvState.car=list[0].k;
     rerenderPv(w);
   });
-  $$('[data-pvcar]',box).forEach(b=>b.onclick=()=>{ pvState.car=b.dataset.pvcar; rerenderPv(w); });
+  $$('[data-pvcar]',box).forEach(b=>b.onclick=()=>{ pvFollow={name:'',exact:true}; pvState.car=b.dataset.pvcar; rerenderPv(w); });
   $$('[data-pvinch]',box).forEach(b=>b.onclick=()=>{ pvState.inch=Number(b.dataset.pvinch); rerenderPv(w); });
 }
 function rerenderPv(w){
@@ -1565,18 +1701,20 @@ function rerenderPv(w){
 
 function openDetail(id){
   const w=findWheel(id); if(!w) return;
-  const _pc=pvCarFor(w);
+  const _fromSearch=pvCarForSearch();
+  const _pc=_fromSearch?_fromSearch.k:pvCarFor(w);
   const _pce=PVCARS.find(c=>c.k===_pc)||PVCARS[0];
   pvState.brand=_pce.b; pvState.car=_pce.k;
+  pvFollow={name:_fromSearch?(state.car.name||''):'', exact:_fromSearch?!!_fromSearch.exact:true};
   pvState.inch=(w.i&&w.i>=16&&w.i<=22)?w.i:19;
   const title=[(w.i?w.i+'인치':''), w.b, w.c].filter(Boolean).join(' <b>|</b> ');
-  const stockLabel = w.st==='sold' ? '<span style="color:#B91C1C;font-weight:800">품절 (SOLD OUT)</span>' : (typeof w.st==='number' && w.st>0 ? `<span style="color:#B45309;font-weight:800">잔여재고 ${w.st}개</span>` : '판매중');
+  const stockLabel = w.st==='sold' ? '<span style="color:#B91C1C;font-weight:800">품절 (SOLD OUT)</span>' : (typeof w.st==='number' && w.st>0 ? `<span style="color:#B45309;font-weight:800">잔여 ${w.st}짝</span>` : '판매중');
   $('#detailBody').innerHTML=`
     <div class="dphoto"><div class="wimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)}"></div></div>
     <h3 class="dtitle">${title}</h3>
     <div class="dsub">${esc(w.col||w.s||w.g)}${(w.col&&w.s)?' · '+esc(w.s):''}</div>
     <div class="dtable">
-      <div class="drow"><div class="dk">판매가격 (1짝)</div><div class="dv">${w.pr?'<em>'+nfmt(w.pr)+'</em> 원':'<span class="dc">특가 문의</span>'}<span class="note">${w.pr?'4짝 한대분 기준 '+nfmt(w.pr*4)+'원 · 대품/장착 별도 상담':'매장 재고 상품입니다 · 010-9508-1076로 문의해 주세요'}</span></div></div>
+      <div class="drow"><div class="dk">판매가격 (1짝)</div><div class="dv">${w.pr?'<em>'+nfmt(w.pr)+'</em> 원':'<span class="dc">특가 문의</span>'}<span class="note">${packNote(w)}</span></div></div>
       <div class="drow"><div class="dk">재고 상태</div><div class="dv">${stockLabel}</div></div>
       <div class="drow"><div class="dk">SIZE</div><div class="dv">${esc(w.s||'-')}</div></div>
       <div class="drow"><div class="dk">PCD | HOLE</div><div class="dv">${esc(pcdParts(w))}</div></div>
@@ -1591,6 +1729,7 @@ function openDetail(id){
   $('#detailQuote').onclick=()=>{ closeSheet($('#sheet-detail')); openOrder(w); };
   pvBind(w);
   openSheet('sheet-detail');
+  setWheelUrl(w.id, [(w.i?w.i+'인치':''), w.b, (w.c?'#'+w.c:'')].filter(Boolean).join(' ')+' | 강프로 휠 타이어');
 }
 
 /* ---------- order ---------- */
@@ -1598,7 +1737,7 @@ function openOrder(w){
   picked=w||null;
   const sw=$('#selwheel');
   if(picked){
-    sw.innerHTML=`<div class="selwheel"><div class="swimg" style="${bg(picked)}"></div><div><div class="t">${picked.i?picked.i+'인치 ':''}${esc(picked.b)}${picked.c?' #'+esc(picked.c):''}</div><div class="s">${esc(picked.s)} · ${esc(picked.col)}</div><div class="p">${esc(priceText(picked))}</div></div><button class="x" id="clearPick">✕</button></div>`;
+    sw.innerHTML=`<div class="selwheel"><div class="swimg" style="${bg(picked)}"></div><div><div class="t">${picked.i?picked.i+'인치 ':''}${esc(picked.b)}${picked.c?' #'+esc(picked.c):''}</div><div class="s">${esc(picked.s)} · ${esc(picked.col)}</div><div class="p">${esc(priceText(picked))}${picked.pr?' · '+esc(packLine(picked)):''}</div></div><button class="x" id="clearPick">✕</button></div>`;
     $('#clearPick').onclick=()=>{picked=null;openOrder(null);};
     if(picked.i){ const sel=$('#f-inch'); sel.value=String(picked.i); if(!sel.value) sel.value='상담'; }
   } else {
@@ -1608,7 +1747,7 @@ function openOrder(w){
   }
   // 차종 검색 중이면 차종 자동 입력
   const ci=$('#f-car'), ch=$('#carHint');
-  if(state.car && !ci.value.trim()){ ci.value=state.car.fill||state.car.name; if(ch) ch.hidden=false; }
+  if(state.car && !ci.value.trim()){ ci.value=orderCarName(); if(ch) ch.hidden=false; }
   else if(ch){ ch.hidden=true; }
   openSheet('sheet-order');
 }
@@ -1640,7 +1779,12 @@ function orderMailData(o){
   d['휠']=w?orderLine(o):'선택 안 함 (일반 문의)';        // wheel name + code
   d['규격']=w?((w.i?w.i+'인치 ':'')+(w.s||'')+(w.col?' / '+w.col:'')):'-';  // size / spec / color
   d['1짝 가격']=(w&&w.pr)?won(w.pr):'-';
-  d['4짝 기준 금액']=(w&&w.pr)?won(w.pr*4):'-';
+  if(w&&w.pr){
+    d[packLabel(w)+' 금액']=won(packTotal(w));
+    if(lowStock(w)) d['재고']='잔여 '+stockNum(w)+'짝 · 4짝 한대분 주문은 재고 확인 후 안내';
+  } else {
+    d['4짝 기준 금액']='-';
+  }
   d['수량']='1짝 기준 견적 요청 (주문 폼에서 수량 미지정)';
   d['차종']=o.car;
   d['희망 인치']=o.inch;
@@ -1683,7 +1827,7 @@ function orderText(o){
     '[강프로 휠 타이어 견적 요청]',
     '접수번호: '+o.id.toUpperCase(),
     '휠: '+(w?orderLine(o):'선택 안 함 (일반 문의)'),
-    '가격: '+((w&&w.pr)?priceText(w)+' (4짝 기준 '+won(w.pr*4)+')':'매장 문의'),
+    '가격: '+((w&&w.pr)?priceText(w)+' ('+packLabel(w)+' '+won(packTotal(w))+')':'매장 문의'),
     '차종: '+o.car,
     '희망 인치: '+((/^\d+$/.test(o.inch))?o.inch+'인치':o.inch),
     '타이어: '+o.tire,
@@ -1715,7 +1859,7 @@ $('#orderForm').onsubmit=function(e){
   const o={
     id: (Date.now().toString(36)+Math.random().toString(36).slice(2,5)),
     ts: Date.now(),
-    wheel: picked? {b:picked.b,c:picked.c,i:picked.i,p:picked.p,s:picked.s,col:picked.col,sh:picked.sh,sx:picked.sx,sy:picked.sy,pr:picked.pr||0} : null,
+    wheel: picked? {b:picked.b,c:picked.c,i:picked.i,p:picked.p,s:picked.s,col:picked.col,sh:picked.sh,sx:picked.sx,sy:picked.sy,pr:picked.pr||0,st:picked.st} : null,
     pr: picked? (picked.pr||0) : 0,
     car: car, inch: $('#f-inch').value,
     tire: segVal('segTire'), trade: segVal('segTrade'), service: segVal('segService'),
@@ -1729,7 +1873,8 @@ $('#orderForm').onsubmit=function(e){
   const rows=[
     ['접수번호', o.id.toUpperCase()],
     ['휠', orderLine(o)],
-    ['가격', (o.wheel&&o.wheel.pr)?priceText(o.wheel)+' (4짝 기준 '+won(o.wheel.pr*4)+')':(o.pr?'1짝 '+won(o.pr):'매장 문의')],
+    ['가격', (o.wheel&&o.wheel.pr)?priceText(o.wheel)+' ('+packLabel(o.wheel)+' '+won(packTotal(o.wheel))+')':(o.pr?'1짝 '+won(o.pr):'매장 문의')],
+    ...((o.wheel&&lowStock(o.wheel))?[['재고', '잔여 '+stockNum(o.wheel)+'짝 · 4짝 주문은 매장 확인 필요']]:[]),
     ['차종', o.car],
     ['희망 인치', o.inch],
     ['타이어', o.tire],
@@ -1934,7 +2079,7 @@ function setTag(t){
   },80);
 }
 function navPreview(){
-  const list=DATA.wheels.filter(match);
+  const list=sortWheels(DATA.wheels.filter(match));
   const w=list[0]||DATA.wheels[0];
   if(!w){ toast('미리보기할 휠이 없습니다'); return; }
   toast('휠 상세에서 내 차에 끼워보실 수 있습니다');
@@ -1965,6 +2110,32 @@ renderOrders();
 syncFilters();
 render();
 try{ const t=sessionStorage.getItem('kp_tab'); if(t&&['catalog','pcd','orders'].includes(t)) showTab(t); }catch(e){}
+/* 공유 링크(?wheel=<id>)로 들어오면 그 휠 상세를 바로 엽니다 */
+(function(){
+  function openFromUrl(){
+    const id=wheelIdFromUrl();
+    if(!id) return false;
+    const w=findWheel(id);
+    if(!w) return false;
+    showTab('catalog');
+    openDetail(w.id);
+    return true;
+  }
+  const id=wheelIdFromUrl();
+  if(id){
+    const w=findWheel(id);
+    if(w) openFromUrl();
+    else toast('해당 휠을 찾을 수 없습니다 · 카탈로그에서 다시 찾아봐 주세요');
+  }
+  window.addEventListener('popstate',function(){
+    const cur=wheelIdFromUrl();
+    const sh=$('#sheet-detail');
+    if(cur){
+      if($('#sheet-detail').classList.contains('open')) return;
+      openFromUrl();
+    } else if(sh.classList.contains('open')) closeSheet(sh);
+  });
+})();
 </script>
 </body>
 </html>
