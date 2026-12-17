@@ -1654,13 +1654,24 @@ function orderMailData(o){
   d['_captcha']='false';
   return d;
 }
-/* Send a copy of the order to the shop's Naver Mail (gurinyang@naver.com) through FormSubmit.
+/* Send a copy of the order to the shop's Naver Mail (gurinyang@naver.com) through Web3Forms.
    Never blocks or breaks the order flow: every failure is swallowed. */
+const ORDER_MAIL_KEY='2b1a2500-5f59-4f73-be3c-38a41c4f1013';
+const ORDER_MAIL_URL='https://api.web3forms.com/submit';
 function sendOrderMail(o){
   let body;
-  try{ body=JSON.stringify(orderMailData(o)); }catch(e){ return; }
   try{
-    fetch('https://formsubmit.co/ajax/gurinyang@naver.com',{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'application/json'},body:body,keepalive:true}).catch(()=>{});
+    const d=orderMailData(o);
+    body=JSON.stringify({
+      access_key:ORDER_MAIL_KEY,
+      subject:d['_subject'],
+      from_name:'강프로 휠 타이어 주문',
+      botcheck:'',
+      ...d
+    });
+  }catch(e){ return; }
+  try{
+    fetch(ORDER_MAIL_URL,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'application/json'},body:body,keepalive:true}).catch(()=>{});
   }catch(e){}
   try{
     /* In the Pickle mini-app the page cannot reach the internet; the app's own backend forwards it. */

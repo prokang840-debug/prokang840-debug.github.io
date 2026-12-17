@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<title>fs probe</title></head>
+<title>mail probe</title></head>
 <body style="font-family:system-ui;padding:20px">
-<h1>FormSubmit probe</h1>
+<h1>Order mail probe</h1>
 <button id="go" style="font-size:20px;padding:12px 20px">Send probe</button>
 <pre id="out" style="white-space:pre-wrap;font-size:14px">-</pre>
 <script>
@@ -10,10 +10,16 @@ document.getElementById('go').addEventListener('click', async function(){
   var out = document.getElementById('out');
   out.textContent = 'sending…';
   try{
-    var r = await fetch('https://formsubmit.co/ajax/gurinyang@naver.com', {
+    var r = await fetch('https://api.web3forms.com/submit', {
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify({_subject:'[kprowheels.co.kr] probe '+new Date().toISOString(), note:'probe from kprowheels.co.kr', _template:'table', _captcha:'false'})
+      body: JSON.stringify({
+        access_key:'2b1a2500-5f59-4f73-be3c-38a41c4f1013',
+        subject:'[kprowheels.co.kr] 프로브 테스트 '+new Date().toISOString(),
+        from_name:'강프로 휠 타이어 주문',
+        botcheck:'',
+        '점검':'연결 확인용 프로브입니다'
+      })
     });
     var t = await r.text();
     out.textContent = 'status: '+r.status+'\ntype: '+r.type+'\nbody: '+t.slice(0,600);
