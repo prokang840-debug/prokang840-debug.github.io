@@ -1573,19 +1573,59 @@ function card(w){
     </div>
   </article>`;
 }
-/* 품절(SOLD OUT)은 어떤 정렬에서도 항상 맨 뒤로 보냅니다 */
+/* ---------- 정렬 규칙 (2026-12-17) ----------
+   1) 재고 그룹: 4짝 이상 정상 재고 → 잔여 1~3짝 → 품절(SOLD OUT, 항상 맨 뒤)
+   2) 같은 재고 그룹 안에서는 옵셋(ET) 20 이하(휠이 밖으로 나오는 셋)를 뒤로 보냅니다.
+      옵셋을 규격에서 읽지 못한 상품은 벌하지 않습니다(앞 그룹으로).
+   3) 가격 정렬(낮은/높은)에서도 재고 그룹이 먼저, 그 안에서 가격 순.
+*/
+function wheelOffsets(w){
+  const src=String((w&&w.s)||'')+' '+String((w&&w.col)||'');
+  const out=[];
+  let m, re=/(\d+(?:\.\d+)?)\s*[Jj]\s*([+-]?\d+(?:\s*,\s*[+-]?\d+)*)/g;
+  while((m=re.exec(src))){
+    String(m[2]).split(',').forEach(x=>{
+      const v=parseInt(x,10);
+      if(!isNaN(v) && Math.abs(v)<=200) out.push(v);
+    });
+  }
+  if(!out.length){
+    const re2=/[\s(,]([+-]\d{1,3})(?=[\s)\/,]|$)/g;
+    while((m=re2.exec(src))){
+      const v=parseInt(m[1],10);
+      if(!isNaN(v) && Math.abs(v)<=100) out.push(v);
+    }
+  }
+  return out;
+}
+/* 1 = 옵셋 20 이하(뒤로), 0 = 20 초과 또는 옵셋 미확인(앞) */
+function offsetBack(w){
+  const o=wheelOffsets(w);
+  if(!o.length) return 0;
+  return (Math.max.apply(null,o)<=20) ? 1 : 0;
+}
+/* 1 = 정상 재고(4짝+) · 2 = 잔여 1~3짝 · 3 = 품절 */
+function stockGroup(w){
+  if(isSoldOut(w)) return 3;
+  const n=stockNum(w);
+  return (n>0 && n<4) ? 2 : 1;
+}
 function sortWheels(list){
   const bk=brandKeyOf(state.car);
   const rx=bk?BRAND_SIGS[bk]:null;
   const score=w=>rx?(rx.test((w.b||'')+' '+(w.c||'')+' '+(w.s||'')+' '+(w.col||''))?1:0):0;
   const mode=state.sort||'default';
+  const offC=new Map();
+  const off=w=>{ const k=w.id; if(!offC.has(k)) offC.set(k,offsetBack(w)); return offC.get(k); };
   return list.slice().sort((a,b)=>{
-    const as=isSoldOut(a)?1:0, bs=isSoldOut(b)?1:0;
-    if(as!==bs) return as-bs;                      /* 품절은 항상 마지막 */
+    const ga=stockGroup(a), gb=stockGroup(b);
+    if(ga!==gb) return ga-gb;                     /* 정상 재고 → 잔여 → 품절 */
+    const oa=off(a), ob=off(b);
+    if(oa!==ob) return oa-ob;                     /* 옵셋 20 초과 상품이 먼저 */
     if(mode==='asc'||mode==='desc'){
       const ap=a.pr||0, bp=b.pr||0;
       const an=ap?0:1, bn=bp?0:1;
-      if(an!==bn) return an-bn;                    /* 가격 문의 상품은 가격 정렬에서 뒤로 */
+      if(an!==bn) return an-bn;
       if(ap!==bp) return mode==='asc' ? (ap-bp) : (bp-ap);
     }
     return score(b)-score(a);
