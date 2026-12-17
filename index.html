@@ -1632,6 +1632,41 @@ function orderLine(o){
   const w=o.wheel;
   return (w? (w.i?w.i+'인치 ':'')+w.b+(w.c?' #'+w.c:'')+' / '+w.s+' / '+w.col : '일반 견적 문의');
 }
+function orderMailData(o){
+  const w=o.wheel;
+  const d={};
+  d['접수번호']=o.id.toUpperCase();
+  try{ d['접수시각']=new Date(o.ts).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}); }catch(e){ d['접수시각']=new Date(o.ts).toISOString(); }
+  d['휠']=w?orderLine(o):'선택 안 함 (일반 문의)';        // wheel name + code
+  d['규격']=w?((w.i?w.i+'인치 ':'')+(w.s||'')+(w.col?' / '+w.col:'')):'-';  // size / spec / color
+  d['1짝 가격']=(w&&w.pr)?won(w.pr):'-';
+  d['4짝 기준 금액']=(w&&w.pr)?won(w.pr*4):'-';
+  d['수량']='1짝 기준 견적 요청 (주문 폼에서 수량 미지정)';
+  d['차종']=o.car;
+  d['희망 인치']=o.inch;
+  d['타이어']=o.tire;
+  d['대품']=o.trade;
+  d['장착']=o.service;
+  d['연락처']=o.phone;
+  d['요청사항']=o.note||'-';
+  d['_subject']='[kprowheels.co.kr] 새 주문: '+(w?w.b:'일반 문의')+' / '+o.car+' ('+o.id.toUpperCase()+')';
+  d['_template']='table';
+  d['_captcha']='false';
+  return d;
+}
+/* Send a copy of the order to the shop's Naver Mail (gurinyang@naver.com) through FormSubmit.
+   Never blocks or breaks the order flow: every failure is swallowed. */
+function sendOrderMail(o){
+  let body;
+  try{ body=JSON.stringify(orderMailData(o)); }catch(e){ return; }
+  try{
+    fetch('https://formsubmit.co/ajax/gurinyang@naver.com',{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'application/json'},body:body,keepalive:true}).catch(()=>{});
+  }catch(e){}
+  try{
+    /* In the Pickle mini-app the page cannot reach the internet; the app's own backend forwards it. */
+    fetch('api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
 function orderText(o){
   const w=o.wheel;
   return [
@@ -1678,6 +1713,7 @@ $('#orderForm').onsubmit=function(e){
   };
   try{ localStorage.setItem('order_'+o.id, JSON.stringify(o)); }
   catch(err){ toast('저장 공간이 부족합니다'); return; }
+  sendOrderMail(o);
 
   // receipt
   const rows=[
