@@ -590,7 +590,11 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
   .frow{padding-left:20px;padding-right:20px}
   .contact{margin:30px 20px 0}
   .cmpbar{left:16px;right:16px}
+  /* 오른쪽 언어·전화·검색 버튼 자리를 비워 두고, 긴 언어 이름은 가로 스크롤 */
+  .gnav{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow-x:auto;padding:0 246px 0 4px;scrollbar-width:none}
+  .gnav::-webkit-scrollbar{display:none}
 }
+@media(max-width:420px){.langbtn i{display:none}}
 
 </style>
 </head>
@@ -883,7 +887,7 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
   </div>
 </nav>
 
-<button class="fab" id="fab">빠른 견적</button>
+<button class="fab" id="fab" data-i18n="fab.quote">빠른 견적</button>
 
 <div class="cmpbar" id="cmpBar" hidden>
   <span class="cbtxt" id="cmpBarTxt">선택됨 0/3</span>
@@ -1472,17 +1476,17 @@ function inchTally(){
 }
 /* 인치 칩에 개수를 보여주고, 0개인 칩은 흐리게 + 못 누르게 */
 function syncInchCounts(){
-  const t=inchTally();
+  const tally=inchTally();
   $$('#inchChips .chip').forEach(b=>{
-    const v=b.dataset.inch, n=t[v]||0;
+    const v=b.dataset.inch, n=tally[v]||0;
     const it=b.querySelector('.n'); if(it) it.textContent=nfmt(n);
     b.classList.toggle('on', v===state.inch);
     b.classList.toggle('off', n===0 && v!=='전체');
     if(n===0 && v!=='전체') b.setAttribute('disabled',''); else b.removeAttribute('disabled');
   });
   $$('#topInchChips button').forEach(b=>{
-    const v=b.dataset.inchtop, n=t[v]||0;
-    const it=b.querySelector('small'); if(it) it.textContent = n ? n+'종' : '없음';
+    const v=b.dataset.inchtop, n=tally[v]||0;
+    const it=b.querySelector('small'); if(it) it.textContent = n ? t('smart.cnt',{n:nfmt(n)}) : t('smart.none2');
     b.classList.toggle('on', v===state.inch);
     b.classList.toggle('off', n===0 && v!=='전체');
   });
@@ -1830,16 +1834,16 @@ function pvHTML(){
   const mchs=pvCarsOf(pvState.brand).map(c=>`<button data-pvcar="${c.k}"${pvState.car===c.k?' class="on"':''}>${esc(c.n)}</button>`).join('');
   const ichs=PVINCH.map(v=>`<button data-pvinch="${v}"${pvState.inch===v?' class="on"':''}>${v}"</button>`).join('');
   return `<div class="pv">
-    <div class="pv-h">내 차에 휠 미리보기 <small>참고용 합성 이미지<br>실제 차량과 다를 수 있습니다</small></div>
+    <div class="pv-h">${esc(t('pv.title'))} <small>${t('pv.sub')}</small></div>
     <div class="pv-stage" id="pvStage">
       <div class="pv-photo" id="pvPhoto"></div>
       <div class="pv-badge" id="pvBadge"></div>
       <div class="pvw" id="pvW1"><div class="pvw-in"></div></div>
       <div class="pvw" id="pvW2"><div class="pvw-in"></div></div>
     </div>
-    <div class="pv-row" id="pvBrandRow"><span class="lb">브랜드</span>${bchs}</div>
-    <div class="pv-row" id="pvCarRow"><span class="lb">차종</span>${mchs}</div>
-    <div class="pv-row" id="pvInchRow"><span class="lb">인치</span>${ichs}</div>
+    <div class="pv-row" id="pvBrandRow"><span class="lb">${esc(t('pv.brand'))}</span>${bchs}</div>
+    <div class="pv-row" id="pvCarRow"><span class="lb">${esc(t('pv.car'))}</span>${mchs}</div>
+    <div class="pv-row" id="pvInchRow"><span class="lb">${esc(t('pv.inch'))}</span>${ichs}</div>
     <div class="pv-note" id="pvNote"></div>
   </div>`;
 }
@@ -1859,7 +1863,7 @@ function pvRender(w){
     photo.style.backgroundPosition=((idx/(PVCARS.length-1))*100).toFixed(3)+'% 0';
   }
   const car=PVCARS[idx];
-  const bd=$('#pvBadge'); if(bd) bd.textContent=car.n+((pvFollow.name && !pvFollow.exact)?' · 유사 차체':'');
+  const bd=$('#pvBadge'); if(bd) bd.textContent=car.n+((pvFollow.name && !pvFollow.exact)?' · '+t('pv.similar'):'');
   const coords=PVW[pvState.car]||PVW.g80;
   const url=wheelUrl(w), pos=wheelPos(w);
   const scl=1+((pvState.inch-19)*0.022);
@@ -1883,10 +1887,9 @@ function pvRender(w){
   });
   const nt=$('#pvNote');
   if(nt){
-    const fl=(pvFollow.name && !pvFollow.exact) ? ('검색하신 '+pvFollow.name+' 기준 · '+car.n+' 같은 차체 이미지입니다 · ') : '';
-    nt.textContent = fl + (w.ph
-      ? '매장 보유 휠입니다 · 실제 사진은 매장(010-9508-1076)에서 확인해 주세요.'
-      : ('합성 이미지 · ' + (w.i&&w.i!==pvState.inch ? (w.i+'인치 상품 → '+pvState.inch+'인치 기준') : (pvState.inch+'인치 기준')) + ' · 실제 장착은 매장에서 확인'));
+    const fl=(pvFollow.name && !pvFollow.exact) ? (t('pv.follow',{name:pvFollow.name,car:car.n})+' · ') : '';
+    const base=(w.i&&w.i!==pvState.inch) ? t('pv.synthInch',{n:inchTxt(w.i),m:pvState.inch}) : t('pv.inchBase',{m:pvState.inch});
+    nt.textContent = fl + (w.ph ? t('pv.shopNote') : (t('pv.synth')+' · '+base+' · '+t('pv.real')));
   }
 }
 function pvBind(w){
@@ -1909,9 +1912,9 @@ function rerenderPv(w){
   const box=$('#detailBody');
   // rebuild the chip rows only (keep the stage element to avoid flicker)
   const brandRow=$('#pvBrandRow'), carRow=$('#pvCarRow'), inchRow=$('#pvInchRow');
-  if(brandRow) brandRow.innerHTML='<span class="lb">브랜드</span>'+PVBRANDS.map(b=>`<button class="brand${pvState.brand===b?' on':''}" data-pvbrand="${esc(b)}">${esc(b)}</button>`).join('');
-  if(carRow) carRow.innerHTML='<span class="lb">차종</span>'+pvCarsOf(pvState.brand).map(c=>`<button data-pvcar="${c.k}"${pvState.car===c.k?' class="on"':''}>${esc(c.n)}</button>`).join('');
-  if(inchRow) inchRow.innerHTML='<span class="lb">인치</span>'+PVINCH.map(v=>`<button data-pvinch="${v}"${pvState.inch===v?' class="on"':''}>${v}"</button>`).join('');
+  if(brandRow) brandRow.innerHTML='<span class="lb">'+esc(t('pv.brand'))+'</span>'+PVBRANDS.map(b=>`<button class="brand${pvState.brand===b?' on':''}" data-pvbrand="${esc(b)}">${esc(b)}</button>`).join('');
+  if(carRow) carRow.innerHTML='<span class="lb">'+esc(t('pv.car'))+'</span>'+pvCarsOf(pvState.brand).map(c=>`<button data-pvcar="${c.k}"${pvState.car===c.k?' class="on"':''}>${esc(c.n)}</button>`).join('');
+  if(inchRow) inchRow.innerHTML='<span class="lb">'+esc(t('pv.inch'))+'</span>'+PVINCH.map(v=>`<button data-pvinch="${v}"${pvState.inch===v?' class="on"':''}>${v}"</button>`).join('');
   pvBind(w);
 }
 
@@ -1939,7 +1942,7 @@ function renderDetailBody(w){
       <div class="drow"><div class="dk">${esc(t('detail.car'))}</div><div class="dv">${esc(w.g)}<span class="note">${w.i?esc(inchTxt(w.i)):esc(t('detail.inchAsk'))} · ${esc(w.p)}</span></div></div>
     </div>
     <div id="dCalc">${calcBlockHTML(w,'detail')}</div>
-    <a class="kakaoline" href="https://pf.kakao.com/_ayBXn" target="_blank" rel="noopener"><span class="ki">💬</span><span data-i18n="ct.kakao">카카오톡 상담</span></a>
+    ${kakaoLine()}
     ${pvHTML()}
     <div class="daction">
       <a class="dcall" href="tel:${PHONE}">${esc(t('detail.call'))}<small>010-9508-1076</small></a>
@@ -2032,7 +2035,7 @@ function orderMailData(o){
   d['타이어']=o.tire;
   d['대품']=o.trade;
   d['장착']=o.service;
-  if(o.visitDate){ d['방문 희망일']=prettyDate(o.visitDate); d['희망 시간대']=o.visitTime||'상담'; }
+  if(o.visitDate){ d['방문 희망일']=prettyDate(o.visitDate,'ko-KR'); d['희망 시간대']=o.visitTime||'상담'; }
   d['연락처']=o.phone;
   d['요청사항']=o.note||'-';
   return d;
@@ -2076,7 +2079,7 @@ function orderText(o){
     '타이어: '+o.tire,
     '대품: '+o.trade,
     '장착: '+o.service,
-    o.visitDate?('방문 희망: '+prettyDate(o.visitDate)+' '+(o.visitTime||'상담')):'',
+    o.visitDate?('방문 희망: '+prettyDate(o.visitDate,'ko-KR')+' '+(o.visitTime||'상담')):'',
     '연락처: '+o.phone,
     o.note?('요청사항: '+o.note):'',
     '입금계좌: 새마을금고 강정훈 9003-3092-5694-1',
@@ -2704,6 +2707,38 @@ EN:{
  'toast.favAdd':'Saved','toast.favDel':'Removed from saved'
 }
 };
+I18N_X.KR=Object.assign(I18N_X.KR,{
+ 'fab.quote':'빠른 견적',
+ 'pv.title':'내 차에 휠 미리보기','pv.sub':'참고용 합성 이미지<br>실제 차량과 다를 수 있습니다',
+ 'pv.brand':'브랜드','pv.car':'차종','pv.inch':'인치','pv.similar':'유사 차체',
+ 'pv.follow':'검색하신 {name} 기준 · {car} 같은 차체 이미지입니다',
+ 'pv.shopNote':'매장 보유 휠입니다 · 실제 사진은 매장(010-9508-1076)에서 확인해 주세요.',
+ 'pv.synth':'합성 이미지','pv.synthInch':'{n} 상품 → {m} 기준','pv.inchBase':'{m} 기준','pv.real':'실제 장착은 매장에서 확인'
+});
+I18N_X.UZ=Object.assign(I18N_X.UZ,{
+ 'fab.quote':'Tez so‘rov',
+ 'pv.title':'Diskni mashinamda ko‘rish','pv.sub':'Namuna rasm<br>haqiqiy ko‘rinishdan farq qilishi mumkin',
+ 'pv.brand':'Brend','pv.car':'Model','pv.inch':'Dyuym','pv.similar':'o‘xshash kuzov',
+ 'pv.follow':'Qidirgan {name} bo‘yicha · {car} kuzovi rasmi',
+ 'pv.shopNote':'Do‘kondagi disk · haqiqiy rasmni 010-9508-1076 dan so‘rang.',
+ 'pv.synth':'Namuna rasm','pv.synthInch':'{n} → {m} asosida','pv.inchBase':'{m} asosida','pv.real':'o‘rnatishni do‘konda tekshiring'
+});
+I18N_X.RU=Object.assign(I18N_X.RU,{
+ 'fab.quote':'Быстрая заявка',
+ 'pv.title':'Примерка на авто','pv.sub':'Демонстрационное изображение<br>может отличаться от реального',
+ 'pv.brand':'Бренд','pv.car':'Модель','pv.inch':'Диаметр','pv.similar':'похожий кузов',
+ 'pv.follow':'По запросу {name} · кузов {car}',
+ 'pv.shopNote':'Диск в магазине · фото уточняйте: 010-9508-1076.',
+ 'pv.synth':'Демо-изображение','pv.synthInch':'{n} → для {m}','pv.inchBase':'для {m}','pv.real':'установку уточнит магазин'
+});
+I18N_X.EN=Object.assign(I18N_X.EN,{
+ 'fab.quote':'Quick quote',
+ 'pv.title':'Preview on my car','pv.sub':'Illustration only<br>may differ from the real car',
+ 'pv.brand':'Brand','pv.car':'Model','pv.inch':'Size','pv.similar':'similar body',
+ 'pv.follow':'Based on {name} · {car} body image',
+ 'pv.shopNote':'Shop stock wheel · ask the shop (010-9508-1076) for a real photo.',
+ 'pv.synth':'Illustration','pv.synthInch':'{n} → on {m}','pv.inchBase':'on {m}','pv.real':'fitment confirmed in shop'
+});
 Object.keys(I18N_X).forEach(l=>{ if(I18N[l]) Object.assign(I18N[l],I18N_X[l]); });
 
 /* ============================== 2026-12-17 added features ============================== */
@@ -2718,6 +2753,7 @@ const OPT_KEY={
   '김해 매장 방문 장착':'opt.store','전국 택배 발송':'opt.ship'
 };
 function optLabel(v){ return t(OPT_KEY[v]||v); }
+function kakaoLine(){ return `<a class="kakaoline" href="${KAKAO}" target="_blank" rel="noopener"><span class="ki">💬</span><span>${esc(t('ct.kakao'))}</span></a>`; }
 function inchTxt(n){ return t('unit.inch',{n:n}); }
 
 /* ---------- 정렬 · 예산 · 관심상품 줄 ---------- */
@@ -2873,12 +2909,12 @@ function visitDayIso(kind){
   if(kind==='weekend'){ const day=d.getDay(); const add=(6-day+7)%7; d.setDate(d.getDate()+add); }
   return isoOf(d);
 }
-function prettyDate(iso){
+function prettyDate(iso,loc){
   if(!iso) return '';
   const p=iso.split('-').map(Number);
   if(p.length!==3||!p[0]) return iso;
   const d=new Date(p[0],p[1]-1,p[2]);
-  const loc={KR:'ko-KR',UZ:'uz-UZ',RU:'ru-RU',EN:'en-US'}[LANG]||'ko-KR';
+  loc=loc||({KR:'ko-KR',UZ:'uz-UZ',RU:'ru-RU',EN:'en-US'}[LANG]||'ko-KR');
   let wd='';
   try{ wd=d.toLocaleDateString(loc,{weekday:'short'}); }catch(e){}
   return iso+(wd?' ('+wd+')':'');
