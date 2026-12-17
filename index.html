@@ -998,8 +998,8 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
         <p data-i18n-html="receipt.sub">아래 계좌로 입금하시거나 주문서를 보내주세요.<br>매장에서 확인 후 연락드립니다.</p>
       </div>
       <div class="bankbox">
-        <div class="bk-top"><span class="bk-tag">입금계좌 안내</span><button type="button" class="bk-copy" data-copybank>계좌 복사</button></div>
-        <div class="bk-main">새마을금고 · 예금주 강정훈</div>
+        <div class="bk-top"><span class="bk-tag" data-i18n="order.bankTag">입금계좌 안내</span><button type="button" class="bk-copy" data-copybank data-i18n="order.bankCopy">계좌 복사</button></div>
+        <div class="bk-main" data-i18n="order.bankHolder">새마을금고 · 예금주 강정훈</div>
         <div class="bk-num">9003-3092-5694-1</div>
         <div class="bk-sub" data-i18n="receipt.bankSub">입금 후 매장(010-9508-1076)으로 연락 주시면 빠르게 확인해 드립니다.</div>
       </div>
@@ -2170,7 +2170,7 @@ $('#orderForm').onsubmit=function(e){
     [t('receipt.tire'), optLabel(o.tire)],
     [t('receipt.trade'), optLabel(o.trade)],
     [t('receipt.service'), optLabel(o.service)],
-    ...(o.visitDate?[[t('receipt.visit'), prettyDate(o.visitDate)+' '+(o.visitTime||t('misc.consult'))]]:[]),
+    ...(o.visitDate?[[t('receipt.visit'), prettyDate(o.visitDate)+' '+(o.visitTime?visitTimeLabel(o.visitTime):t('misc.consult'))]]:[]),
     [t('receipt.phone'), o.phone],
     [t('receipt.bank'), '새마을금고 강정훈 9003-3092-5694-1'],
     [t('receipt.note'), o.note||'—']
@@ -2236,7 +2236,7 @@ function renderOrders(){
   box.innerHTML=list.map(o=>{
     const s=o.status||'접수';
     const cls=s==='완료'?'s3':(s==='상담중'?'s2':'s1');
-    const vt=(o.visitDate?`<span class="otag">${esc(prettyDate(o.visitDate))}${o.visitTime?' '+esc(o.visitTime):''}</span>`:'');
+    const vt=(o.visitDate?`<span class="otag">${esc(prettyDate(o.visitDate))}${o.visitTime?' '+esc(visitTimeLabel(o.visitTime)):''}</span>`:'');
     return `<div class="ocard">
       <div class="ohead"><span class="ostatus ${cls}">${esc(t('st.'+s))}</span><span class="otime">${fmtTime(o.ts)}</span></div>
       <div class="otitle">${esc(o.car)} · ${esc((/^\d+$/.test(o.inch))?inchTxt(o.inch):o.inch)}</div>
@@ -2965,6 +2965,8 @@ function syncVisitBox(){
   box.hidden=!show;
   if(!show){ const d=$('#f-visitdate'); if(d) d.value=''; $$('#visitTimeSeg button').forEach(b=>b.classList.remove('on')); }
 }
+const TIME_KEY={'오전 08:00~12:00':'slot.1','오후 12:00~16:00':'slot.2','오후 16:00~20:00':'slot.3'};
+function visitTimeLabel(v){ if(!v) return ''; return TIME_KEY[v] ? t(TIME_KEY[v]) : v; }
 function visitSummary(){
   if(segVal('segService')!==SERVICE_VALS[0]) return {date:'',time:''};
   const d=$('#f-visitdate');
