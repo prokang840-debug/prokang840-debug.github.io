@@ -2169,7 +2169,7 @@ function renderDetailBody(w){
     <div class="dact4">
       <button class="dside2${fv?' on':''}" data-fav="${esc(w.id)}" aria-pressed="${fv?'true':'false'}">${fv?'♥':'♡'} ${esc(t('fav.add'))}</button>
       <button class="dside2${cp?' on':''}" data-cmp="${esc(w.id)}" aria-pressed="${cp?'true':'false'}">⇄ ${esc(t('cmp.add'))}</button>
-      <button class="dside2" id="dSave" type="button">⬇ ${esc(t('detail.save'))}</button>
+      <button class="dside2" id="dSave" type="button">↓ ${esc(t('detail.save'))}</button>
       <button class="dside2" id="dShare" type="button">🔗 ${esc(t('detail.share'))}</button>
     </div>
     <div class="dtable">
@@ -3275,7 +3275,7 @@ function renderCmp(){
   h+=row(esc(t('cmp.pack')), cells(w=>w.pr?esc(packLine(w)):'—'));
   h+=row('', list.map(w=>`<div style="border-bottom:0;padding-top:2px"><button class="cmporder" data-cmporder="${esc(w.id)}">${esc(t('cmp.order'))}</button></div>`).join(''));
   h+='</div></div>';
-  if(list.length>=2) h+=`<button class="cmpsave" data-savecmp="1" type="button">⬇ ${esc(t('cmp.save'))}</button>`;
+  if(list.length>=2) h+=`<button class="cmpsave" data-savecmp="1" type="button">↓ ${esc(t('cmp.save'))}</button>`;
   h+=`<button class="rdone" data-close-cmp>${esc(t('receipt.close'))}</button>`;
   box.innerHTML=h;
 }
