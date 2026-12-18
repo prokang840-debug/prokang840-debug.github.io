@@ -295,7 +295,9 @@ input,select,textarea{font:inherit;color:var(--txt)}
 .pv-stage{position:relative;margin-top:11px;overflow:hidden;background:#FFFFFF;aspect-ratio:3/2;border:1px solid var(--line2)}
 .pv-photo{position:absolute;inset:0;background-repeat:no-repeat;background-size:1200% 100%;background-position:0 0}
 .pv-badge{position:absolute;left:8px;top:8px;z-index:3;font-size:9px;font-weight:700;color:var(--ink2);background:rgba(255,255,255,.94);border:1px solid var(--line);padding:3px 7px;border-radius:0}
+.pvtire{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1/1;border-radius:50%;z-index:1;pointer-events:none;background:radial-gradient(circle closest-side,#060607 0 56%,#09090a 68%,#111113 79%,#1a1a1d 87%,#151517 92%,#0b0b0d 97%,#070708 100%);-webkit-mask-image:radial-gradient(closest-side,#000 0 96.5%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0 96.5%,transparent 100%)}
 .pvw{position:absolute;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:transparent;z-index:2;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 0 98%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0 98%,transparent 100%)}
+.pvw img.pvwi{display:none;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .pvw-in{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1/1;transform:translate(-50%,-50%);background-repeat:no-repeat;background-size:1000% 1000%;-webkit-filter:url(#pvKey);filter:url(#pvKey)}
 .pv-row{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
 .pv-row span.lb{font-size:9.5px;font-weight:600;color:var(--faint);align-self:center;width:34px;flex:none}
@@ -2022,8 +2024,9 @@ const PVW={
 /* 타일별 휠 지름 비율(%) — 미리보기 원 안에 휠이 꽉 차도록 */
 const PVFIT=[91,96,95,94,96,98,83,94,92,94,89,91,98,93,88,92,91,95,91,96,92,90,94,98,92,91,96,97,92,90,100,96,96,94,96,96,97,95,93,93,98,96,94,94,94,94,98,94,98,94,96,92,94,94,93,97,95,96,92,90,93,95,89,94,90,92,93,91,98,94,96,93,98,93,92,96,90,93,97,96,96,93,96,97,92,97,96,98,98,96,93,92,91,96,92,93,97,96,95,96,96,89,93,95,90,91,98,96,90,93,90,94,90,98,94,97,93,98,96,84,93,94,98,94,83,90,95,98,95,92,95,94,85,87,93,98,98,91,98,98,95,95,98,98,98,90,98,98,96,95,96,93,98,86,98,97,98,90,94,96,90,96,92,94,96,96,96,95,94,92,95,96,90,97,98,89,96,95,85,92,95,93,92,96,89,94,98,89,90,90,98,90,86,98,89,94,95,98,92,90,91,89,86,90,98,94,98,94,92,92,86,98,93,94,91,98,98,98,96,91,93,87,94,94,98,90,91,94,94,95,97,98,90,89,94,85,91,98,92,91,91,95,98,98,95,95,93,97,92,92,92,86,94,93,92,90,92,91,94,96,92,92,88,92,93,97,96,88,92,96,96,90,90,94,92,94,93,93,98,92,98,93,92,98,94,94,97,95,94,87,93,94,92,97,97,90,98,89,96,95,94,98,90,92,92,95,93,94,93,95,87,92,96,94,98,94,98,96,98,98,94,94,95,95,96,96,90,94,98,96,94,91,90,90,93,94,95,96,98,92,96,96,96,96,96,96,98,92,87,96,96,93,94,88,90,90,98,90,91,93,94,93,93,94,98,98,98,97,96,97,93,95,89,91,90,88,98,96,95,95,95,98,96,96,98,98,95,96,96,93,92,90,93,92,89,95,95,93,92,94,99,98,93,90,96,98,98,91,98,98,98,92,96,95,88,98,89,90,89,88,98,88,98,96,94,96,94,94,92,96,90,98,86,90,90,98,93,91,92,87,98,92,91,98,96,97,98,87,98,98,98,98,92,98,90,89,96,97,92,98,95,98,98,94,92,98,98,98,98,98,91,98,98,98,98,94,98,98,96,92,92,90,94,99,96,97,92,96,97,94,96,100,95,94,97,96,95,94,94,99,98,95,98,98,98,96,86,86,93,92,89,93,89,94,98,91,90,87,96,99,98,92,94,88,98,98,91,89,92,96,98,95,95,90,94,89,90,92,93,96,98,98,98,96,98,92,92,87,87,95,92,90,94,98,93,93,90,96,96,98,98,98,98,98,95,93,89,87,91,97,89,90,97,98,96,93,96,96,97,98,98,98,91,98,96,96,88,90,89,93,93,88,98,98,98,97,94,97,86,98,98,93,98,94,98,98,98,98,98,98,90,98,90,98,88,94,98,99,98,95,93,92,91,98,94,92,98,88,95,88,89,96,98,94,99,96,93,88,93,96,98,93,98,98,98,98,98,98,93,96,95,98,90,98,98,98,93,92,96,88,98,92,92,98,94,98,98,98,97,96,86,92,90,96,95,92,98,94,98,90,92,98,89,95,93,95,87,97,94,98,90,88,96,94,94,95,98,92,96,98,89,98,87,98,95,96,98,95,97,98,96,96,96,95,97,84,93,98,92,94,89,88,96,92,87,98,98,98,98,98,93,96,98,93,99,93,98,91,96,91,89,92,98,93,94,98,92,94,98,92,98,94,94,98,96,96,98,96,92,98,94,93,98,96,96,98,91,96,90,97,98,94,98,98,96,91,100,96,92,92,98,94,90,96,98,94,87,87,97,98,98,87,84,93,99,100,98,98,96,99,95,99,98,92,95,98,98,96,98,93,99,94,98,98,92,98,98,90,98,98,91,94,96,97,94,94,99,92,88,94,98,95,96,93,88,93,88,92,96,97,90,98,92,98,98,94,96,97,98,96,92,98,98,98,90,98,96,97,99,95,94,94,92,94,96,94,96,96,98,96,96,98,98,100,97,94,91,96,89,95,96,95,92,94,94,98,96,96,97,98,97,98,99,98,96,94,95,96,95,98,95,98,91,88,92,92,95,94,94,96,94,91,94,99,93,98,90,92,94,96,90,97,98,94,96,96,96,98,95,88,94,92,94,98,98,98,98,93,94,94,96,96,98,98,90,96,88,94,93,90,98,94,98,98,94,96,88,98,98,98,98,98,98,94,96,96,96,93,90,92,92,97,96,99,98,98,94,94,92,93,94,95,96,98,94,98,98,98,98,93,88,96,94,88,93,94,98,98,95,96,94,93,92,92,93,97,93,96,96,96,92,96,93,94,97,98,98,98,94,93,90,98,96,98,95,98,96,88,96,94,91,93,98,98,98,94,96,98,98,96,94,97,96,92,98,98,94,91,94,92,95,94,98,95,94,98,97,96,92,84,98,94,94,90,94,94,96,98,96,98,98,98,98,98,98,98,98,98,98,98,95,92,98,98,98,98,98,98,96,98,98,98,94,98,98,98,98,98,98,94,98,89,86,98,97,98,90,89,96,93,96,94,91,88,98,96,98,98,95,98,98,90,96,96,93,98,98,96,96,96,98,89,96,96,94,96,98,96,92,96,96,95,96,87,95,84,92,96,94,95,98,98,92,98,98,98,92,98,94,85,96,96,98,96,89,94,93,98,92,88,90,96,96,96,94,93,98,97,84,98,93,94,98,96,98,95,94,93,88,95,98,89,98,98,98,98,94,95,95,96,90,89,97,98,98,92,92,94,96,95,98,95,91,94,98,94,95,90,98,94,98,92,96,98,93,96,95,88,94,95,89,97,98,89,94,96,89,93,96,95,94,93,89,87,89,98,98,96,90,94,98,87,98,98,98,98,96,93,89,97,96,94,94,96,87,94,98,98,90,90,98,97,98,93,89,98,96,98,89,98,93,95,98,96,98,94,96,98,88,89,94,98,98,98,89,98,89,98,94,96,97,94,98,95,87,94,94,96,93,96,98,93,98,93,92,92,93,96,96,98,98,98,98,99,98,99,98,98,98,98,98,98,96,98,98,98,97,98,94,96,95,88,90,92,98,98,94,97,95,98,98,94,98,96,95,95,98,97,96,98,96,94,98,95,98,98,98,98,98,98,95,94,98,92,98,95,94,94,98,98,93,98,98,98,95,98,93,93,98,98,98,98,98,97,98,98,98,98,98,88,94,98,98,98,92,94,98,91,93,98,96,98,98,97,94,98,96,90,98,98,98,98,98,98,98,98,94,94,98,98,93,98,94,98,94,98,98,98,98,98,98,98,98,99,96,92,98,98,98,98,98,94,94,94,98,98,97,98,97,98,98,98,98,88,98,95,84,98,98,94,98,93,92,97,93,98,85,98,88,98,98,97,97,96,96,98,98,98,94,98,98,98,98,98,94,98,98,98,98,100,94,97,88,98,93,97,94,91,98,98,98,98,98,93,98,98,98,98,98,88,93,93,98,92,93,98,98,98,93,98,91,88,88,98,91,96,90,94,90,98,98,95,91,98,93,90,92,91,93,94,93,97,98,97,97,90,94,95,90,96,92,97,93,95,90,94,97,91,90,98,98,92,90,91,98,94,93,99,90,98,98,96,96,98,96,98,92,97,91,88,90,89,98,100,95,97,96,97,98,97,93,98,91,98,91,98,95,92,96,96,94,98,98,98,97,90,96,99,98,90,84,98,98,98,98,96,96,96,96,95,94,93,96,96,98,95,95,92,91,94,96,98,93,89,97,98,97,98,98,91,94,93,93,95,95,90,98,93,90,86,96,95,92,90,100,98,98,98,92,90,94,96,96,95,96,95,95,92,94,99,96,98,96,95,98,98,97,90,83,92,96,95,96,93,98,96,98,94,94,99,93,95,96,92,94,96,98,92,92,96,98,96,96,93,98,96,94,98,91,92,98,92,90,100,85,98,98,98,98,98,98,95,98,95,94,98,96,99,98,94,94,92,96,93,98,96,98,94,98,87,95,96,98,97,96,94,99,98,91,94,98,98,100,96,95,90,88,97,98,95,98,97,89,97,96,92,96,97,95,97,98,92,96,94,96,94,87,88,98,96,96,96,97,94,94,88,95,98,96,90,95,95,96,90,94,92,89,88,93,98,98,91,98,98,98,97,98,96,93,90,93,94,89,96,92,92,95,98,94,93,92,94,92,98,98,98,90,88,90,98,98,98,94,98,94,96,93,91,98,98,98,98,98,93,91,89,98,98,98,92,91,89,98,94,98,92,98,98,98,98,98,98,92,98,90,94,96,90,94,88,98,94,95,95,93,93,94,98,100,100,84,94,97,97,90,94,90,94,96,96,84,91,94,93,94,94,88,99,98,99,98,98,94,94,98,96,98,98,94,94,98,97,96,98,94,94,100,94,97,97,99,94,98,98,100,94,85,98,98,98,97,96,98,98,95,94,92,93,90,98,99,90,93,96,94,92,98,94,94,98,98,96,98,94,98,98,95,96,96,96,98,98,95,96,93,92,98,98,98,96,96,96,96,90,96,97,95,92,99,95,93,95,96,96,94,94,92,94,93,96,96,98,95,98,98,96,98,96,97,96,98,96,96,96,96,98,97,94,96,98,96,98,96,98,96,96,86,96,93,88,94,98,98,98,96,92,96,98,94,98,98,92,98,87,93,96,94,93,94,98,98,90,98,89,93,90,89,98,98,88,88,85,98,89,90,98,96,96,92,98,94,96,92,98,94,98,99,96,98,98,93,94,92,91,95,85,89,94,98,94,91,98,91,98,98,98,96,98,90,98,96,98,98,98,98,98,95,96,94,98,92,98,98,98,96,91,94,88,98,98,89,98,98,98,91,88,98,98,98,98,98,98,98,98,93,98,94,98,98,98,98,98,98,98,98,98,98,98,98,94,98,98,96,97,87,94,95,95,98,98,98,98,92,100,97,99,95,98,94,92,98,85,98,94,90,98,98,90,89,91,98,94,89,98,94,91,94,96,94,96,95,90,94,92,92,96,95,96,96,87,94,92,96,95,98,92,95,96,98,95,92,93,96,94,96,95,92,98,96,98,90,96,90,97,98,98,95,95,98,94,97,92,92,98,91,98,98,94,98,92,94,93,96,97,98,98,98,85,93,98,98,96,96,92,94,98,94,98,94,98,90,91,92,93,94,93,88,92,88,89,98,96,96,97,92,89,98,90,96,90,98,98,90,93,85,98,90,95,95,92,88,88,94,98,98,93,99,99,90,95,96,98,95,98,98,98,98,98,94,98,98,98,98,95,98,98,88,90,96,99,98,89,98,98,98,94,98,98,98,98,90,98,98,98,98,98,98,98,94,94,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,97,85,98,96,95,94,98,96,89,86,94,95,96,96,95,92,90,96,97,95,98,94,95,88,89,93,98,98,84,98,90,94,98,96,91,98,93,93,95,82,93,95,96,98,98,97,98,95,91,96,96,96,98,98,98,92,88,90,98,94,98,98,94,98,90,98,92,98,98,98,98,91,98,91,90,98,98,94,98,98,98,98,94,98,98,98,94,94,94,98,90,94,98,95,96,88,97,98,90,96,93,96,98,94,88,94,96,96,90,98,98,98,92,92,95,95,92,95,98,94,98,98,98,98,98,98,87,92,95,95,93,95,94,94,98,96,90,93,94,98,95,96,96,91,96,94,94,97,96,93,97,98,94,90,96,93,95,98,98,94,89,87,90,89,98,96,96,96,98,98,96,95,93,89,94,98,92,98,95,92,96,92,94,98,92,92,88,93,88,88,90,94,94,92,95,88,86,98,92,92,93,87,94,87,94,97,96,95,93,94,98,96,96,97,96,92,93,96,91,91,94,95,92,90,95,94,86,94,96,95,94,98,91,89,93,91,91,95,96,98,96,95,94,98,92,98,98,90,98,98,98,94,98,96,96,98,98,98,98,98,98,98,98,94,99,91,98,94,94,94,98,94,98,82,94,98,98,84,96,94,94,98,77,94,94,86,92,94,94,84,94,94,87,94,94,94,94,98,98,98,94,94,94,94,98,94,94,98,94,94,98,98,98,98,98,94,94,94,94,94,99,98,94,98,94,94,98,94,94,94,98,98,94,94,94,94,94,98,98,94,94,94,94,98,94,98,94,94,94,94,98,94,98,94,98,94,94,94,98,94,98,98,94,94,94,94,98,98,98,98,94,94,94,98,94,98,94,94,94,94,94,94,94,94,94,94,94,94,94,94,98,94,98,94,94,94,98,94,94,98,98,94,100,94,94,94,94,98,100,94,94,100,98,94,94,98,98,98,100,98,98,98,94,94,98,98,100,98,98,98,98,98];
 const PVBRANDS=['현대','기아','제네시스','BMW','벤츠','포터·봉고'];
-const PVINCH=[17,18,19,20,21,22];
-let pvState={brand:'제네시스',car:'g80',inch:19};
+/* 미리보기 휠 비율: 타이어 원 = PVW 지름 × PVOPT.tire, 휠(림) = PVW 지름 × PVOPT.rim */
+const PVOPT={tire:1.03,rim:0.91};
+let pvState={brand:'제네시스',car:'g80'};
 /* 검색한 차종 → 미리보기 차량. 사진이 있는 차량은 그대로, 없으면 같은 차체로 보여줍니다. */
 const PV_CAR_KEYS={
   'g80':['g80',1],'gv80':['gv80',1],'g70':['g80',0],'g90':['g80',0],'gv70':['gv80',0],'제네시스':['g80',0],
@@ -2072,18 +2075,18 @@ function pvCarsOf(brand){ return PVCARS.filter(c=>c.b===brand); }
 function pvHTML(){
   const bchs=PVBRANDS.map(b=>`<button class="brand${pvState.brand===b?' on':''}" data-pvbrand="${esc(b)}">${esc(b)}</button>`).join('');
   const mchs=pvCarsOf(pvState.brand).map(c=>`<button data-pvcar="${c.k}"${pvState.car===c.k?' class="on"':''}>${esc(c.n)}</button>`).join('');
-  const ichs=PVINCH.map(v=>`<button data-pvinch="${v}"${pvState.inch===v?' class="on"':''}>${v}"</button>`).join('');
   return `<div class="pv">
     <div class="pv-h">${esc(t('pv.title'))} <small>${t('pv.sub')}</small></div>
     <div class="pv-stage" id="pvStage">
       <div class="pv-photo" id="pvPhoto"></div>
       <div class="pv-badge" id="pvBadge"></div>
-      <div class="pvw" id="pvW1"><div class="pvw-in"></div></div>
-      <div class="pvw" id="pvW2"><div class="pvw-in"></div></div>
+      <div class="pvtire" id="pvT1"></div>
+      <div class="pvtire" id="pvT2"></div>
+      <div class="pvw" id="pvW1"><img class="pvwi" alt="" draggable="false"><div class="pvw-in"></div></div>
+      <div class="pvw" id="pvW2"><img class="pvwi" alt="" draggable="false"><div class="pvw-in"></div></div>
     </div>
     <div class="pv-row" id="pvBrandRow"><span class="lb">${esc(t('pv.brand'))}</span>${bchs}</div>
     <div class="pv-row" id="pvCarRow"><span class="lb">${esc(t('pv.car'))}</span>${mchs}</div>
-    <div class="pv-row" id="pvInchRow"><span class="lb">${esc(t('pv.inch'))}</span>${ichs}</div>
     <div class="pv-note" id="pvNote"></div>
   </div>`;
 }
@@ -2093,6 +2096,91 @@ function pvFitOf(w){
   const k=(parseInt(m[1].slice(1),10)-1)*100 + (w.sy|0)*10 + (w.sx|0);
   const v=PVFIT[k];
   return (v && v>=70 && v<=100) ? v/100 : 0.94;
+}
+/* 고화질 원본 사진(Caramall 썸네일)에서 흰 배경을 지워 휠만 남깁니다 */
+const PVKEY={};
+function pvKeySrc(w){
+  const p=photoOf(w); if(!p) return '';
+  const src=p.t||p.m||((p.g&&p.g[0])||''); if(!src) return '';
+  return 'https://wsrv.nl/?url='+encodeURIComponent(String(src).replace(/^https?:\/\//,''))+'&w=360&output=png';
+}
+function pvKeyLoad(w){
+  const id=w&&w.id; if(!id) return {st:'fail',url:''};
+  if(PVKEY[id]) return PVKEY[id];
+  const src=pvKeySrc(w);
+  if(!src){ PVKEY[id]={st:'fail',url:''}; return PVKEY[id]; }
+  const rec={st:'loading',url:''}; PVKEY[id]=rec;
+  const im=new Image();
+  im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer';
+  im.onload=function(){
+    try{ rec.url=pvKeyCanvas(im); rec.st=rec.url?'ok':'fail'; }catch(e){ rec.st='fail'; }
+    try{ if(detailWheel) rerenderPv(detailWheel); }catch(e){}
+  };
+  im.onerror=function(){ rec.st='fail'; try{ if(detailWheel) rerenderPv(detailWheel); }catch(e){} };
+  im.src=src;
+  return rec;
+}
+function pvKeyCanvas(im){
+  const S=320, N=S*S;
+  const c=document.createElement('canvas'); c.width=S; c.height=S;
+  const x=c.getContext('2d'); if(!x) return '';
+  x.drawImage(im,0,0,S,S);
+  const d=x.getImageData(0,0,S,S), p=d.data;
+  const mn=new Uint8Array(N), chroma=new Uint8Array(N), cand=new Uint8Array(N);
+  for(let i=0;i<N;i++){
+    const r=p[i*4],g=p[i*4+1],b=p[i*4+2];
+    const lo=Math.min(r,g,b), hi=Math.max(r,g,b);
+    mn[i]=lo; chroma[i]=hi-lo;
+    if(lo>=214 && (hi-lo)<=16) cand[i]=1;
+  }
+  /* 가장자리에서 이어진 밝은 배경(연한 그림자 포함) 지우기 */
+  const out=new Uint8Array(N), st=new Int32Array(N); let sp=0;
+  const push=function(i){ if(!out[i] && cand[i]){ out[i]=1; st[sp++]=i; } };
+  for(let i=0;i<S;i++){ push(i); push((S-1)*S+i); push(i*S); push(i*S+S-1); }
+  while(sp>0){
+    const i=st[--sp], y=(i/S)|0, xx=i-y*S;
+    if(xx>0) push(i-1);
+    if(xx<S-1) push(i+1);
+    if(y>0) push(i-S);
+    if(y<S-1) push(i+S);
+  }
+  const hist=new Uint32Array(256); let kept=0;
+  for(let i=0;i<N;i++){ if(!out[i]){ hist[mn[i]]++; kept++; } }
+  if(kept<N*0.12) return '';
+  let acc=0, med=0;
+  for(let v=0;v<256;v++){ acc+=hist[v]; if(acc>=kept/2){ med=v; break; } }
+  /* 검은·유색 휠은 스포크 사이의 흰 구멍도 지웁니다 (흰·은색 휠은 그대로 둠) */
+  if(med<=155){
+    const hole=new Uint8Array(N), seen=new Uint8Array(N), q=new Int32Array(N);
+    for(let i=0;i<N;i++){ if(!out[i] && mn[i]>=246 && chroma[i]<=10) hole[i]=1; }
+    for(let i=0;i<N;i++){
+      if(!hole[i] || seen[i]) continue;
+      let qh=0, qt=0; seen[i]=1; q[qt++]=i;
+      while(qh<qt){
+        const j=q[qh++], y=(j/S)|0, xx=j-y*S;
+        if(xx>0 && hole[j-1] && !seen[j-1]){ seen[j-1]=1; q[qt++]=j-1; }
+        if(xx<S-1 && hole[j+1] && !seen[j+1]){ seen[j+1]=1; q[qt++]=j+1; }
+        if(y>0 && hole[j-S] && !seen[j-S]){ seen[j-S]=1; q[qt++]=j-S; }
+        if(y<S-1 && hole[j+S] && !seen[j+S]){ seen[j+S]=1; q[qt++]=j+S; }
+      }
+      if(qt>=12){ for(let k=0;k<qt;k++) out[q[k]]=1; }
+    }
+  }
+  let x0=S,y0=S,x1=-1,y1=-1;
+  for(let i=0;i<N;i++){
+    if(out[i]){ p[i*4+3]=0; continue; }
+    p[i*4+3]=255;
+    const y=(i/S)|0, xx=i-y*S;
+    if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y;
+  }
+  if(x1<0) return '';
+  x.putImageData(d,0,0);
+  const side=Math.max(x1-x0+1, y1-y0+1);
+  const cx=Math.round((x0+x1+1)/2), cy=Math.round((y0+y1+1)/2);
+  const o=document.createElement('canvas'); o.width=side; o.height=side;
+  const ox=o.getContext('2d');
+  ox.drawImage(c, cx-side/2, cy-side/2, side, side, 0, 0, side, side);
+  return o.toDataURL('image/png');
 }
 function pvRender(w){
   const stage=$('#pvStage'); if(!stage) return;
@@ -2106,30 +2194,46 @@ function pvRender(w){
   const bd=$('#pvBadge'); if(bd) bd.textContent=car.n+((pvFollow.name && !pvFollow.exact)?' · '+t('pv.similar'):'');
   const coords=PVW[pvState.car]||PVW.g80;
   const url=wheelUrl(w), pos=wheelPos(w);
-  const scl=1+((pvState.inch-19)*0.022);
   const fit=pvFitOf(w);
+  const rec=w.ph?null:pvKeyLoad(w);
+  const crisp=!!(rec && rec.st==='ok' && rec.url);
   ['#pvW1','#pvW2'].forEach((sel,i)=>{
     const el=$(sel); if(!el) return;
-    const inn=el.firstElementChild;
+    const tire=$('#pvT'+(i+1));
+    const inn=el.querySelector('.pvw-in');
+    const img=el.querySelector('.pvwi');
     const c=coords[i];
-    if(!c || w.ph){ el.style.display='none'; return; }
+    if(!c || w.ph){ el.style.display='none'; if(tire) tire.style.display='none'; return; }
+    if(tire){
+      tire.style.display='block';
+      tire.style.left=c[0]+'%';
+      tire.style.top=c[1]+'%';
+      tire.style.width=(c[2]*PVOPT.tire).toFixed(2)+'%';
+    }
     el.style.display='block';
     el.style.left=c[0]+'%';
     el.style.top=c[1]+'%';
-    el.style.width=(c[2]*1.06*scl).toFixed(2)+'%';
+    el.style.width=(c[2]*PVOPT.rim).toFixed(2)+'%';
     el.style.aspectRatio='1/1';
+    if(img){
+      if(crisp){ if(img.getAttribute('src')!==rec.url) img.src=rec.url; img.style.display='block'; }
+      else { img.style.display='none'; img.removeAttribute('src'); }
+    }
     if(inn){
-      inn.style.width=(102/fit).toFixed(1)+'%';
-      inn.style.aspectRatio='1/1';
-      inn.style.backgroundImage="url('"+url+"')";
-      inn.style.backgroundPosition=pos;
+      if(crisp){ inn.style.display='none'; }
+      else {
+        inn.style.display='block';
+        inn.style.width=(100/fit).toFixed(1)+'%';
+        inn.style.aspectRatio='1/1';
+        inn.style.backgroundImage="url('"+url+"')";
+        inn.style.backgroundPosition=pos;
+      }
     }
   });
   const nt=$('#pvNote');
   if(nt){
     const fl=(pvFollow.name && !pvFollow.exact) ? (t('pv.follow',{name:pvFollow.name,car:car.n})+' · ') : '';
-    const base=(w.i&&w.i!==pvState.inch) ? t('pv.synthInch',{n:inchTxt(w.i),m:pvState.inch}) : t('pv.inchBase',{m:pvState.inch});
-    nt.textContent = fl + (w.ph ? t('pv.shopNote') : (t('pv.synth')+' · '+base+' · '+t('pv.real')));
+    nt.textContent = fl + (w.ph ? t('pv.shopNote') : t('pv.realNote'));
   }
 }
 function pvBind(w){
@@ -2143,18 +2247,14 @@ function pvBind(w){
     rerenderPv(w);
   });
   $$('[data-pvcar]',box).forEach(b=>b.onclick=()=>{ pvFollow={name:'',exact:true}; pvState.car=b.dataset.pvcar; rerenderPv(w); });
-  $$('[data-pvinch]',box).forEach(b=>b.onclick=()=>{ pvState.inch=Number(b.dataset.pvinch); rerenderPv(w); });
 }
 function rerenderPv(w){
   const holder=$('#pvStage');
   if(!holder) return;
-  const wrap=holder.parentNode;
-  const box=$('#detailBody');
   // rebuild the chip rows only (keep the stage element to avoid flicker)
-  const brandRow=$('#pvBrandRow'), carRow=$('#pvCarRow'), inchRow=$('#pvInchRow');
+  const brandRow=$('#pvBrandRow'), carRow=$('#pvCarRow');
   if(brandRow) brandRow.innerHTML='<span class="lb">'+esc(t('pv.brand'))+'</span>'+PVBRANDS.map(b=>`<button class="brand${pvState.brand===b?' on':''}" data-pvbrand="${esc(b)}">${esc(b)}</button>`).join('');
-  if(carRow) carRow.innerHTML='<span class="lb">'+esc(t('pv.car'))+'</span>'+pvCarsOf(pvState.brand).map(c=>`<button data-pvcar="${c.k}"${pvState.car===c.k?' class="on"':''}>${esc(c.n)}</button>`).join('');
-  if(inchRow) inchRow.innerHTML='<span class="lb">'+esc(t('pv.inch'))+'</span>'+PVINCH.map(v=>`<button data-pvinch="${v}"${pvState.inch===v?' class="on"':''}>${v}"</button>`).join('');
+  if(carRow) carRow.innerHTML='<span class="lb">'+esc(t('pv.car'))+'</span>'+pvCarsOf(pvState.brand).map(c=>`<button data-pvcar="${c.k}"${pvState.car===c.k?' on':''}>${esc(c.n)}</button>`).join('');
   pvBind(w);
 }
 
@@ -2213,7 +2313,6 @@ function openDetail(id){
   const _pce=PVCARS.find(c=>c.k===_pc)||PVCARS[0];
   pvState.brand=_pce.b; pvState.car=_pce.k;
   pvFollow={name:_fromSearch?(state.car.name||''):'', exact:_fromSearch?!!_fromSearch.exact:true};
-  pvState.inch=(w.i&&w.i>=16&&w.i<=22)?w.i:19;
   detailWheel=w;
   calcState.n=calcMax(w);
   renderDetailBody(w);
@@ -3090,7 +3189,7 @@ I18N_X.KR=Object.assign(I18N_X.KR,{
  'pv.brand':'브랜드','pv.car':'차종','pv.inch':'인치','pv.similar':'유사 차체',
  'pv.follow':'검색하신 {name} 기준 · {car} 같은 차체 이미지입니다',
  'pv.shopNote':'매장 보유 휠입니다 · 실제 사진은 매장(010-9508-1076)에서 확인해 주세요.',
- 'pv.synth':'합성 이미지','pv.synthInch':'{n} 상품 → {m} 기준','pv.inchBase':'{m} 기준','pv.real':'실제 장착은 매장에서 확인'
+ 'pv.synth':'합성 이미지','pv.synthInch':'{n} 상품 → {m} 기준','pv.inchBase':'{m} 기준','pv.real':'실제 장착은 매장에서 확인','pv.realNote':'참고용 합성 이미지 · 실제 장착은 매장에서 확인'
 });
 I18N_X.UZ=Object.assign(I18N_X.UZ,{
  'fab.quote':'Tez so‘rov',
@@ -3098,7 +3197,7 @@ I18N_X.UZ=Object.assign(I18N_X.UZ,{
  'pv.brand':'Brend','pv.car':'Model','pv.inch':'Dyuym','pv.similar':'o‘xshash kuzov',
  'pv.follow':'Qidirgan {name} bo‘yicha · {car} kuzovi rasmi',
  'pv.shopNote':'Do‘kondagi disk · haqiqiy rasmni 010-9508-1076 dan so‘rang.',
- 'pv.synth':'Namuna rasm','pv.synthInch':'{n} → {m} asosida','pv.inchBase':'{m} asosida','pv.real':'o‘rnatishni do‘konda tekshiring'
+ 'pv.synth':'Namuna rasm','pv.synthInch':'{n} → {m} asosida','pv.inchBase':'{m} asosida','pv.real':'o‘rnatishni do‘konda tekshiring','pv.realNote':'Namuna rasm · o‘rnatishni do‘konda tekshiring'
 });
 I18N_X.RU=Object.assign(I18N_X.RU,{
  'fab.quote':'Быстрая заявка',
@@ -3106,7 +3205,7 @@ I18N_X.RU=Object.assign(I18N_X.RU,{
  'pv.brand':'Бренд','pv.car':'Модель','pv.inch':'Диаметр','pv.similar':'похожий кузов',
  'pv.follow':'По запросу {name} · кузов {car}',
  'pv.shopNote':'Диск в магазине · фото уточняйте: 010-9508-1076.',
- 'pv.synth':'Демо-изображение','pv.synthInch':'{n} → для {m}','pv.inchBase':'для {m}','pv.real':'установку уточнит магазин'
+ 'pv.synth':'Демо-изображение','pv.synthInch':'{n} → для {m}','pv.inchBase':'для {m}','pv.real':'установку уточнит магазин','pv.realNote':'Демо-изображение · установку уточнит магазин'
 });
 I18N_X.EN=Object.assign(I18N_X.EN,{
  'fab.quote':'Quick quote',
@@ -3114,7 +3213,7 @@ I18N_X.EN=Object.assign(I18N_X.EN,{
  'pv.brand':'Brand','pv.car':'Model','pv.inch':'Size','pv.similar':'similar body',
  'pv.follow':'Based on {name} · {car} body image',
  'pv.shopNote':'Shop stock wheel · ask the shop (010-9508-1076) for a real photo.',
- 'pv.synth':'Illustration','pv.synthInch':'{n} → on {m}','pv.inchBase':'on {m}','pv.real':'fitment confirmed in shop'
+ 'pv.synth':'Illustration','pv.synthInch':'{n} → on {m}','pv.inchBase':'on {m}','pv.real':'fitment confirmed in shop','pv.realNote':'Illustration only · fitment confirmed in shop'
 });
 /* ====== 2026-12-18: customer / admin orders + visitor stats ====== */
 I18N_X.KR=Object.assign(I18N_X.KR,{
