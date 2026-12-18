@@ -3560,7 +3560,7 @@ function galleryHTML(w){
   var list=mainList(w); if(list.length<2) return '';
   return list.slice(0,8).map(function(u,i){
     return '<button type="button" class="dgalb'+(i===0?' on':'')+'" data-full="'+esc(u)+'" aria-label="'+esc(t('desc.title'))+' '+(i+1)+'">'
-      +'<img src="'+esc(proxySrc(u,180,72))+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>';
+      +'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>';
   }).join('');
 }
 let detailDescList=[];
@@ -3582,13 +3582,20 @@ function paintDesc(w){
     detailDescList=list;
     if(!list.length){ if(ld) ld.hidden=true; box.hidden=true; return; }
     grid.innerHTML=list.map(function(u,i){
-      return '<button type="button" class="dditem" data-desc="'+i+'"><img src="'+esc(proxySrc(u,560,76))+'" data-full="'+esc(u)+'" alt="'+esc(w.b+' '+t('desc.title'))+'" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>';
+      return '<button type="button" class="dditem" data-desc="'+i+'"><img src="'+esc(u)+'" data-full="'+esc(u)+'" alt="'+esc(w.b+' '+t('desc.title'))+'" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>';
     }).join('');
     if(cnt) cnt.textContent=t('desc.count',{n:list.length});
     box.hidden=false; if(ld) ld.hidden=true;
   });
 }
+let prewarmed={};
+function prewarmPhoto(w){
+  var u=wheelPhotoSrc(w); if(!u||prewarmed[u]) return;
+  prewarmed[u]=1;
+  try{ var im=new Image(); im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer'; im.src=canvasSafeSrc(u); }catch(e){}
+}
 function bindDetailMedia(w){
+  prewarmPhoto(w);
   var gal=$('#dGal'); if(gal) gal.innerHTML=galleryHTML(w);
   $$('#dGal .dgalb').forEach(function(b){
     b.onclick=function(){ $$('#dGal .dgalb').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); var im=$('#dMain'); if(im) im.src=b.dataset.full; };
@@ -3841,27 +3848,28 @@ function saveWheelImage(w){
   });
 }
 function saveCompareImage(){
-  var list=cmpList().map(findWheel).filter(Boolean).slice(0,2);
+  var list=cmpList().map(findWheel).filter(Boolean).slice(0,3);
   if(list.length<2){ toast(t('cmp.pick2')); return; }
   toast(t('save.wait'));
   Promise.all(list.map(function(w){ return loadImg(canvasSafeSrc(wheelPhotoSrc(w))); })).then(function(imgs){
-    var W=1080,H=1350;
+    var W=1080,H=1350,n=list.length;
     var c=document.createElement('canvas'); c.width=W; c.height=H;
     var x=c.getContext('2d');
     x.fillStyle='#FFFFFF'; x.fillRect(0,0,W,H);
-    drawHead(x,W,'KANGPRO WHEELS','두 가지를 한눈에 비교 · 강프로 휠 타이어');
-    var pw=480, gap=40, y=196, ph=640;
+    drawHead(x,W,'KANGPRO WHEELS',n+'가지 휠 비교 · 강프로 휠 타이어');
+    var gap=32, m=40, pw=Math.floor((W-m*2-gap*(n-1))/n), y=196, ph=600;
     list.forEach(function(w,i){
-      var dx=40+i*(pw+gap);
+      var dx=m+i*(pw+gap);
       drawPhoto(x,imgs[i],dx,y,pw,ph,w.b);
-      x.fillStyle='#1E1E1E'; x.font=krFont(26,800);
-      x.fillText(clip(w.b,20),dx,y+ph+38);
-      x.fillStyle='#666666'; x.font=krFont(19,500);
-      x.fillText(clip((w.i?w.i+'인치 · ':'')+(w.s||''),24),dx,y+ph+72);
-      x.fillStyle='#D92027'; x.font=krFont(30,800);
-      x.fillText(wonPlain(w.pr)+' / 1짝',dx,y+ph+118);
+      x.fillStyle='#1E1E1E'; x.font=krFont(n>2?22:26,800);
+      x.fillText(clip(w.b,n>2?16:20),dx,y+ph+38);
+      x.fillStyle='#666666'; x.font=krFont(n>2?16:19,500);
+      x.fillText(clip((w.i?w.i+'인치 · ':'')+(w.s||''),n>2?20:24),dx,y+ph+72);
+      x.fillStyle='#D92027'; x.font=krFont(n>2?25:30,800);
+      x.fillText(wonPlain(w.pr),dx,y+ph+116);
+      x.fillStyle='#8A8A8A'; x.font=krFont(17,500);
+      x.fillText('1짝 기준',dx,y+ph+146);
     });
-    x.fillStyle='#EEEEEE'; x.fillRect(40,y+ph+150,1000,2);
     drawFoot(x,W,H);
     downloadCanvas(c,'kangpro-compare.png');
   });
