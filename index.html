@@ -17,8 +17,18 @@
 <meta property="og:title" content="강프로 휠 타이어 | 김해 휠·타이어 전문점 kangprowheels">
 <meta property="og:description" content="김해 가야로 444 강프로 휠 타이어(kangprowheels) — 5,800종 이상 휠(디스크)·타이어 카탈로그, 인치업, 중고·대품 교환, 내 차에 휠 미리보기와 온라인 견적·주문.">
 <meta property="og:url" content="https://kprowheels.co.kr/">
-<meta property="og:image" content="https://kprowheels.co.kr/images/car_1.webp">
+<link rel="icon" href="https://kprowheels.co.kr/logo-icon.png" type="image/png" sizes="1024x1024">
+<link rel="shortcut icon" href="https://kprowheels.co.kr/logo-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="https://kprowheels.co.kr/logo-icon.png" sizes="180x180">
+<meta property="og:image" content="https://kprowheels.co.kr/logo-icon.png">
+<meta property="og:image:secure_url" content="https://kprowheels.co.kr/logo-icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="강프로 휠 타이어 KANGPRO WHEELS 로고">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kprowheels.co.kr/logo-icon.png">
+<meta name="twitter:image:alt" content="강프로 휠 타이어 KANGPRO WHEELS 로고">
 <style>
 :root{
   --ink:#1E1E1E; --ink2:#222222; --ink3:#2E2E2E;
@@ -619,7 +629,113 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
 }
 @media(max-width:420px){.langbtn i{display:none}}
 
+/* ============================================================
+   2026-12-18 · 히어로 배너 · 내 차고 · 스타일 · 고화질 상세(PC 넓은 창)
+   ============================================================ */
+/* hero banner */
+.hero-band{position:relative;margin:-26px -16px 20px;overflow:hidden;background:#141414;aspect-ratio:1344/700;max-height:330px}
+.hero-band .hb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.hero-band .hb-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.90) 0%,rgba(8,8,8,.62) 40%,rgba(8,8,8,.14) 70%,rgba(8,8,8,0) 100%)}
+.hero-band .hb-txt{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.hb-txt .hero-kicker{color:rgba(255,255,255,.74)}
+.hb-txt h1,.hb-txt h1 span{color:#FFFFFF;font-size:clamp(19px,4.4vw,33px);margin:7px 0 0;text-shadow:0 2px 16px rgba(0,0,0,.5);letter-spacing:-.8px}
+@media(min-width:840px){
+  .hero-band{margin:-34px -20px 22px;aspect-ratio:1344/400;max-height:330px}
+  .hero-band .hb-txt{left:40px;top:50%;bottom:auto;transform:translateY(-50%);right:auto;max-width:46%}
+  .hb-txt h1{font-size:36px;line-height:1.16}
+  .hb-txt .hero-kicker{font-size:11.5px}
+}
+
+/* 내 차고 */
+.garage{position:relative;margin:14px 16px 0;padding:12px 13px;border:1px solid var(--line);background:#FFFFFF}
+.garage.on{border-left:3px solid var(--red)}
+.ghead{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-.2px}
+.ghead small{margin-left:auto;font-size:9.5px;font-weight:500;color:var(--dim);text-align:right;line-height:1.35}
+.gform{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.gform .inp{height:40px;flex:1 1 130px;min-width:0;border:1px solid var(--line);background:#FFFFFF;padding:0 9px;font-size:12px;border-radius:0}
+.gform .ginch{flex:0 0 92px}
+.gbtn{flex:0 0 auto;height:40px;padding:0 15px;background:var(--ink2);color:#FFFFFF;font-size:12px;font-weight:800;letter-spacing:-.2px}
+.gnote{margin-top:7px;font-size:9.5px;color:var(--faint);line-height:1.5}
+.gcar{display:flex;align-items:baseline;gap:6px;margin-top:8px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.gcar b{font-size:14.5px;color:var(--ink2);font-weight:800;letter-spacing:-.3px}
+.gcar span{font-family:'Barlow Condensed','Pretendard',system-ui,sans-serif;font-size:12.5px;color:var(--red);font-weight:700;letter-spacing:.2px}
+.gcar small{margin-left:auto;font-size:9.5px;color:var(--dim)}
+.gbtns{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.ggo{height:38px;padding:0 14px;background:var(--red);color:#FFFFFF;font-size:12px;font-weight:800;flex:1 1 130px;letter-spacing:-.2px}
+.gst{height:38px;padding:0 11px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink2);font-family:'Barlow Condensed','Pretendard',system-ui,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.5px}
+.gst:active{border-color:var(--red);color:var(--red)}
+.gx{position:absolute;right:8px;top:8px;width:24px;height:24px;background:#F1F1F1;color:var(--mut);font-size:11px;line-height:1}
+
+/* 스타일 필터 */
+.stylerow{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:none}
+.stylerow::-webkit-scrollbar{display:none}
+.stylerow .lab{flex:none;font-family:'Barlow Condensed','Pretendard',system-ui,sans-serif;font-size:9.5px;letter-spacing:.9px;color:var(--dim);font-weight:700;margin-right:2px}
+.schip{flex:none;height:32px;padding:0 13px;border:1px solid var(--line);background:#FFFFFF;font-family:'Barlow Condensed','Pretendard',system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.7px;color:var(--mut)}
+.schip.on{background:var(--ink2);border-color:var(--ink2);color:#FFFFFF}
+@media(min-width:840px){
+  .garage{margin-left:20px;margin-right:20px}
+  .stylerow{padding-left:20px;padding-right:20px}
+}
+
+/* 카드: 내 차 일치 표시 */
+.badge.gmatch{right:7px;top:7px;background:#16A34A;color:#FFFFFF;border:1px solid #16A34A;font-family:'Pretendard',-apple-system,system-ui,sans-serif;letter-spacing:0}
+
+/* 상세: 고화질 사진 · 갤러리 · 넓은 PC 창 */
+#sheet-detail .panel{max-width:1020px}
+.dwrap{display:block}
+.dmedia{min-width:0}
+#sheet-detail .dphoto{width:100%;max-width:100%;aspect-ratio:1/1;margin:0;display:flex;align-items:center;justify-content:center;background:#FFFFFF;cursor:zoom-in}
+#sheet-detail .dphoto img{width:100%;height:100%;object-fit:contain;display:block}
+#sheet-detail .dphoto .wimg{width:100%;height:100%}
+.dgal{display:flex;gap:6px;margin-top:7px;overflow-x:auto;scrollbar-width:none}
+.dgal::-webkit-scrollbar{display:none}
+.dgal:empty{display:none}
+.dgalb{flex:none;width:62px;height:62px;padding:0;border:1px solid var(--line);background:#FFFFFF;overflow:hidden}
+.dgalb.on{border-color:var(--red)}
+.dgalb img{width:100%;height:100%;object-fit:cover;display:block}
+.dact4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:12px}
+.dact4 .dside2{height:38px}
+.ddesc{margin-top:18px;padding-top:13px;border-top:2px solid var(--ink2)}
+.dd-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-.2px}
+.dd-h small{margin-left:auto;font-size:10px;font-weight:500;color:var(--dim)}
+.dd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.dditem{padding:0;border:1px solid var(--line2);background:#F7F7F7;overflow:hidden;display:block}
+.dditem img{width:100%;height:auto;display:block}
+.dd-loading{font-size:10.5px;color:var(--faint);padding:16px 0;text-align:center}
+@media(min-width:768px){
+  #sheet-detail .panel{width:92vw;max-width:1020px;padding-left:26px;padding-right:26px}
+  .dwrap{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:26px;align-items:start}
+  #sheet-detail .dphoto{max-height:600px;aspect-ratio:1/1}
+  .dtitle{margin-top:0;font-size:21px}
+  .daction{grid-column:1 / -1}
+  .ddesc{grid-column:1 / -1;margin-top:8px}
+  .dd-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+}
+@media(min-width:1100px){.dd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 라이트박스 */
+#lbx{position:fixed;inset:0;z-index:400;background:rgba(8,8,8,.95);display:none;align-items:center;justify-content:center;padding:16px}
+#lbx.on{display:flex}
+#lbx img{max-width:96vw;max-height:86vh;object-fit:contain;display:block}
+#lbx .lbcount{position:absolute;top:16px;left:0;right:0;text-align:center;color:#D6D6D6;font-size:12px;letter-spacing:.5px}
+#lbx .lbclose{position:absolute;right:12px;top:12px;width:42px;height:42px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#FFFFFF;font-size:15px}
+#lbx .lbtns{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+#lbx .lbtns button{width:52px;height:44px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#FFFFFF;font-size:20px;line-height:1}
+
+/* 비교 이미지 저장 · 추천 링크 */
+.cmpsave{width:100%;height:42px;margin:2px 0 10px;border:1px solid var(--ink2);background:#FFFFFF;color:var(--ink2);font-size:12px;font-weight:800}
+.refbox{margin:0 16px 12px;padding:12px 13px;border:1px solid var(--line);background:var(--surface);border-left:3px solid var(--red)}
+.refbox .rb-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink2);flex-wrap:wrap}
+.refbox .rb-h small{font-size:9.5px;font-weight:500;color:var(--dim)}
+.refbox input{width:100%;height:38px;margin-top:8px;border:1px solid var(--line);background:#FFFFFF;padding:0 9px;font-size:11px;color:var(--txt2);border-radius:0}
+.refbox .rb-btns{display:flex;gap:5px;margin-top:6px}
+.refbox button{height:34px;padding:0 13px;background:var(--ink2);color:#FFFFFF;font-size:11.5px;font-weight:800}
+@media(min-width:840px){.refbox{margin-left:20px;margin-right:20px}}
+
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoPartsStore","name":"강프로 휠 타이어","alternateName":["KANGPRO WHEELS","kangprowheels"],"url":"https://kprowheels.co.kr/","logo":"https://kprowheels.co.kr/logo-icon.png","image":["https://kprowheels.co.kr/logo-icon.png","https://kprowheels.co.kr/hero-banner.png"],"telephone":"+82-10-7988-2008","priceRange":"₩₩","description":"김해 가야로 444 강프로 휠 타이어 — 5,800종 휠(디스크)·타이어 카탈로그, 인치업, 중고·대품 교환, 전국 택배.","address":{"@type":"PostalAddress","streetAddress":"가야로 444","addressLocality":"김해시","addressRegion":"경상남도","addressCountry":"KR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}}
+</script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -722,8 +838,14 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
 </section>
 
   <section class="hero">
-    <div class="hero-kicker" data-i18n="hero.kicker">KANGPRO WHEELS · 김해 · 17~22인치 휠·타이어 전문</div>
-    <h1><span data-i18n="hero.h1a">강프로 휠 타이어에</span><br><span data-i18n="hero.h1b">오신 것을 환영합니다</span></h1>
+    <div class="hero-band">
+      <img class="hb-img" src="hero-banner.png" alt="강프로 휠 타이어 김해 매장 — 포징 휠과 타이어" width="1344" height="768" fetchpriority="high" decoding="async">
+      <div class="hb-shade"></div>
+      <div class="hb-txt">
+        <div class="hero-kicker" data-i18n="hero.kicker">KANGPRO WHEELS · 김해 · 17~22인치 휠·타이어 전문</div>
+        <h1><span data-i18n="hero.h1a">강프로 휠 타이어에</span><br><span data-i18n="hero.h1b">오신 것을 환영합니다</span></h1>
+      </div>
+    </div>
     <div class="hero-how">
       <b>현대 · 기아 · 제네시스 · KG모빌리티(쌍용) · 르노 · 쉐보레 · BMW · 벤츠 · 아우디 · 폭스바겐 · 볼보 · 포르쉐 · 미니 · 테슬라 · 렉서스 · 랜드로버</b> <span data-i18n="hero.howTail">등 국산·수입 전 차종 지원!</span>
       <span class="hh-s" data-i18n="hero.howSub">원하시는 차종·브랜드를 검색하거나 아래 인치를 누르면 바로 보실 수 있습니다.</span>
@@ -807,6 +929,9 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
   <section id="view-catalog">
     <div class="sect"><h2>FIND YOUR OWN STYLE<span class="dot">.</span></h2></div>
 
+    <div class="garage" id="garageBox"></div>
+    <div class="stylerow" id="styleRow"></div>
+
     <div class="filterwrap">
       <div class="searchrow">
         <div class="searchbox">
@@ -854,6 +979,11 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
     <div class="adminbar" id="adminBar" hidden>
       <span class="ab-t" data-i18n="orders.adminMode">관리자 모드 · 이 기기에 저장된 모든 주문</span>
       <button class="ab-out" id="adminLogout" type="button" data-i18n="orders.logout">로그아웃</button>
+    </div>
+    <div class="refbox" id="refBox" hidden>
+      <div class="rb-h">🔗 <span id="refTitle">추천 링크</span> <small>지금 고른 조건 그대로 고객에게 보낼 수 있습니다</small></div>
+      <input id="refInput" readonly aria-label="추천 링크">
+      <div class="rb-btns"><button type="button" id="refCopy">링크 복사</button></div>
     </div>
     <div class="orderwrap" id="orderlist"></div>
     <div class="adminfoot" id="adminFoot">
@@ -1089,6 +1219,8 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
   </div>
 </div>
 
+<div id="lbx" aria-hidden="true"><span class="lbcount" id="lbCount"></span><button class="lbclose" id="lbClose" type="button" aria-label="닫기">✕</button><img id="lbImg" alt=""><div class="lbtns"><button id="lbPrev" type="button" aria-label="이전">‹</button><button id="lbNext" type="button" aria-label="다음">›</button></div></div>
+
 <div id="toast"></div>
 
 <script>
@@ -1097,7 +1229,7 @@ const CATS = [['전체','전체'],['국내 승용','국내 승용'],['국내 SUV
 const INCHES = [['전체','전체'],['12~16','16인치 이하'],['17','17인치'],['18','18인치'],['19','19인치'],['20','20인치'],['21','21인치'],['22','22인치'],['23~24','23인치 이상']];
 const PCDS = ['전체 PCD','114.3 5H','114.3 4H','112 5H','120 5H','139.7 6H','130 5H','108 5H','105 5H','114.3 6H','기타/화물'];
 const PHONE = '01095081076';
-const state = {cat:'전체', inch:'전체', pcd:'전체 PCD', q:'', exact:null, car:null, carKey:'', qRest:'', alt:[], tag:'', limit:30, sort:'default', budget:'all', favOnly:false};
+const state = {cat:'전체', inch:'전체', pcd:'전체 PCD', q:'', exact:null, car:null, carKey:'', qRest:'', alt:[], tag:'', limit:30, sort:'default', budget:'all', favOnly:false, style:'all'};
 const PAGE_SIZE=30;
 
 const $ = (s,el)=> (el||document).querySelector(s);
@@ -1575,7 +1707,7 @@ function tagOk(w){
   const used=/중고/.test(w.b||'');
   return state.tag==='used' ? used : !used;
 }
-function match(w){ return passNoInch(w) && inchOk(w); }
+function match(w){ return passNoInch(w) && inchOk(w) && styleOk(w); }
 /* 이미지 주소는 HTML의 숨은 <img> 태그에서 읽어 씁니다.
    (보기 전용 웹 주소처럼 파일이 다른 호스트에서 열려도 실제 주소로 불러오도록) */
 const IMG_CACHE={};
@@ -1594,6 +1726,13 @@ function bg(w){
   const url=m ? imgUrl(m[1],w.sh) : (w.sh||'');
   return "background-image:url('"+url+"');background-position:"+((w.sx/9)*100).toFixed(2)+"% "+((w.sy/9)*100).toFixed(2)+"%";
 }
+/* 700x700 썸네일(t) — 원본 JSON이 없거나 실패하면 지금의 스프라이트로 대체 */
+function thumbHTML(w){
+  const p=photoOf(w);
+  const src=p?(p.t||p.m||''):'';
+  if(!src) return `<div class="wimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)} ${esc(w.s)}"></div>`;
+  return `<img class="wimg-img" src="${esc(src)}" alt="${esc(w.b)} ${esc(w.s)}" referrerpolicy="no-referrer" loading="lazy" decoding="async">`;
+}
 function card(w){
   const used=/중고/.test(w.b||'');
   const isSold=isSoldOut(w);
@@ -1607,7 +1746,7 @@ function card(w){
     : (w.shop ? `<span class="bd new">${esc(t('card.shopTag'))}</span>` : `<span class="bd new">${esc(t('card.new'))}</span>`)) + stockTag;
   const fv=isFav(w.id), cp=cmpHas(w.id);
   return `<article class="card${isSold?' is-sold':''}" data-id="${esc(w.id)}">
-    <div class="thumb"><div class="wimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)} ${esc(w.s)}"></div>${badge}${soldBadge}
+    <div class="thumb">${thumbHTML(w)}${badge}${soldBadge}${garageMatch(w)?`<span class="badge gmatch">${esc(t('gar.match'))}</span>`:''}
       <button class="favbtn${fv?' on':''}" data-fav="${esc(w.id)}" aria-label="${esc(t('fav.add'))}" aria-pressed="${fv?'true':'false'}">${fv?'♥':'♡'}</button>
     </div>
     <div class="cbody">
@@ -2016,13 +2155,22 @@ function renderDetailBody(w){
     ? '<span style="color:#B91C1C;font-weight:800">'+esc(t('detail.soldLabel'))+'</span>'
     : (typeof w.st==='number' && w.st>0 ? '<span style="color:#B45309;font-weight:800">'+esc(t('card.stock',{n:w.st}))+'</span>' : esc(t('detail.inStock')));
   const fv=isFav(w.id), cp=cmpHas(w.id);
-  $('#detailBody').innerHTML=`
-    <div class="dphoto"><div class="wimg" style="${bg(w)}" role="img" aria-label="${esc(w.b)}"></div></div>
+  detailRendering=true;
+  loadPhotos();
+  $("#detailBody").innerHTML=`
+    <div class="dwrap">
+    <div class="dmedia">
+      <div class="dphoto" id="dPhoto">${mainPhotoHTML(w)}</div>
+      <div class="dgal" id="dGal"></div>
+    </div>
+    <div class="dinfo">
     <h3 class="dtitle">${title}</h3>
     <div class="dsub">${esc(w.col||w.s||w.g)}${(w.col&&w.s)?' · '+esc(w.s):''}</div>
-    <div class="drow2">
+    <div class="dact4">
       <button class="dside2${fv?' on':''}" data-fav="${esc(w.id)}" aria-pressed="${fv?'true':'false'}">${fv?'♥':'♡'} ${esc(t('fav.add'))}</button>
       <button class="dside2${cp?' on':''}" data-cmp="${esc(w.id)}" aria-pressed="${cp?'true':'false'}">⇄ ${esc(t('cmp.add'))}</button>
+      <button class="dside2" id="dSave" type="button">⬇ ${esc(t('detail.save'))}</button>
+      <button class="dside2" id="dShare" type="button">🔗 ${esc(t('detail.share'))}</button>
     </div>
     <div class="dtable">
       <div class="drow"><div class="dk">${esc(t('detail.price1'))}</div><div class="dv">${w.pr?'<em>'+nfmt(w.pr)+'</em> 원':'<span class="dc">'+esc(t('price.ask'))+'</span>'}<span class="note">${esc(packNote(w))}</span></div></div>
@@ -2035,12 +2183,18 @@ function renderDetailBody(w){
     <div id="dCalc">${calcBlockHTML(w,'detail')}</div>
     ${kakaoLine()}
     ${pvHTML()}
+    </div>
     <div class="daction">
       <a class="dcall" href="tel:${PHONE}">${esc(t('detail.call'))}<small>010-9508-1076</small></a>
       <button class="dquote" id="detailQuote">${esc(isSoldOut(w)?t('detail.soldQuote'):t('detail.quote'))}</button>
-    </div>`;
+    </div>
+    </div>
+    ${descHTML(w)}`;
   $('#detailQuote').onclick=()=>{ closeSheet($('#sheet-detail')); openOrder(w); };
+  bindDetailMedia(w);
+  paintDesc(w);
   pvBind(w);
+  detailRendering=false;
 }
 function openDetail(id){
   const w=findWheel(id); if(!w) return;
@@ -2286,6 +2440,7 @@ function renderOrders(){
   if(tt){ tt.dataset.i18n=admin?'orders.adminTitle':'orders.title'; tt.textContent=t(tt.dataset.i18n); }
   if(sb){ sb.dataset.i18n=admin?'orders.adminSub':'orders.sub'; sb.textContent=t(sb.dataset.i18n); }
   const ab=$('#adminBar'); if(ab) ab.hidden=!admin;
+  const rb=$('#refBox'); if(rb){ rb.hidden=!admin; if(admin) paintRefBox(); }
   const stt=$('#adminStats'); if(stt) stt.hidden=!admin;
   const ft=$('#adminFoot'); if(ft) ft.hidden=admin;
   if(admin) paintVisits();
@@ -3120,6 +3275,7 @@ function renderCmp(){
   h+=row(esc(t('cmp.pack')), cells(w=>w.pr?esc(packLine(w)):'—'));
   h+=row('', list.map(w=>`<div style="border-bottom:0;padding-top:2px"><button class="cmporder" data-cmporder="${esc(w.id)}">${esc(t('cmp.order'))}</button></div>`).join(''));
   h+='</div></div>';
+  if(list.length>=2) h+=`<button class="cmpsave" data-savecmp="1" type="button">⬇ ${esc(t('cmp.save'))}</button>`;
   h+=`<button class="rdone" data-close-cmp>${esc(t('receipt.close'))}</button>`;
   box.innerHTML=h;
 }
@@ -3291,6 +3447,465 @@ function renderSelWheel(){
   const cl=$('#clearPick'); if(cl) cl.onclick=()=>{picked=null;openOrder(null);};
 }
 
+
+/* ============================================================
+   2026-12-18 · 고화질 사진(wheel-photos) · 내 차고 · 스타일 · 비교 저장 · 추천 링크
+   ============================================================ */
+/* --- 새 문구 (4개 언어) --- */
+const I18N_Y={
+KR:{
+ 'gar.title':'내 차고','gar.sub':'차종·인치를 저장해 두면 다음에도 바로','gar.pick':'차종 선택','gar.inch':'인치',
+ 'gar.save':'저장','gar.note':'예: 그랜저 · 19인치. 저장하면 다음 방문 때 한 번에 내 차에 맞는 휠만 보실 수 있습니다.',
+ 'gar.go':'내 차에 맞는 휠 보기','gar.count':'내 차에 맞는 휠 {n}종','gar.clear':'차고 비우기','gar.need':'차종을 먼저 선택해 주세요',
+ 'gar.saved':'내 차고에 저장했습니다','gar.match':'내 차 OK','style.lab':'STYLE',
+ 'detail.save':'이미지 저장','detail.share':'공유 링크',
+ 'desc.title':'실제 장착 사진','desc.loading':'사진을 불러오는 중…','desc.count':'{n}장',
+ 'save.wait':'이미지를 만드는 중…','save.ok':'이미지를 저장했습니다','save.fail':'이미지를 저장하지 못했습니다 · 화면을 길게 눌러 저장해 주세요',
+ 'ref.title':'추천 링크','ref.hint':'지금 고른 조건 그대로 고객에게 보낼 수 있습니다','ref.copy':'링크 복사','ref.copied':'추천 링크를 복사했습니다',
+ 'link.copied':'링크를 복사했습니다','cmp.save':'이미지로 저장','cmp.pick2':'2개를 선택하면 나란히 비교하고 이미지로 저장할 수 있습니다'
+},
+UZ:{
+ 'gar.title':'Mening garajim','gar.sub':'Mashina va dyuymni saqlang','gar.pick':'Mashina tanlash','gar.inch':'Dyuym',
+ 'gar.save':'Saqlash','gar.note':'Masalan: Grandeur · 19 dyuym. Saqlasangiz, keyingi kirishda mashinangizga mos disklar bir bosishda chiqadi.',
+ 'gar.go':'Mashinamga mos disklar','gar.count':'Mashinamga mos {n} ta disk','gar.clear':'Garajni tozalash','gar.need':'Avval mashinani tanlang',
+ 'gar.saved':'Garajga saqlandi','gar.match':'Mashinam OK','style.lab':'STYLE',
+ 'detail.save':'Rasmni saqlash','detail.share':'Havolani ulashish',
+ 'desc.title':'Haqiqiy o‘rnatilgan rasmlar','desc.loading':'Rasmlar yuklanmoqda…','desc.count':'{n} ta rasm',
+ 'save.wait':'Rasm tayyorlanmoqda…','save.ok':'Rasm saqlandi','save.fail':'Rasmni saqlab bo‘lmadi · ekranni bosib ushlab saqlang',
+ 'ref.title':'Tavsiya havolasi','ref.hint':'Hozir tanlangan shartlar bilan mijozga yuborish mumkin','ref.copy':'Havolani nusxalash','ref.copied':'Tavsiya havolasi nusxalandi',
+ 'link.copied':'Havola nusxalandi','cmp.save':'Rasm qilib saqlash','cmp.pick2':'2 tasini tanlasangiz yonma-yon solishtirib, rasm qilib saqlash mumkin'
+},
+RU:{
+ 'gar.title':'Мой гараж','gar.sub':'Сохраните авто и диаметр','gar.pick':'Выбрать авто','gar.inch':'Дюйм',
+ 'gar.save':'Сохранить','gar.note':'Например: Grandeur · 19. После сохранения подходящие диски открываются в одно касание.',
+ 'gar.go':'Диски для моего авто','gar.count':'Подходящих дисков: {n}','gar.clear':'Очистить гараж','gar.need':'Сначала выберите авто',
+ 'gar.saved':'Сохранено в гараже','gar.match':'Моё авто OK','style.lab':'STYLE',
+ 'detail.save':'Сохранить фото','detail.share':'Ссылка',
+ 'desc.title':'Реальные фото установки','desc.loading':'Загрузка фото…','desc.count':'{n} фото',
+ 'save.wait':'Готовим изображение…','save.ok':'Изображение сохранено','save.fail':'Не удалось сохранить · нажмите и удерживайте фото',
+ 'ref.title':'Ссылка-предложение','ref.hint':'Можно отправить клиенту с текущими условиями','ref.copy':'Копировать ссылку','ref.copied':'Ссылка скопирована',
+ 'link.copied':'Ссылка скопирована','cmp.save':'Сохранить как фото','cmp.pick2':'Выберите 2 диска, чтобы сравнить и сохранить фото'
+},
+EN:{
+ 'gar.title':'My garage','gar.sub':'Save your car and wheel size','gar.pick':'Choose car','gar.inch':'Inch',
+ 'gar.save':'Save','gar.note':'e.g. Grandeur · 19 inch. After saving, matching wheels open in one tap.',
+ 'gar.go':'Wheels that fit my car','gar.count':'{n} wheels fit my car','gar.clear':'Clear garage','gar.need':'Choose a car first',
+ 'gar.saved':'Saved to your garage','gar.match':'Fits my car','style.lab':'STYLE',
+ 'detail.save':'Save image','detail.share':'Share link',
+ 'desc.title':'Real fitting photos','desc.loading':'Loading photos…','desc.count':'{n} photos',
+ 'save.wait':'Creating image…','save.ok':'Image saved','save.fail':'Could not save · press and hold the image to save',
+ 'ref.title':'Offer link','ref.hint':'Send the customer the current selection','ref.copy':'Copy link','ref.copied':'Offer link copied',
+ 'link.copied':'Link copied','cmp.save':'Save as image','cmp.pick2':'Pick 2 wheels to compare side by side and save an image'
+}
+};
+Object.keys(I18N_Y).forEach(function(l){ if(I18N[l]) Object.assign(I18N[l],I18N_Y[l]); });
+
+/* --- 원본 사진 불러오기 (실패하면 지금의 스프라이트로 그대로 동작) --- */
+const PHOTO_BASE='https://kprowheels.co.kr/';
+const PHOTOS={ready:false,failed:false,map:{},dmap:{}};
+let photosReq=null, detailPhotoReq=null;
+function loadPhotos(){
+  if(photosReq) return photosReq;
+  photosReq=fetch(PHOTO_BASE+'wheel-photos.json',{cache:'force-cache'})
+    .then(function(r){ return r.ok?r.json():Promise.reject(new Error('http '+r.status)); })
+    .then(function(j){ if(j&&j.wheels&&typeof j.wheels==='object'){ PHOTOS.map=j.wheels; PHOTOS.ready=true; } })
+    .catch(function(){ PHOTOS.failed=true; })
+    .then(function(){ try{ onPhotosReady(); }catch(e){} return PHOTOS; });
+  return photosReq;
+}
+function loadDetailPhotos(){
+  if(detailPhotoReq) return detailPhotoReq;
+  detailPhotoReq=fetch(PHOTO_BASE+'wheel-photos-detail.json',{cache:'force-cache'})
+    .then(function(r){ return r.ok?r.json():Promise.reject(new Error('http '+r.status)); })
+    .then(function(j){ if(j&&j.wheels&&typeof j.wheels==='object'){ PHOTOS.dmap=j.wheels; } })
+    .catch(function(){ PHOTOS.dfailed=true; })
+    .then(function(){ return PHOTOS.dmap||{}; });
+  return detailPhotoReq;
+}
+function photoOf(w){ return (w&&w.id&&PHOTOS.map[w.id])||null; }
+let detailRendering=false;
+function onPhotosReady(){
+  if(detailRendering) return;
+  var sh=$('#sheet-detail');
+  if(detailWheel && sh && sh.classList.contains('open')) renderDetailBody(detailWheel);
+  if($('#grid')) render();
+}
+/* Caramall 사진은 CORS 헤더가 없어 canvas에 못 그립니다 → 우리 사이트 이미지는 그대로, 남의 도메인만 프록시 */
+function proxySrc(u,w,q){
+  if(!u) return '';
+  var host='';
+  try{ host=new URL(u,location.href).host; }catch(e){ return u; }
+  if(host===location.host) return u;
+  if(/(^|\.)kprowheels\.co\.kr$/.test(host)) return u;
+  if(/(^|\.)github\.io$/.test(host)) return u;
+  return 'https://wsrv.nl/?url='+encodeURIComponent(String(u).replace(/^https?:\/\//,''))+'&w='+(w||600)+'&output=jpg&q='+(q||78);
+}
+function mainList(w){
+  var p=photoOf(w); if(!p) return [];
+  var l=[]; if(p.m) l.push(p.m);
+  (p.g||[]).forEach(function(u){ if(u&&l.indexOf(u)<0) l.push(u); });
+  return l;
+}
+function wheelPhotoSrc(w){
+  var p=photoOf(w);
+  if(p) return p.m||p.t||'';
+  if(w&&w.ph) return 'images/'+w.ph+'.jpg';
+  return '';
+}
+function mainPhotoHTML(w){
+  var src=wheelPhotoSrc(w);
+  if(!src) return '<div class="wimg" style="'+bg(w)+'" role="img" aria-label="'+esc(w.b)+'"></div>';
+  return '<img id="dMain" class="dmain" src="'+esc(src)+'" alt="'+esc(w.b+' '+(w.s||''))+'" referrerpolicy="no-referrer" loading="eager" decoding="async">';
+}
+function galleryHTML(w){
+  var list=mainList(w); if(list.length<2) return '';
+  return list.slice(0,8).map(function(u,i){
+    return '<button type="button" class="dgalb'+(i===0?' on':'')+'" data-full="'+esc(u)+'" aria-label="'+esc(t('desc.title'))+' '+(i+1)+'">'
+      +'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>';
+  }).join('');
+}
+let detailDescList=[];
+function descHTML(w){
+  return '<div class="ddesc" id="dDesc" hidden>'
+    +'<div class="dd-h"><span>'+esc(t('desc.title'))+'</span><small id="ddCount"></small></div>'
+    +'<div class="dd-grid" id="ddGrid"></div>'
+    +'<div class="dd-loading" id="ddLoading">'+esc(t('desc.loading'))+'</div>'
+    +'</div>';
+}
+function paintDesc(w){
+  var box=$('#dDesc'), grid=$('#ddGrid'), ld=$('#ddLoading'), cnt=$('#ddCount');
+  if(!box||!grid) return;
+  loadDetailPhotos().then(function(map){
+    if(!$('#dDesc')||detailWheel!==w) return;
+    var raw=map[w.id];
+    var list=(Array.isArray(raw)?raw:((raw&&raw.d)?raw.d:[]))||[];
+    list=list.filter(Boolean);
+    detailDescList=list;
+    if(!list.length){ if(ld) ld.hidden=true; box.hidden=true; return; }
+    grid.innerHTML=list.map(function(u,i){
+      return '<button type="button" class="dditem" data-desc="'+i+'"><img src="'+esc(u)+'" data-full="'+esc(u)+'" alt="'+esc(w.b+' '+t('desc.title'))+'" referrerpolicy="no-referrer" loading="lazy" decoding="async"></button>';
+    }).join('');
+    if(cnt) cnt.textContent=t('desc.count',{n:list.length});
+    box.hidden=false; if(ld) ld.hidden=true;
+  });
+}
+let prewarmed={};
+function prewarmPhoto(w){
+  var u=wheelPhotoSrc(w); if(!u||prewarmed[u]) return;
+  prewarmed[u]=1;
+  try{ var im=new Image(); im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer'; im.src=canvasSafeSrc(u); }catch(e){}
+}
+function bindDetailMedia(w){
+  prewarmPhoto(w);
+  var gal=$('#dGal'); if(gal) gal.innerHTML=galleryHTML(w);
+  $$('#dGal .dgalb').forEach(function(b){
+    b.onclick=function(){ $$('#dGal .dgalb').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); var im=$('#dMain'); if(im) im.src=b.dataset.full; };
+  });
+  var ph=$('#dPhoto');
+  if(ph) ph.onclick=function(){ var l=mainList(w); if(l.length) openLightbox(l,0); };
+  var sv=$('#dSave'); if(sv) sv.onclick=function(){ saveWheelImage(w); };
+  var sh=$('#dShare'); if(sh) sh.onclick=function(){ copyText(wheelShareUrl(w),'link.copied'); };
+}
+function wheelShareUrl(w){ return 'https://kprowheels.co.kr/?wheel='+encodeURIComponent(w.id); }
+
+/* --- 라이트박스 --- */
+let lbState={list:[],i:0};
+function openLightbox(list,idx){
+  list=(list||[]).filter(Boolean); if(!list.length) return;
+  lbState.list=list; lbState.i=Math.max(0,Math.min(idx||0,list.length-1));
+  var b=$('#lbx'); if(!b) return;
+  b.classList.add('on'); b.setAttribute('aria-hidden','false'); paintLb();
+}
+function paintLb(){
+  var im=$('#lbImg'), c=$('#lbCount');
+  if(!im) return;
+  im.src=lbState.list[lbState.i]||'';
+  if(c) c.textContent=(lbState.i+1)+' / '+lbState.list.length;
+  var p=$('#lbPrev'), n=$('#lbNext'), multi=lbState.list.length>1;
+  if(p) p.style.visibility=multi?'visible':'hidden';
+  if(n) n.style.visibility=multi?'visible':'hidden';
+}
+function lbGo(d){ if(!lbState.list.length) return; lbState.i=(lbState.i+d+lbState.list.length)%lbState.list.length; paintLb(); }
+function closeLb(){ var b=$('#lbx'); if(b){ b.classList.remove('on'); b.setAttribute('aria-hidden','true'); } }
+
+/* --- 내 차고 --- */
+const GARAGE_KEY='kp_garage';
+let garage=null;
+function readGarage(){
+  try{ var j=JSON.parse(localStorage.getItem(GARAGE_KEY)||'null'); if(j&&j.car) return j; }catch(e){}
+  return null;
+}
+function garageEntry(){
+  if(!garage||!garage.car) return null;
+  for(var i=0;i<CAR_SEARCH_MAP.length;i++){ if(CAR_SEARCH_MAP[i].name===garage.car) return CAR_SEARCH_MAP[i]; }
+  return null;
+}
+function garageMatch(w){
+  var e=garageEntry(); if(!e) return false;
+  if(!carFit(w,e)) return false;
+  if(garage.inch && w.i!==Number(garage.inch)) return false;
+  return true;
+}
+function garageCount(){
+  var e=garageEntry(); if(!e) return 0;
+  var n=0;
+  for(var i=0;i<DATA.wheels.length;i++){ if(garageMatch(DATA.wheels[i])) n++; }
+  return n;
+}
+function carOptionsHTML(sel){
+  return CAR_SEARCH_MAP.map(function(e){ return '<option value="'+esc(e.name)+'"'+(e.name===sel?' selected':'')+'>'+esc(e.name)+'</option>'; }).join('');
+}
+function inchOptionsHTML(sel){
+  var out='<option value="">-</option>';
+  for(var i=17;i<=22;i++){ out+='<option value="'+i+'"'+(String(sel)===String(i)?' selected':'')+'>'+i+'</option>'; }
+  return out;
+}
+function renderGarage(){
+  var box=$('#garageBox'); if(!box) return;
+  var e=garageEntry();
+  if(!garage){
+    box.className='garage';
+    box.innerHTML='<div class="ghead"><span>🚗 '+esc(t('gar.title'))+'</span><small>'+esc(t('gar.sub'))+'</small></div>'
+      +'<div class="gform">'
+      +'<select class="inp gsel" id="gCar" aria-label="'+esc(t('gar.pick'))+'"><option value="">'+esc(t('gar.pick'))+'</option>'+carOptionsHTML('')+'</select>'
+      +'<select class="inp gsel ginch" id="gInch" aria-label="'+esc(t('gar.inch'))+'">'+inchOptionsHTML('')+'</select>'
+      +'<button class="gbtn" id="gSave" type="button">'+esc(t('gar.save'))+'</button>'
+      +'</div>'
+      +'<div class="gnote">'+esc(t('gar.note'))+'</div>';
+    return;
+  }
+  box.className='garage on';
+  var name=e?e.name:garage.car;
+  var n=garageCount();
+  box.innerHTML='<div class="ghead"><span>🚗 '+esc(t('gar.title'))+'</span><button class="gx" id="gClear" type="button" aria-label="'+esc(t('gar.clear'))+'">✕</button></div>'
+    +'<div class="gcar"><b>'+esc(name)+'</b>'+(garage.inch?'<span>'+garage.inch+'"</span>':'')+(e?'<small>'+esc(t('gar.count',{n:nfmt(n)}))+'</small>':'')+'</div>'
+    +'<div class="gbtns">'
+    +'<button class="ggo" id="gGo" type="button">'+esc(t('gar.go'))+'</button>'
+    +'<button class="gst" data-gstyle="elegant" type="button">Elegant</button>'
+    +'<button class="gst" data-gstyle="sport" type="button">Sport</button>'
+    +'<button class="gst" data-gstyle="premium" type="button">Premium</button>'
+    +'</div>';
+}
+function setGarage(car,inch){
+  garage={car:car,inch:inch?Number(inch):0};
+  LSset(GARAGE_KEY,JSON.stringify(garage));
+  renderGarage(); render();
+}
+function applyGarage(style){
+  var e=garageEntry(); if(!e){ toast(t('gar.need')); return; }
+  pickCar(e);
+  if(garage.inch) setInch(String(garage.inch));
+  if(style){ state.style=style; renderStyles(); }
+  state.limit=PAGE_SIZE; syncFilters(); renderStyles(); render(); gotoResults();
+}
+
+/* --- 3가지 스타일 필터 --- */
+const STYLE_KEYS=['all','elegant','sport','premium'];
+function styleOf(w){
+  var s=((w&&w.col)||'')+' '+((w&&w.s)||'')+' '+((w&&w.g)||'');
+  if(/단조|포징|forged/i.test(s) || (w&&w.pr>=600000)) return 'premium';
+  if(/블랙|매트|레드|화이트|건메탈|건매탈|그래파이트|브론즈|크롬/.test(s)) return 'sport';
+  return 'elegant';
+}
+function styleOk(w){ return !state.style||state.style==='all'||styleOf(w)===state.style; }
+function renderStyles(){
+  var box=$('#styleRow'); if(!box) return;
+  box.innerHTML='<span class="lab">'+esc(t('style.lab'))+'</span>'
+    +STYLE_KEYS.map(function(k){
+      var label=k==='all'?({KR:'전체',UZ:'Barchasi',RU:'Все',EN:'All'}[LANG]||'전체'):k.toUpperCase();
+      return '<button type="button" class="schip'+(state.style===k?' on':'')+'" data-style="'+k+'">'+esc(label)+'</button>';
+    }).join('');
+}
+
+/* --- 추천 링크 --- */
+function filterUrl(){
+  var q=[];
+  if(state.car) q.push('car='+encodeURIComponent(state.car.name));
+  if(state.inch&&state.inch!=='전체') q.push('inch='+encodeURIComponent(state.inch));
+  if(state.style&&state.style!=='all') q.push('style='+encodeURIComponent(state.style));
+  if(state.cat&&state.cat!=='전체') q.push('cat='+encodeURIComponent(state.cat));
+  if(state.pcd&&state.pcd!=='전체 PCD') q.push('pcd='+encodeURIComponent(state.pcd));
+  if(state.q&&!state.car) q.push('q='+encodeURIComponent(state.q));
+  return 'https://kprowheels.co.kr/'+(q.length?'?'+q.join('&'):'');
+}
+function paintRefBox(){
+  var inp=$('#refInput'); if(inp) inp.value=filterUrl();
+}
+function copyText(s,okKey){
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea'); ta.value=s; ta.style.position='fixed'; ta.style.opacity='0'; ta.style.top='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy'); ta.remove(); toast(t(okKey));
+    }catch(e){ toast(s); }
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(s).then(function(){ toast(t(okKey)); },fallback);
+      return;
+    }
+  }catch(e){}
+  fallback();
+}
+function applyUrlFilters(){
+  var p; try{ p=new URLSearchParams(location.search); }catch(e){ return false; }
+  var any=false, car=p.get('car'), inch=p.get('inch'), st=p.get('style'), cat=p.get('cat'), pcd=p.get('pcd'), q=p.get('q');
+  if(car){
+    for(var i=0;i<CAR_SEARCH_MAP.length;i++){
+      if(CAR_SEARCH_MAP[i].name===car){ state.car=CAR_SEARCH_MAP[i]; state.q=car; state.carKey=''; state.qRest=''; setSearchText(car); any=true; break; }
+    }
+  }
+  if(inch&&(inch==='전체'||inch==='12~16'||inch==='23~24'||/^\d{2}$/.test(inch))){ state.inch=inch; any=true; }
+  if(st&&STYLE_KEYS.indexOf(st)>=0){ state.style=st; any=true; }
+  if(cat&&CATS.some(function(c){ return c[0]===cat; })){ state.cat=cat; any=true; }
+  if(pcd&&PCDS.indexOf(pcd)>=0){ state.pcd=pcd; any=true; }
+  if(q&&!car){ state.q=String(q).toLowerCase(); setSearchText(q); any=true; }
+  if(any){ state.limit=PAGE_SIZE; syncFilters(); renderStyles(); render(); }
+  return any;
+}
+
+/* --- 이미지 저장 (canvas) --- */
+function canvasSafeSrc(u){
+  if(!u) return '';
+  var host=''; try{ host=new URL(u,location.href).host; }catch(e){ return u; }
+  if(host===location.host) return u;
+  return 'https://wsrv.nl/?url='+encodeURIComponent(String(u).replace(/^https?:\/\//,''))+'&w=1100&output=jpg&q=90';
+}
+function loadImg(src){
+  return new Promise(function(res){
+    if(!src) return res(null);
+    var im=new Image();
+    im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer';
+    im.onload=function(){ res(im); };
+    im.onerror=function(){ res(null); };
+    im.src=src;
+  });
+}
+function wonPlain(n){
+  if(!n) return t('price.ask');
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'원';
+}
+function krFont(size,weight){
+  return (weight||700)+' '+size+"px 'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+}
+function clip(s,n){ s=String(s||''); return s.length>n?s.slice(0,n-1)+'…':s; }
+function drawPhoto(x,im,dx,dy,dw,dh,label){
+  x.save();
+  x.fillStyle='#F5F5F5'; x.fillRect(dx,dy,dw,dh);
+  if(im){
+    var s=Math.min((dw-40)/im.width,(dh-40)/im.height);
+    var w0=im.width*s, h0=im.height*s;
+    x.drawImage(im,dx+(dw-w0)/2,dy+(dh-h0)/2,w0,h0);
+  } else {
+    x.fillStyle='#9C9C9C'; x.font=krFont(30,700); x.textAlign='center'; x.textBaseline='middle';
+    x.fillText(clip(label,12),dx+dw/2,dy+dh/2); x.textAlign='left';
+  }
+  x.restore();
+}
+function drawHead(x,W,title,sub){
+  x.fillStyle='#1E1E1E'; x.fillRect(0,0,W,140);
+  x.fillStyle='#D92027'; x.fillRect(0,140,W,6);
+  x.textBaseline='middle'; x.textAlign='left'; x.fillStyle='#FFFFFF';
+  x.font=krFont(50,900); x.fillText(title,56,70);
+  x.fillStyle='#BBBBBB'; x.font=krFont(23,600); x.fillText(clip(sub,44),56,112);
+}
+function drawFoot(x,W,H){
+  x.fillStyle='#1E1E1E'; x.fillRect(0,H-140,W,140);
+  x.textAlign='left'; x.textBaseline='middle';
+  x.fillStyle='#FFFFFF'; x.font=krFont(30,800); x.fillText('KANGPRO WHEELS · 010-7988-2008',56,H-96);
+  x.fillStyle='#9C9C9C'; x.font=krFont(21,500); x.fillText('kprowheels.co.kr · 경남 김해시 가야로 444',56,H-52);
+}
+function downloadCanvas(c,name){
+  try{
+    c.toBlob(function(bl){
+      if(!bl){ toast(t('save.fail')); return; }
+      var url=URL.createObjectURL(bl);
+      var a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(url); a.remove(); }catch(e){} },5000);
+      toast(t('save.ok'));
+    },'image/png');
+  }catch(e){ toast(t('save.fail')); }
+}
+function saveWheelImage(w){
+  if(!w) return;
+  toast(t('save.wait'));
+  loadImg(canvasSafeSrc(wheelPhotoSrc(w))).then(function(im){
+    var W=1080,H=1350;
+    var c=document.createElement('canvas'); c.width=W; c.height=H;
+    var x=c.getContext('2d');
+    x.fillStyle='#FFFFFF'; x.fillRect(0,0,W,H);
+    drawHead(x,W,'KANGPRO WHEELS','강프로 휠 타이어 · 김해 휠·타이어 전문점');
+    drawPhoto(x,im,56,196,968,740,w.b);
+    x.textAlign='left'; x.textBaseline='alphabetic';
+    x.fillStyle='#1E1E1E'; x.font=krFont(31,800);
+    x.fillText(clip(((w.i?w.i+'인치 ':'')+w.b+(w.c?' #'+w.c:'')),30),56,1010);
+    x.fillStyle='#666666'; x.font=krFont(23,500);
+    x.fillText(clip(((w.s||'')+' · '+(w.col||'')),52),56,1054);
+    x.fillStyle='#D92027'; x.font=krFont(44,800);
+    x.fillText(wonPlain(w.pr)+' / 1짝',56,1130);
+    drawFoot(x,W,H);
+    downloadCanvas(c,'kangpro-'+w.id+'.png');
+  });
+}
+function saveCompareImage(){
+  var list=cmpList().map(findWheel).filter(Boolean).slice(0,3);
+  if(list.length<2){ toast(t('cmp.pick2')); return; }
+  toast(t('save.wait'));
+  Promise.all(list.map(function(w){ return loadImg(canvasSafeSrc(wheelPhotoSrc(w))); })).then(function(imgs){
+    var W=1080,H=1350,n=list.length;
+    var c=document.createElement('canvas'); c.width=W; c.height=H;
+    var x=c.getContext('2d');
+    x.fillStyle='#FFFFFF'; x.fillRect(0,0,W,H);
+    drawHead(x,W,'KANGPRO WHEELS',n+'가지 휠 비교 · 강프로 휠 타이어');
+    var gap=32, m=40, pw=Math.floor((W-m*2-gap*(n-1))/n), y=196, ph=600;
+    list.forEach(function(w,i){
+      var dx=m+i*(pw+gap);
+      drawPhoto(x,imgs[i],dx,y,pw,ph,w.b);
+      x.fillStyle='#1E1E1E'; x.font=krFont(n>2?22:26,800);
+      x.fillText(clip(w.b,n>2?16:20),dx,y+ph+38);
+      x.fillStyle='#666666'; x.font=krFont(n>2?16:19,500);
+      x.fillText(clip((w.i?w.i+'인치 · ':'')+(w.s||''),n>2?20:24),dx,y+ph+72);
+      x.fillStyle='#D92027'; x.font=krFont(n>2?25:30,800);
+      x.fillText(wonPlain(w.pr),dx,y+ph+116);
+      x.fillStyle='#8A8A8A'; x.font=krFont(17,500);
+      x.fillText('1짝 기준',dx,y+ph+146);
+    });
+    drawFoot(x,W,H);
+    downloadCanvas(c,'kangpro-compare.png');
+  });
+}
+
+/* --- 새 버튼 클릭 처리 --- */
+document.addEventListener('click',function(e){
+  var st=e.target.closest('[data-style]');
+  if(st){ state.style=st.dataset.style; state.limit=PAGE_SIZE; renderStyles(); render(); return; }
+  var gs=e.target.closest('[data-gstyle]');
+  if(gs){ applyGarage(gs.dataset.gstyle); return; }
+  if(e.target.closest('#gSave')){
+    var cs=$('#gCar'), is=$('#gInch');
+    var car=cs?cs.value:'';
+    if(!car){ toast(t('gar.need')); return; }
+    setGarage(car,is?is.value:''); toast(t('gar.saved')); return;
+  }
+  if(e.target.closest('#gGo')){ applyGarage(''); return; }
+  if(e.target.closest('#gClear')){ try{ localStorage.removeItem(GARAGE_KEY); }catch(err){} garage=null; renderGarage(); render(); return; }
+  if(e.target.closest('#refCopy')){ copyText(filterUrl(),'ref.copied'); return; }
+  var dsc=e.target.closest('[data-desc]');
+  if(dsc){ openLightbox(detailDescList, parseInt(dsc.dataset.desc,10)||0); return; }
+  if(e.target.closest('#lbClose')||e.target.id==='lbx'){ closeLb(); return; }
+  if(e.target.closest('#lbPrev')){ lbGo(-1); return; }
+  if(e.target.closest('#lbNext')){ lbGo(1); return; }
+  if(e.target.closest('[data-savecmp]')){ saveCompareImage(); return; }
+});
+document.addEventListener('keydown',function(e){
+  var b=$('#lbx'); if(!b||!b.classList.contains('on')) return;
+  if(e.key==='Escape') closeLb();
+  else if(e.key==='ArrowLeft') lbGo(-1);
+  else if(e.key==='ArrowRight') lbGo(1);
+});
+
+
 /* ---------- 시작 ---------- */
 (function(){
   const saved=LSget(LANG_KEY);
@@ -3312,6 +3927,12 @@ renderPcd();
 renderOrders();
 syncFilters();
 render();
+/* 2026-12-18 · 내 차고 · 스타일 · 추천 링크 조건 · 고화질 사진 */
+garage=readGarage();
+renderGarage();
+renderStyles();
+applyUrlFilters();
+setTimeout(loadPhotos,200);
 try{ const t=sessionStorage.getItem('kp_tab'); if(t&&['catalog','pcd','orders'].includes(t)) showTab(t); }catch(e){}
 /* 방문자 수 계: 사이트(http/https)에서만, 세션당 1번 카운트 (관리자 패널에만 보임) */
 try{ if(location.protocol==='http:'||location.protocol==='https:') refreshVisits(false); }catch(e){}
