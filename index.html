@@ -2108,7 +2108,11 @@ function pvKeyLoad(w){
   const id=w&&w.id; if(!id) return {st:'fail',url:''};
   if(PVKEY[id]) return PVKEY[id];
   const src=pvKeySrc(w);
-  if(!src){ PVKEY[id]={st:'fail',url:''}; return PVKEY[id]; }
+  if(!src){
+    /* 사진 목록을 아직 못 불러왔으면 기억하지 않고, 다음 렌더에서 다시 시도 */
+    if(PHOTOS.ready || PHOTOS.failed) PVKEY[id]={st:'fail',url:''};
+    return {st:'fail',url:''};
+  }
   const rec={st:'loading',url:''}; PVKEY[id]=rec;
   const im=new Image();
   im.crossOrigin='anonymous'; im.referrerPolicy='no-referrer';
