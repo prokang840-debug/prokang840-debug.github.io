@@ -1764,11 +1764,12 @@ function card(w){
     </div>
   </article>`;
 }
-/* ---------- 정렬 규칙 (2026-12-17) ----------
+/* ---------- 정렬 규칙 (2026-12-18) ----------
    1) 재고 그룹: 4짝 이상 정상 재고 → 잔여 1~3짝 → 품절(SOLD OUT, 항상 맨 뒤)
-   2) 같은 재고 그룹 안에서는 옵셋(ET) 20 이하(휠이 밖으로 나오는 셋)를 뒤로 보냅니다.
+   2) 같은 재고 그룹 안에서는 옵셋(ET) 28 이하(휠이 차체 밖으로 나오는 셋)를 뒤로 보냅니다.
       옵셋을 규격에서 읽지 못한 상품은 벌하지 않습니다(앞 그룹으로).
-   3) 가격 정렬(낮은/높은)에서도 재고 그룹이 먼저, 그 안에서 가격 순.
+   3) 같은 재고·옵셋 그룹 안에서는 Mansory/멀티스포크 스타일(멀티스포크·마이바흐·모노블럭 등)을 앞으로 보냅니다.
+   4) 가격 정렬(낮은/높은)에서도 재고 그룹이 먼저, 그 안에서 가격 순.
 */
 function wheelOffsets(w){
   const src=String((w&&w.s)||'')+' '+String((w&&w.col)||'');
@@ -1789,11 +1790,16 @@ function wheelOffsets(w){
   }
   return out;
 }
-/* 1 = 옵셋 20 이하(뒤로), 0 = 20 초과 또는 옵셋 미확인(앞) */
+/* 1 = 옵셋 28 이하(뒤로), 0 = 28 초과 또는 옵셋 미확인(앞) */
 function offsetBack(w){
   const o=wheelOffsets(w);
   if(!o.length) return 0;
-  return (Math.max.apply(null,o)<=20) ? 1 : 0;
+  return (Math.max.apply(null,o)<=28) ? 1 : 0;
+}
+/* 0 = Mansory/멀티스포크 스타일(앞) · 1 = 그 외 */
+function styleFront(w){
+  const s=String((w&&w.b)||'')+' '+String((w&&w.col)||'');
+  return /(만소리|mansory|멀티\s*스포크|마이바흐|모노\s*블럭)/i.test(s) ? 0 : 1;
 }
 /* 1 = 정상 재고(4짝+) · 2 = 잔여 1~3짝 · 3 = 품절 */
 function stockGroup(w){
@@ -1806,13 +1812,16 @@ function sortWheels(list){
   const rx=bk?BRAND_SIGS[bk]:null;
   const score=w=>rx?(rx.test((w.b||'')+' '+(w.c||'')+' '+(w.s||'')+' '+(w.col||''))?1:0):0;
   const mode=state.sort||'default';
-  const offC=new Map();
+  const offC=new Map(), styC=new Map();
   const off=w=>{ const k=w.id; if(!offC.has(k)) offC.set(k,offsetBack(w)); return offC.get(k); };
+  const sty=w=>{ const k=w.id; if(!styC.has(k)) styC.set(k,styleFront(w)); return styC.get(k); };
   return list.slice().sort((a,b)=>{
     const ga=stockGroup(a), gb=stockGroup(b);
     if(ga!==gb) return ga-gb;                     /* 정상 재고 → 잔여 → 품절 */
     const oa=off(a), ob=off(b);
-    if(oa!==ob) return oa-ob;                     /* 옵셋 20 초과 상품이 먼저 */
+    if(oa!==ob) return oa-ob;                     /* 옵셋 28 초과 상품이 먼저 */
+    const sa=sty(a), sb=sty(b);
+    if(sa!==sb) return sa-sb;                     /* Mansory/멀티스포크 스타일이 먼저 */
     if(mode==='asc'||mode==='desc'){
       const ap=a.pr||0, bp=b.pr||0;
       const an=ap?0:1, bn=bp?0:1;
