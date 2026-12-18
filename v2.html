@@ -633,16 +633,17 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
    2026-12-18 · 히어로 배너 · 내 차고 · 스타일 · 고화질 상세(PC 넓은 창)
    ============================================================ */
 /* hero banner */
-.hero-band{position:relative;margin:-26px -16px 20px;overflow:hidden;background:#141414;aspect-ratio:1344/760;max-height:440px}
+.hero-band{position:relative;margin:-26px -16px 20px;overflow:hidden;background:#141414;aspect-ratio:1344/700;max-height:330px}
 .hero-band .hb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .hero-band .hb-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.90) 0%,rgba(8,8,8,.62) 40%,rgba(8,8,8,.14) 70%,rgba(8,8,8,0) 100%)}
 .hero-band .hb-txt{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
 .hb-txt .hero-kicker{color:rgba(255,255,255,.74)}
 .hb-txt h1,.hb-txt h1 span{color:#FFFFFF;font-size:clamp(19px,4.4vw,33px);margin:7px 0 0;text-shadow:0 2px 16px rgba(0,0,0,.5);letter-spacing:-.8px}
 @media(min-width:840px){
-  .hero-band{margin:-34px -20px 22px;aspect-ratio:1344/520;max-height:420px}
-  .hero-band .hb-txt{left:38px;bottom:34px;right:auto;max-width:54%}
-  .hb-txt h1{font-size:38px;line-height:1.18}
+  .hero-band{margin:-34px -20px 22px;aspect-ratio:1344/400;max-height:330px}
+  .hero-band .hb-txt{left:40px;top:50%;bottom:auto;transform:translateY(-50%);right:auto;max-width:46%}
+  .hb-txt h1{font-size:36px;line-height:1.16}
+  .hb-txt .hero-kicker{font-size:11.5px}
 }
 
 /* 내 차고 */
