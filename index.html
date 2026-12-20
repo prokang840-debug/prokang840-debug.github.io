@@ -106,10 +106,15 @@ input,select,textarea{font:inherit;color:var(--txt)}
 .tire-list-head h3 span{font-size:18px;color:var(--red);font-weight:900}
 .tire-list-head small{font-size:12px;color:var(--mut)}
 .tire-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
-@media(min-width:720px){.tire-list{grid-template-columns:1fr 1fr}}
 .tire-item{background:#FFFFFF;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .tire-item-ph{position:relative;background:#F2F2F2}
 .tire-item-ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 46%}
+@media(min-width:720px){
+  .tire-item{flex-direction:row}
+  .tire-item-ph{flex:0 0 44%;min-height:100%}
+  .tire-item-ph img{height:100%;aspect-ratio:auto;min-height:100%}
+  .tire-item-b{padding:20px 22px;justify-content:center}
+}
 .tire-item-ph .tire-tag{position:absolute;left:12px;top:12px}
 .tire-item-b{padding:16px;display:flex;flex-direction:column;flex:1}
 .tire-item-brand{font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:var(--red)}
