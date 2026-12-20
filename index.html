@@ -67,12 +67,34 @@ input,select,textarea{font:inherit;color:var(--txt)}
 .tel .tel-ic{font-size:11px;color:var(--red2)}
 .srch{width:32px;height:32px;display:grid;place-items:center;border:1px solid #454545}
 .srch svg{display:block;width:14px;height:14px;stroke:#FFFFFF;fill:none;stroke-width:2}
-.gnav{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;border-top:1px solid #2A2A2A;padding:0 6px}
+.gnav{display:flex;align-items:stretch;flex-wrap:wrap;justify-content:center;border-top:1px solid #2A2A2A;padding:2px 6px}
 .gnav::-webkit-scrollbar{display:none}
-.gnav button{position:relative;flex:none;padding:12px 11px 11px;color:#C9C9C9;font-size:12px;font-weight:600;letter-spacing:.3px;white-space:nowrap;transition:color .15s}
+.gnav button{position:relative;flex:none;padding:12px 13px 11px;color:#D6D6D6;font-size:14px;font-weight:700;letter-spacing:.1px;white-space:nowrap;transition:color .15s}
+.gnav button[data-nav="tires"]{color:#FFFFFF}
 .gnav button.on{color:#FFFFFF}
-.gnav button.on::after{content:'';position:absolute;left:9px;right:9px;bottom:0;height:2px;background:var(--red)}
-.gnav button:not(:first-child)::before{content:'';position:absolute;left:0;top:50%;width:1px;height:9px;background:#3C3C3C;transform:translateY(-50%)}
+.gnav button.on::after{content:'';position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--red)}
+.gnav button:not(:first-child)::before{content:'';position:absolute;left:0;top:50%;width:1px;height:11px;background:#3C3C3C;transform:translateY(-50%)}
+@media(min-width:840px){
+  .gnav{flex-wrap:nowrap;justify-content:flex-start;padding:0 12px}
+  .gnav button{font-size:14.5px;padding:14px 16px 13px}
+}
+.tire-page{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+.tire-cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:720px){.tire-cards{grid-template-columns:1fr 1fr}}
+.tire-card{background:#FFFFFF;border:1px solid var(--line);overflow:hidden}
+.tire-card img{display:block;width:100%;height:220px;object-fit:cover}
+.tire-card-b{padding:16px}
+.tire-card-b h3{margin:6px 0 8px;font-size:18px;font-weight:800;color:var(--ink2);letter-spacing:-.3px}
+.tire-card-b p{margin:0;font-size:13.5px;line-height:1.6;color:var(--mut)}
+.tire-tag{display:inline-block;padding:3px 8px;font-size:11px;font-weight:700;background:var(--red);color:#FFFFFF}
+.tire-tag.dark{background:var(--ink2)}
+.tire-cta-box{margin-top:18px;padding:18px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--red)}
+.tire-cta-box h4{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--ink2)}
+.tire-cta-box p{margin:0 0 14px;font-size:13px;line-height:1.6;color:var(--mut)}
+.tire-btns{display:flex;flex-wrap:wrap;gap:8px}
+.tire-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;font-size:14px;font-weight:700;background:var(--ink2);color:#FFFFFF}
+.tire-btn.red{background:var(--red)}
+.tire-btn.kakao{background:#FEE500;color:#191919}
 
 /* shop info strip */
 .shopbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 16px;background:var(--surface);border-bottom:1px solid var(--line);font-size:10.5px;color:var(--mut);letter-spacing:-.1px}
@@ -92,7 +114,7 @@ input,select,textarea{font:inherit;color:var(--txt)}
   .lg-kr{font-size:8px;letter-spacing:2.4px}
   .mark{width:28px;height:28px}
   .tel{font-size:11px;padding:0 8px}
-  .gnav button{font-size:11px;padding:11px 9px 10px}
+  .gnav button{font-size:12.5px;padding:10px 9px}
 }
 .slide .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 74%,rgba(0,0,0,.16) 100%)}
 .show-badge{position:absolute;left:14px;top:12px;z-index:3;font-size:10px;font-weight:600;letter-spacing:0;color:#FFFFFF;background:rgba(20,20,20,.52);border:1px solid rgba(255,255,255,.32);padding:4px 9px}
@@ -820,6 +842,7 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
       <button data-nav="used"><span data-i18n="nav.used">중고장터</span></button>
       <button data-nav="car"><span data-i18n="nav.car">차종검색</span></button>
       <button data-nav="preview"><span data-i18n="nav.preview">내차미리보기</span></button>
+      <button data-nav="tires"><span data-i18n="nav.tires">중고&특판신품타이어</span></button>
     </nav>
   </header>
   <div class="shopbar">
@@ -972,6 +995,39 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
     </div>
     <div class="pcdlist" id="pcdlist"></div>
     <div class="note" data-i18n="pcd.note">※ 차량 연식·트림·순정 휠 옵션에 따라 PCD가 다를 수 있습니다. 정확한 장착 가능 여부는 매장(010-9508-1076)으로 확인해 주세요.</div>
+  </section>
+
+  <section id="view-tires" hidden>
+    <div class="tire-page">
+      <div class="sect" style="margin:0;padding-top:10px"><h2>중고 &amp; 특판 신품 타이어<span class="dot">.</span></h2></div>
+      <div class="tire-cards">
+        <div class="tire-card">
+          <img src="images/tires_rack.jpg" alt="중고 타이어 선별 재고">
+          <div class="tire-card-b">
+            <span class="tire-tag dark">선별 중고</span>
+            <h3>중고 타이어</h3>
+            <p>미쉐린 · 굿이어 · 한국 · 금호 · 넥센 등 트레드 상태 좋은 선별 중고 타이어를 합리적인 가격에 장착·밸런스 포함으로 안내해 드립니다.</p>
+          </div>
+        </div>
+        <div class="tire-card">
+          <img src="images/michelin_primacy.jpg" alt="특판 신품 타이어">
+          <div class="tire-card-b">
+            <span class="tire-tag">특판 할인</span>
+            <h3>특판 신품 타이어</h3>
+            <p>국산·수입 전 차종 사이즈별 특판 신품 타이어를 준비하고 있습니다. 재고 및 정확한 장착가는 차종 또는 타이어 사이즈로 바로 문의해 주세요.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tire-cta-box">
+        <h4>사이즈·재고 빠른 문의</h4>
+        <p>타이어 사이즈(예: 245/40R19) 또는 차종, 신품/중고 여부, 필요한 수량을 알려주시면 바로 확인해 드립니다.<br>매장: 경상남도 김해시 가야로 444 · 매일 08:00 ~ 20:00 · 전국 택배 가능</p>
+        <div class="tire-btns">
+          <a class="tire-btn red" href="tel:01079882008">☎ 010-7988-2008</a>
+          <a class="tire-btn" href="sms:01079882008">✉ 문자 문의</a>
+          <a class="tire-btn kakao" href="https://pf.kakao.com/_ayBXn" target="_blank" rel="noopener">카카오톡 상담</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="view-orders" hidden>
@@ -2031,11 +2087,11 @@ function renderPcd(){
 
 /* ---------- navigation ---------- */
 function showTab(name){
-  $$('#view-catalog,#view-pcd,#view-orders').forEach(el=>el.hidden=true);
+  $$('#view-catalog,#view-pcd,#view-orders,#view-tires').forEach(el=>el.hidden=true);
   $('#view-'+name).hidden=false;
   $$('.tabbtn').forEach(b=>b.classList.toggle('on', b.dataset.tab===name));
   const ht=$('#homeTop'); if(ht) ht.hidden=(name!=='catalog');
-  navActive(name==='pcd' ? 'car' : (name==='catalog' ? (state.tag==='new'?'new':state.tag==='used'?'used':'wheels') : ''));
+  navActive(name==='pcd' ? 'car' : (name==='tires' ? 'tires' : (name==='catalog' ? (state.tag==='new'?'new':state.tag==='used'?'used':'wheels') : '')));
   $('#fab').hidden = (name!=='catalog' && name!=='pcd');
   try{sessionStorage.setItem('kp_tab',name)}catch(e){}
   window.scrollTo(0,0);
@@ -2957,6 +3013,7 @@ $$('#gnav button').forEach(b=>{
     else if(n==='used'){ setTag('used'); toast('중고·진열품만 보고 있습니다'); }
     else if(n==='car'){ showTab('pcd'); }
     else if(n==='preview'){ navActive('preview'); navPreview(); }
+    else if(n==='tires'){ showTab('tires'); }
   };
 });
 const hdrSearchBtn=$('#hdrSearch');
@@ -2969,7 +3026,7 @@ if(hdrSearchBtn) hdrSearchBtn.onclick=()=>{
 /* ============================== 4개 언어 (KR · UZ · RU · EN) ============================== */
 const I18N = {
 KR:{
- 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'중고장터','nav.car':'차종검색','nav.preview':'내차미리보기',
+ 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'중고장터','nav.car':'차종검색','nav.preview':'내차미리보기','nav.tires':'중고&특판신품타이어',
  'shop.open':'영업중','shop.addr':'경상남도 김해시 가야로 444','shop.hours':'매일 08:00 ~ 20:00','shop.ship':'전국 택배',
  'hero.kicker':'KANGPRO WHEELS · 김해 · 17~22인치 휠·타이어 전문',
  'hero.h1a':'강프로 휠 타이어에','hero.h1b':'오신 것을 환영합니다',
@@ -3040,7 +3097,7 @@ KR:{
  'misc.consult':'상담','misc.chosen30':'조건에 맞는 휠 {n}종을 보여드립니다'
 },
 UZ:{
- 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Ishlatilgan','nav.car':'Model bo‘yicha','nav.preview':'Mashinamda',
+ 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Ishlatilgan','nav.car':'Model bo‘yicha','nav.preview':'Mashinamda','nav.tires':'Ishlatilgan & Aksiya balon',
  'shop.open':'Ochiq','shop.addr':'Koreya, Kimhae, Gayaro 444','shop.hours':'Har kuni 08:00 ~ 20:00','shop.ship':'Butun Koreyaga yetkazish',
  'hero.kicker':'KANGPRO WHEELS · Kimhae · 17–22 dyuym disk va balon',
  'hero.h1a':'KANGPRO WHEEL & TIRE','hero.h1b':'xush kelibsiz',
@@ -3111,7 +3168,7 @@ UZ:{
  'misc.consult':'maslahat','misc.chosen30':'{n} xil mos disk ko‘rsatildi'
 },
 RU:{
- 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Б/у','nav.car':'По авто','nav.preview':'Примерка',
+ 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Б/у','nav.car':'По авто','nav.preview':'Примерка','nav.tires':'Б/у и спецшины',
  'shop.open':'Открыто','shop.addr':'Корея, Кимхэ, Кая-ро 444','shop.hours':'Ежедневно 08:00 ~ 20:00','shop.ship':'Доставка по Корее',
  'hero.kicker':'KANGPRO WHEELS · Кимхэ · диски и шины 17–22"',
  'hero.h1a':'Добро пожаловать в','hero.h1b':'KANGPRO WHEEL & TIRE',
@@ -3182,7 +3239,7 @@ RU:{
  'misc.consult':'консультация','misc.chosen30':'Показано {n} подходящих дисков'
 },
 EN:{
- 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Used','nav.car':'By car','nav.preview':'Preview',
+ 'nav.wheels':'WHEELS','nav.new':'NEW','nav.used':'Used','nav.car':'By car','nav.preview':'Preview','nav.tires':'Used & Sale Tires',
  'shop.open':'Open','shop.addr':'444 Gayaro, Gimhae, Korea','shop.hours':'Daily 08:00 ~ 20:00','shop.ship':'Nationwide shipping',
  'hero.kicker':'KANGPRO WHEELS · Gimhae · 17–22" wheels & tires',
  'hero.h1a':'Welcome to','hero.h1b':'KANGPRO WHEEL & TIRE',
