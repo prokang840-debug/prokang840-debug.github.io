@@ -101,6 +101,30 @@ input,select,textarea{font:inherit;color:var(--txt)}
 .tire-lang{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;background:#FFFFFF;border:1px solid var(--line);border-radius:6px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:none}
 .tire-lang svg.flag{width:20px;height:14px;flex-shrink:0;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .tire-lang:active{background:#F3F3F3}
+.tire-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 0 0}
+.tire-list-head h3{margin:0;font-size:17px;font-weight:900;color:var(--ink2);letter-spacing:-.3px}
+.tire-list-head h3 span{font-size:18px;color:var(--red);font-weight:900}
+.tire-list-head small{font-size:12px;color:var(--mut)}
+.tire-list{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
+@media(min-width:720px){.tire-list{grid-template-columns:1fr 1fr}}
+.tire-item{background:#FFFFFF;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.tire-item-ph{position:relative;background:#F2F2F2}
+.tire-item-ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 46%}
+.tire-item-ph .tire-tag{position:absolute;left:12px;top:12px}
+.tire-item-b{padding:16px;display:flex;flex-direction:column;flex:1}
+.tire-item-brand{font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:var(--red)}
+.tire-item-b h3{margin:3px 0 0;font-size:19px;font-weight:900;color:var(--ink2);letter-spacing:-.4px;line-height:1.3}
+.tire-item-b h3 small{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--dim)}
+.tire-item-size{align-self:flex-start;margin-top:9px;padding:4px 9px;background:var(--ink2);color:#FFFFFF;font-size:13px;font-weight:800;letter-spacing:.3px}
+.tire-item-price{display:flex;align-items:baseline;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.tire-item-price span{font-size:12px;font-weight:700;color:var(--mut)}
+.tire-item-price b{font-family:'Barlow Condensed','Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:30px;font-weight:800;color:var(--ink2);line-height:1;letter-spacing:-.3px}
+.tire-item-price em{font-style:normal;font-size:15px;font-weight:800;color:var(--ink2)}
+.tire-fit{margin-top:12px;font-size:13px;line-height:1.6;color:var(--txt2)}
+.tire-fit b{display:block;margin-bottom:2px;font-size:11.5px;font-weight:800;letter-spacing:.3px;color:var(--red)}
+.tire-item-note{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--dim)}
+.tire-item-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tire-item-btns .tire-btn{flex:1 1 auto;padding:11px 14px;font-size:13.5px}
 
 /* shop info strip */
 .shopbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 16px;background:var(--surface);border-bottom:1px solid var(--line);font-size:10.5px;color:var(--mut);letter-spacing:-.1px}
@@ -1024,6 +1048,30 @@ body.cmphas #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
             <p>국산·수입 전 차종 사이즈별 특판 신품 타이어를 준비하고 있습니다. 재고 및 정확한 장착가는 차종 또는 타이어 사이즈로 바로 문의해 주세요.</p>
           </div>
         </div>
+      </div>
+      <div class="tire-list-head">
+        <h3>특판 신품 타이어 <span>.</span></h3>
+        <small>보유 매물 1건</small>
+      </div>
+      <div class="tire-list" id="tireList">
+        <article class="tire-item" data-tire="goodyear-efficientgrip-comfort-245-40r20">
+          <div class="tire-item-ph">
+            <img src="images/tire_goodyear_245_40r20.jpg" alt="굿이어 이피션트그립 컴포트 245/40R20 99W XL 특판 신품 타이어" loading="lazy" decoding="async">
+            <span class="tire-tag">특판 신품</span>
+          </div>
+          <div class="tire-item-b">
+            <div class="tire-item-brand">GOODYEAR</div>
+            <h3>굿이어 이피션트그립 컴포트<small>EFFICIENTGRIP COMFORT</small></h3>
+            <div class="tire-item-size">245/40R20 99W XL</div>
+            <div class="tire-item-price"><span>개당</span><b>250,000</b><em>원</em></div>
+            <div class="tire-fit"><b>적용 차종</b>그랜저(GN7 20인치) · 제네시스 G80·G90(전륜) · K9(전륜) · 벤츠 S클래스(전륜) · BMW 7시리즈 · 아우디 A6·A7·A8 · 볼보 S90 등</div>
+            <p class="tire-item-note">※ 차량 연식·트림·순정 휠 옵션에 따라 적용 규격이 다를 수 있습니다. 정확한 장착 가능 여부는 문의해 주세요.</p>
+            <div class="tire-item-btns">
+              <a class="tire-btn red" href="tel:01095081076">☎ 전화 문의 010-9508-1076</a>
+              <a class="tire-btn kakao" href="https://pf.kakao.com/_ayBXn" target="_blank" rel="noopener">카카오톡 상담</a>
+            </div>
+          </div>
+        </article>
       </div>
       <div class="tire-cta-box">
         <h4>사이즈·재고 빠른 문의</h4>
