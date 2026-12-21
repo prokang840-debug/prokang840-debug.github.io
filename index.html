@@ -3897,7 +3897,7 @@ const PHOTOS={ready:false,failed:false,map:{},dmap:{}};
 let photosReq=null, detailPhotoReq=null;
 function loadPhotos(){
   if(photosReq) return photosReq;
-  photosReq=fetch(PHOTO_BASE+'wheel-photos.json',{cache:'force-cache'})
+  photosReq=fetch(PHOTO_BASE+'wheel-photos.json?v=20261221',{cache:'force-cache'})
     .then(function(r){ return r.ok?r.json():Promise.reject(new Error('http '+r.status)); })
     .then(function(j){ if(j&&j.wheels&&typeof j.wheels==='object'){ PHOTOS.map=j.wheels; PHOTOS.ready=true; } })
     .catch(function(){ PHOTOS.failed=true; })
@@ -3906,7 +3906,7 @@ function loadPhotos(){
 }
 function loadDetailPhotos(){
   if(detailPhotoReq) return detailPhotoReq;
-  detailPhotoReq=fetch(PHOTO_BASE+'wheel-photos-detail.json',{cache:'force-cache'})
+  detailPhotoReq=fetch(PHOTO_BASE+'wheel-photos-detail.json?v=20261221',{cache:'force-cache'})
     .then(function(r){ return r.ok?r.json():Promise.reject(new Error('http '+r.status)); })
     .then(function(j){ if(j&&j.wheels&&typeof j.wheels==='object'){ PHOTOS.dmap=j.wheels; } })
     .catch(function(){ PHOTOS.dfailed=true; })
